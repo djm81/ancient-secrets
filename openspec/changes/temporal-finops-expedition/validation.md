@@ -1,6 +1,6 @@
 # Validation matrix: temporal-finops-expedition
 
-Status: **Wave A automated evidence recorded** — Babylon and its shared foundations have focused unit/browser evidence below. The remaining six eras, real-device offline confirmation, and the broader viewport matrix remain pending (see tasks.md).
+Status: **Babylon and Egypt browser evidence recorded.** Five era implementations, real-device offline confirmation, and the broader physical viewport matrix remain pending. See the Wave B1 matrix below and `tasks.md`.
 
 | Requirement | Evidence type | Evidence | Status |
 |---|---|---|---|
@@ -54,3 +54,19 @@ Recorded here with date, browser, viewport (desktop + narrow), and observed beha
 - Review follow-up: 2026-08-02 22:30 CEST — the terminal-dialogue regression now proves Tab and Shift+Tab cycle only among enabled finale choices and never escape the dialog before a finale is selected. The Wave A matrix records the existing Babylon evidence rather than leaving implemented requirements marked pending.
 - Review follow-up: 2026-08-02 — the EE-003 matrix now links the authored Babylon withdrawal and failure-category regressions. The 2026-08-01 Wave A checkpoints remain `npm test` 43/43 and `npm run test:browser` 47/47; the current final gates passed `npm test` 52/52 and `npm run test:browser` 54/54.
 - Still required before Wave A can be declared fully validated: real-device and installed-app offline confirmation, plus the broader responsive-device evidence that remains outstanding in its own change.
+
+## Wave B1 Egypt matrix
+
+Status as of 2026-12-02 Europe/Berlin. Egypt has implementation, automated regression coverage, cross-browser playthroughs, and desktop/mobile visual review. Physical and installed-app release checks remain open under Wave A and the offline foundation.
+
+| Scenario | Verification | Result |
+| --- | --- | --- |
+| Victory unlocks Egypt beside Babylon; legacy chronicle retains prior completion and invention | Version 2 victory fixture through the Codex; version 4 migration in `tests/egypt-expedition.test.js`; existing full Florence and Babylon browser routes | Pass |
+| Three clues, seeded forecast, one-fifth assessment, balanced allocation, visible reserve | Node sweeps 48 seeds against the recorded mark and the allocation constraints. Chromium and Firefox complete the three stages and check the reserve. | Pass |
+| Wrong choice, stage-specific hints, withdrawal and changed retry, three debrief questions | Browser observes stage-specific feedback while focus stays on the submitted control. It resumes a pending withdrawal after refresh and checks that retry uses a different mark without losing clues. Node checks stage-specific reveals and mastery. | Pass |
+| Refresh at a saved stage, local mastery, inspectable aerial screw, revisit | Chromium checks refresh at assessment and four points in Quantify Business Value after a perfect debrief. WebKit repeats the aerial screw inspection after reload. Node tests best-credit replay. Unrecorded debrief answers restart at question one after reload. | Pass |
+| Optional art download, same-origin caching, offline refresh and completion | Chromium checks consent, then retrieves all three WebP responses while offline and completes the trial and debrief. Independent Firefox verification completes both with and without downloaded illustrations. Pack quota, failed fetch, and eviction have Node checks. | Pass |
+| Narrow touch, keyboard, reduced motion, high contrast, and scene readability | Chromium screenshots inspected at 1280 × 720 and 390 × 844. Axe passes at 390 × 844 in default and high-contrast settings. WebKit emulated touch at 390 × 844 and 844 × 390 completes the casebook, shows the reserve, and retrieves the saved reveal. Independent Firefox also completes the narrow route. | Pass in tested browser contexts |
+| Physical and installed-device release certification | Wave A real-device checks and the native responsive/offline matrices remain open. Emulation does not certify installation, physical iOS/Android, or VoiceOver announcements. | Open |
+
+Final local gates on 2026-12-02. `npm run check`, `npm test` (57), `npm run test:browser -- --workers=1` (59), `npm run test:a11y -- --workers=1` (5), `git diff --check`, and strict OpenSpec validation for `temporal-finops-expedition`, `responsive-investigative-surface`, and `installable-offline-web-app`. An independent Playwright Firefox pass covered seven Egypt checks.

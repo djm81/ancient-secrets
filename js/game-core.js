@@ -1,7 +1,7 @@
-import { createInitialExpedition, isValidExpedition } from './expedition-core.js?rev=v15';
+import { createInitialExpedition, isValidExpedition } from './expedition-core.js?rev=v18';
 
 export const SAVE_KEY = 'maestros-secret:chronicle';
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 
 export const DIALOGUE_VALUES = Object.freeze({ insight: 'insight', compassion: 'compassion', ambition: 'ambition' });
 export const ENDINGS = Object.freeze({ keeper: 'keeper', light: 'light', flight: 'flight' });
@@ -243,14 +243,26 @@ function migrateExpeditionV3(expedition) {
   };
 }
 
+const SAVE_MIGRATIONS = {
+  1: value => ({ ...value, version: 2, state: { ...value.state, dialogue: initialDialogue(), notes: initialNotes() } }),
+  2: value => ({ ...value, version: 3, expedition: createInitialExpedition() }),
+  3: value => ({ ...value, version: 4, expedition: migrateExpeditionV3(value.expedition) }),
+  4: value => ({
+    ...value,
+    version: 5,
+    expedition: {
+      ...value.expedition,
+      eras: { ...value.expedition?.eras, egypt: createInitialExpedition().eras.egypt }
+    }
+  })
+};
+
 export function parseSave(raw) {
   try {
     let value = typeof raw === 'string' ? JSON.parse(raw) : raw;
-    if (value?.version === 1) {
-      value = { ...value, version: 2, state: { ...value.state, dialogue: initialDialogue(), notes: initialNotes() } };
+    while (Number.isInteger(value?.version) && Object.hasOwn(SAVE_MIGRATIONS, value.version)) {
+      value = SAVE_MIGRATIONS[value.version](value);
     }
-    if (value?.version === 2) value = { ...value, version: SAVE_VERSION, expedition: createInitialExpedition() };
-    if (value?.version === 3) value = { ...value, version: SAVE_VERSION, expedition: migrateExpeditionV3(value.expedition) };
     if (!value || value.version !== SAVE_VERSION || !isValidState(value.state) || !isValidRun(value.run)) return null;
     const expedition = isValidExpedition(value.expedition) ? value.expedition : createInitialExpedition();
     return { version: SAVE_VERSION, savedAt: value.savedAt, state: structuredClone(value.state), run: structuredClone(value.run), expedition: structuredClone(expedition) };

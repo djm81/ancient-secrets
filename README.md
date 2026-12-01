@@ -38,18 +38,18 @@ ruby scripts/check-coderabbit-config.rb
 
 Draft pull requests are intentionally excluded from automatic review. Mark a PR ready for review (or explicitly request CodeRabbit) after its evidence and description are ready.
 
-## The Codex Rationum — Babylon vertical slice
+## The Codex Rationum
 
 Implementation follows the [implementation order](openspec/IMPLEMENTATION_ORDER.md): responsive play surface, installable offline shell, Babylon vertical slice, then further story and optional AI work. The offline shell has automated and native desktop smoke evidence; broader installed-device certification remains tracked in its OpenSpec validation matrix.
 
-The first vertical slice is implemented: after the Florence ending, choose **Enter the Codex Rationum** to visit Leonardo’s workshop and enter **Babylon, c. 1750 BCE**. The full seven-era expedition remains planned and specified in [`openspec/changes/temporal-finops-expedition/`](openspec/changes/temporal-finops-expedition/). Leonardo introduces the Codex as a ledger assembled with Fra Luca Pacioli; the seven missing folios each connect an older financial practice to a modern discipline.
+After the Florence ending, choose **Enter the Codex Rationum** to visit Leonardo’s workshop. Set the Occhio for Babylon or Egypt in either order. The full seven-era expedition remains planned and specified in [`openspec/changes/temporal-finops-expedition/`](openspec/changes/temporal-finops-expedition/). Leonardo introduces the Codex as a ledger assembled with Fra Luca Pacioli; the seven missing folios each connect an older financial practice to a modern discipline.
 
 The seven eras form a paced three-act mystery: players choose within an act, inventions and Codex evidence unlock the next act, and the final folio resolves what the apprentice will build with that knowledge. Each era is a self-contained investigation grounded in documented instruments of its time:
 
 | Era | Trial | Timeless discipline |
 |---|---|---|
 | Babylon, ~1750 BCE | **Implemented:** reconcile a temple grain ledger; price loans within Hammurabi's interest cap | Cost visibility, allocation, anomaly detection |
-| Egypt, ~1300 BCE | Forecast the harvest from nilometer readings; budget granaries and reserves | Planning, forecasting, budgeting |
+| Egypt, ~1300 BCE | **Implemented:** match flood marks to a harvest, assess the granary share, and fund two granaries and a lean-year reserve | Planning, forecasting, budgeting |
 | Athens, ~447 BCE | Allocate Delian tribute; assign liturgies; compute cost per trireme | Chargeback, unit economics, benchmarking |
 | Rome, ~70 CE | Choose farmed tax contracts vs. direct collection; audit the publicani | Commitment discounts, rate optimization, governance |
 | Champagne Fairs, ~1250 | Route a Templar letter of credit from Bruges to Genoa at least cost and risk | Placement, settlement, rate optimization |
@@ -59,6 +59,10 @@ The seven eras form a paced three-act mystery: players choose within an act, inv
 Mechanics: investigate clues, choose and test a bounded plan, see an authored scene/mentor consequence, then pass (or withdraw from and retry) a deterministic trial and debrief with Leonardo through fixed multiple-choice dialogue. Every recovered folio uncovers one of Leonardo's hidden inventions in the workshop, and a local **Ledger of Mastery** tracks understanding across the four FinOps domains toward a rank of Garzone, Discepolo, or Maestro dei Conti (mirroring the Crawl/Walk/Run maturity model).
 
 The concept translates the [FinOps Framework](https://www.finops.org/framework/) (FinOps Foundation) into pre-cloud financial operations; it teaches the discipline's ideas and claims no certification. The Babylon loop is fully authored and static-first: inspect three clues, challenge a doubtful tablet against sealed deliveries, establish the corrected grain total, apply the public silver rule, and seal the entry before seeing the storehouse consequence. Leonardo’s fixed-choice debrief then connects the audit to its timeless discipline; option order varies deterministically by attempt, so answer position is not a clue. Its art is local, lazy-loaded, and under 200 KiB per image; dialogue remains fixed-choice, with authored Babylon guidance and no AI service required.
+
+In **The Measure of the River**, Merit needs a grain plan before the boats leave Thebes. Study three clues, forecast the harvest, and use the assessment to protect the village's lean-year reserve. A completed debrief reveals Leonardo's aerial screw and records progress under Quantify Business Value. Merit and the quantities are fictional. [Historical and art notes](assets/era-packs/egypt/ART_MANIFEST.md) · [FinOps domain](https://www.finops.org/framework/domains/quantify-business-value/)
+
+Egypt's three illustrations load when the level needs them. Use the workshop's Egypt download to save about 351 KiB of art for offline play. If the download fails or the browser evicts it, the level still provides its clues, choices, and image descriptions.
 
 ## Planned AI roadmap
 
@@ -111,6 +115,8 @@ For the installable shell, first open the published game while online, then relo
 
 For Babylon, complete the base Florence ending, enter the Codex, inspect the jar seals, damp tablet, and law stele, then challenge the unsupported tablet claim, correct the three deliveries, and apply the lawful silver charge before sealing the entry. Repeat by withdrawing after an unlawful rate: the debrief must name the rule missed, retain the clues, and permit a fresh attempt. Check the Codex at desktop and narrow widths with high contrast and reduced motion enabled; the Babylon art and pale feedback panels must remain legible beneath a solid dialogue surface in high contrast. The remaining multi-device/offline certification is tracked in the expedition validation matrix.
 
+For Egypt, enter from a completed Florence chronicle. Study the flood record, grain assessment, and granary orders. Make a wrong choice and request each authored hint tier. Refresh mid-trial and confirm the same reading and stage. Finish the reserve budget and Leonardo’s three questions, then inspect the aerial screw, reload, and confirm the folio and mastery remain recorded. Repeat with the network disabled after downloading the illustration pack. [Expedition validation matrix](openspec/changes/temporal-finops-expedition/validation.md)
+
 ## Point-and-click design
 
 The game borrows the readable visual language of classic point-and-click adventures: hotspots identify objects worth examining, the satchel lets players select and apply items, and short contextual dialogue nudges rather than spells out solutions. Item puzzles have been adjusted for a small web game: their state is visible in the scene, wrong attempts are safe, and the main paths are compact enough for a short session.
@@ -129,6 +135,6 @@ The three dialogue backdrops are local WebP files generated with Codex’s built
 
 ## Publish with GitHub Pages
 
-The included workflow builds the repository with Jekyll and deploys it whenever `main` is pushed. In the repository’s **Settings → Pages**, choose **GitHub Actions** as the source once. The site root then launches the game automatically through `index.html`; no filename needs to be added to the URL.
+The included workflow builds the repository with Jekyll and deploys it whenever `main` is pushed. Egypt adds same-origin static files and a version 5 chronicle migration. No deployment variable is required. If a rollback is needed after players save in version 5, publish a forward fix that hides the Egypt entry while keeping the version 5 parser and chronicle data. Increment the shell revision so players receive the fix through the usual restart prompt. In the repository’s **Settings → Pages**, choose **GitHub Actions** as the source once. The site root then launches the game automatically through `index.html`; no filename needs to be added to the URL.
 
 To preview locally, open `index.html` in a browser. The root page now introduces the project before linking into the game.

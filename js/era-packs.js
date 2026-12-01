@@ -21,3 +21,41 @@ export function transitionEraPackState(state, event) {
   const next = allowed[state.status]?.[event];
   return next ? { ...state, status: next } : state;
 }
+
+function packFiles({ art }) {
+  return [art.backdrop, art.mentor, art.tableau].map(path => new URL('../' + path, import.meta.url).href);
+}
+
+function packCacheName(content) {
+  return 'maestros-secret-era-' + content.pack.id;
+}
+
+export async function getEraPackStatus(content, { caches = globalThis.caches } = {}) {
+  if (!caches) return 'available-online';
+  try {
+    const matches = await Promise.all(packFiles(content).map(url => caches.match(url, { cacheName: packCacheName(content) })));
+    return matches.every(Boolean) ? 'available-offline' : 'available-online';
+  } catch {
+    return 'available-online';
+  }
+}
+
+export async function downloadEraPack(content, { storage = globalThis.navigator?.storage, caches = globalThis.caches } = {}) {
+  if (!caches) return 'unavailable';
+  if (await getEraPackStatus(content, { caches }) === 'available-offline') return 'available-offline';
+  let estimate;
+  try {
+    estimate = await storage?.estimate?.();
+  } catch {
+    return 'storage-unknown';
+  }
+  const { status } = evaluateEraPackDownload(content.pack, estimate, true);
+  if (status !== 'ready') return status;
+  try {
+    const cache = await caches.open(packCacheName(content));
+    await cache.addAll(packFiles(content));
+    return 'available-offline';
+  } catch {
+    return 'failed';
+  }
+}

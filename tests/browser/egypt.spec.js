@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const saveKey = 'maestros-secret:chronicle';
+import { LEGACY_SAVE_KEY, SAVE_KEY } from '../../js/game-core.js';
 async function openEgypt(page, { download = false } = {}) {
   await page.goto('/maestros-secret.html');
   await page.evaluate(key => localStorage.setItem(key, JSON.stringify({
@@ -12,15 +12,20 @@ async function openEgypt(page, { download = false } = {}) {
       notes: { window: false, easel: false, candle: false, candelabra: false, duomoview: false },
       dialogue: { choices: { matteo: null, baker: 'compassion' }, ending: 'light' } },
     run: { route: 'fresco', gearRoute: 'well', code: [1, 2, 3, 4], bellPattern: [0, 1, 2] }
-  })), saveKey);
+  })), LEGACY_SAVE_KEY);
   await page.reload();
   await page.getByRole('button', { name: 'Continue Chronicle' }).click();
   await expect(page.locator('#titlescreen')).toHaveCSS('opacity', '0');
   await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
   if(download){
     await expect(page.locator('#egypt-pack-status')).toContainText('Illustrations available online');
-    expect(await page.evaluate(async () => (await caches.keys()).some(key => key.includes('era-egypt')))).toBe(false);
     await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+    const cachedPaths = await page.evaluate(async () => {
+      const entries = await Promise.all((await caches.keys()).map(async key => (await caches.open(key)).keys()));
+      return entries.flat().map(request => new URL(request.url).pathname);
+    });
+    expect(cachedPaths).not.toContain('/assets/era-packs/egypt/nile-granaries.webp');
+    expect(cachedPaths.some(path => path.startsWith('/assets/era-packs/egypt/'))).toBe(false);
     await page.getByRole('button', { name: 'Save Egypt illustrations offline' }).click();
     await expect(page.locator('#egypt-pack-status')).toHaveText('Egypt illustrations saved for offline play.');
   }
@@ -32,9 +37,9 @@ async function prepare(page) {
 }
 async function trial(page) {
   return page.evaluate(async key => {
-    const { createEgyptTrial } = await import('/js/expedition-core.js?rev=v18');
+    const { createEgyptTrial } = await import('/js/expedition-core.js?rev=v19');
     return createEgyptTrial(JSON.parse(localStorage.getItem(key)).expedition.eras.egypt.attempt.seed);
-  }, saveKey);
+  }, SAVE_KEY);
 }
 async function choose(page, stage, value) {
   await page.locator('#egypt-choice').selectOption(String(value));
@@ -43,7 +48,7 @@ async function choose(page, stage, value) {
 async function finishDebrief(page) {
   for (let n = 0; n < 3; n++) {
     const answer = await page.evaluate(async index => {
-      const { EGYPT_CONTENT } = await import('/js/era-content.js?rev=v18');
+      const { EGYPT_CONTENT } = await import('/js/era-content.js?rev=v19');
       return EGYPT_CONTENT.debrief[index].options.find(option => option.correct).text;
     }, n);
     await page.getByRole('button', { name: answer, exact: true }).click();
@@ -65,7 +70,7 @@ test('Egypt: evidence, forecast, assessment, reserve, debrief and inspectable in
   await expect(page.getByRole('status', { name: 'Egypt reserve consequence' })).toContainText(String(t.solution.budget.reserve));
   await page.getByRole('button', { name: 'Return to Leonardo for a debrief' }).click();
   await finishDebrief(page);
-  expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).expedition.mastery.value, saveKey)).toBe(4);
+  expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).expedition.mastery.value, SAVE_KEY)).toBe(4);
   await page.getByRole('button', { name: 'Inspect the aerial screw' }).click();
   await expect(page.getByRole('heading', { name: 'The aerial screw' })).toBeVisible();
 });
@@ -73,7 +78,7 @@ test('Egypt: evidence, forecast, assessment, reserve, debrief and inspectable in
 test('Egypt: wrong choice, local hints, withdrawal and clue-preserving changed retry', async ({ page }) => {
   await openEgypt(page); await prepare(page);
   const t = await trial(page);
-  const seed = await page.evaluate(key => JSON.parse(localStorage.getItem(key)).expedition.eras.egypt.attempt.seed, saveKey);
+  const seed = await page.evaluate(key => JSON.parse(localStorage.getItem(key)).expedition.eras.egypt.attempt.seed, SAVE_KEY);
   await choose(page, 'forecast', t.choices.forecast.find(x => x !== t.solution.forecast));
   await expect(page.getByRole('status', { name: 'Egypt assessment feedback' })).toContainText('different flood mark');
   await expect(page.getByRole('button', { name: 'Confirm the forecast' })).toBeFocused();
@@ -85,7 +90,7 @@ test('Egypt: wrong choice, local hints, withdrawal and clue-preserving changed r
   await expect(page.getByRole('button', { name: 'Recorded in ledger' })).toHaveCount(3);
   await page.getByRole('button', { name: 'Prepare the assessment' }).click();
   expect((await trial(page)).currentMark).not.toBe(t.currentMark);
-  expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).expedition.eras.egypt.attempt.seed, saveKey)).not.toBe(seed);
+  expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).expedition.eras.egypt.attempt.seed, SAVE_KEY)).not.toBe(seed);
 });
 
 test('@a11y Egypt: narrow keyboard, local focus, and saved-stage resume', async ({ page }, testInfo) => {
@@ -99,7 +104,9 @@ test('@a11y Egypt: narrow keyboard, local focus, and saved-stage resume', async 
   await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
   await page.getByRole('button', { name: 'Resume Egypt' }).click();
   await expect(page.locator('#expedition')).toHaveCSS('opacity', '1');
-  await expect(page.getByRole('heading', { name: 'Assess the harvest' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Assess the harvest' })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.getByRole('button', { name: 'Reveal Next Step' })).toBeFocused();
   await page.keyboard.press('Tab');
   expect(await page.evaluate(() => document.getElementById('expedition').contains(document.activeElement))).toBe(true);
   expect(await page.locator('#expeditioncontent').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
@@ -124,7 +131,7 @@ test('Egypt: optional illustrations and saved assessment complete after an offli
   await page.getByRole('button', { name: 'Resume Egypt' }).click();
   await expect(page.locator('#expedition')).toHaveCSS('opacity', '1');
   const mediaTypes = await page.evaluate(async () => {
-    const { EGYPT_CONTENT } = await import('/js/era-content.js?rev=v18');
+    const { EGYPT_CONTENT } = await import('/js/era-content.js?rev=v19');
     const { backdrop, mentor, tableau } = EGYPT_CONTENT.art;
     return Promise.all([backdrop, mentor, tableau].map(async url => {
       const response = await fetch(url, { cache: 'no-store' });
@@ -156,4 +163,22 @@ test('Egypt: a pending withdrawn debrief survives refresh before a clue-preservi
   await finishDebrief(page);
   await page.getByRole('button', { name: 'Retry Egypt' }).click();
   await expect(page.getByRole('button', { name: 'Recorded in ledger' })).toHaveCount(3);
+});
+
+test('Egypt: an older tab writing or removing its legacy save cannot erase the new chronicle', async ({ context, page }) => {
+  await openEgypt(page);
+  await prepare(page);
+  const oldTab = await context.newPage();
+  await oldTab.goto('/index.html');
+  const legacy = await oldTab.evaluate(key => JSON.parse(localStorage.getItem(key)), LEGACY_SAVE_KEY);
+  expect(legacy.version).toBe(2);
+  await oldTab.evaluate(({ key, legacy }) => {
+    localStorage.setItem(key, JSON.stringify({ ...legacy, version: 4 }));
+    localStorage.removeItem(key);
+  }, { key: LEGACY_SAVE_KEY, legacy });
+  await page.reload();
+  await page.getByRole('button', { name: 'Continue Chronicle' }).click();
+  await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+  await page.getByRole('button', { name: 'Resume Egypt' }).click();
+  await expect(page.getByRole('heading', { name: 'Read the river' })).toBeVisible();
 });

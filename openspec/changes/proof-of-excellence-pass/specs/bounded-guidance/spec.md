@@ -26,7 +26,13 @@ The game SHALL expose exactly three guidance tiers—Nudge, Stronger hint, and R
 
 - **GIVEN** a request body larger than 4 KiB
 - **WHEN** it is posted to the endpoint
-- **THEN** the endpoint returns HTTP 413 and does not invoke the model provider
+- **THEN** the endpoint stops reading when the stream exceeds 4 KiB, returns HTTP 413, and does not invoke the model provider
+
+#### Scenario: An unrelated path reaches the Worker
+
+- **GIVEN** the routing configuration exposes the Worker at an unrelated path
+- **WHEN** a caller posts a valid guidance body to that path
+- **THEN** the Worker returns HTTP 404 without reading the body or invoking the model provider
 
 ### Requirement: BG-003 AI output is bounded and safely replaceable
 

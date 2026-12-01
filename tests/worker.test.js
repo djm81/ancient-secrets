@@ -63,3 +63,27 @@ test('BG-005: the platform limiter is consulted before guidance is returned', as
   assert.equal(response.status, 429);
   assert.equal(limitCalls, 1);
 });
+
+test('BG-002: oversized guidance stops reading at the first over-limit chunk', async () => {
+  let canceled = false;
+  const body = new ReadableStream({
+    start(controller) { controller.enqueue(new Uint8Array(4097)); },
+    pull(controller) { controller.close(); },
+    cancel() { canceled = true; }
+  }, { highWaterMark: 0 });
+  const request = new Request('https://guide.example/api/maestro-guide', { method: 'POST', body, duplex: 'half' });
+  assert.equal((await worker.fetch(request, {})).status, 413);
+  assert.equal(canceled, true);
+});
+
+test('BG-005: the limiter runs before the Worker reads or parses the body', async () => {
+  const request = new Request('https://guide.example/api/maestro-guide', { method: 'POST', body: 'invalid JSON' });
+  const response = await worker.fetch(request, { MAESTRO_RATE_LIMIT: { limit: async () => ({ success: false }) } });
+  assert.equal(response.status, 429);
+  assert.equal(request.bodyUsed, false);
+});
+
+test('the Worker only serves the guidance route used by the edge rule', async () => {
+  const request = new Request('https://guide.example/other', { method: 'POST', body: JSON.stringify({ tier: 'hint', state }) });
+  assert.equal((await worker.fetch(request, {})).status, 404);
+});

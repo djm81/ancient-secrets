@@ -70,3 +70,18 @@ Status as of 2026-12-02 Europe/Berlin. Egypt has implementation, automated regre
 | Physical and installed-device release certification | Wave A real-device checks and the native responsive/offline matrices remain open. Emulation does not certify installation, physical iOS/Android, or VoiceOver announcements. | Open |
 
 Final local gates on 2026-12-02. `npm run check`, `npm test` (57), `npm run test:browser -- --workers=1` (59), `npm run test:a11y -- --workers=1` (5), `git diff --check`, and strict OpenSpec validation for `temporal-finops-expedition`, `responsive-investigative-surface`, and `installable-offline-web-app`. An independent Playwright Firefox pass covered seven Egypt checks.
+
+## PR #23 review and installed desktop evidence, 2026-12-02
+
+| Check | Evidence | Result |
+| --- | --- | --- |
+| Independent local review | Fixed cross-version save clobbering, backward Tab escaping the expedition dialog, the selected-answer focus indicator, stale download guidance, and the optional-art cache assertion. Fixed Babylon audit resume and restored accepted answers from the seeded trial. | Pass |
+| Codex Security Standard audit | Four source findings from the initial PR revision. Save import and the Ledger now use only the defined mastery and curiosity fields. The optional Worker checks the exact route, applies the limiter before reading, and caps accumulated request data at 4 KiB. Independent static review confirmed the original paths are closed. No live Worker or WAF configuration was used. | Remediations verified |
+| Native Chrome installed app offline | Chrome 157.0.8103.80 on macOS 27.2.1. In a separate Chrome profile, installed the v19 game via Chrome's PWA API and observed standalone display mode with an active service worker. Saved at Egypt's assessment, closed the app, stopped the origin server, confirmed it was unreachable, and relaunched. Completed the reserve plan and debrief, then verified the aerial screw in the stored v5 chronicle. | Pass |
+| Native Chrome recovery in the installed app | With the origin still stopped, exported and read the completed chronicle, rejected a malformed file, then imported the valid export and inspected the aerial screw. | Pass |
+| Native Chrome installed update handoff | Started an installed v17 client and offered v19 from the same local origin. The v17 client remained controlled by v17 until **Restart with new version**. A v17 save write left the new key unchanged; after restart, the v19 standalone app resumed Egypt. | Pass |
+| Physical and missing native browsers | Physical iOS and Android devices were unavailable. The SafariDriver session was blocked by Safari's disabled Allow Remote Automation setting; native desktop Edge was unavailable. No native mobile installation, rotation, screen-reader, or installed app results are claimed. | Open, blocks release |
+
+The review fixes were rerun with 61 Node tests, 61 Chromium browser tests, five dedicated accessibility checks, `npm run check`, strict OpenSpec validation of the four affected or prerequisite changes, and `git diff --check`. The two hosted review requests did not produce replies before the local review was performed.
+
+Rollback preserves the version 5 parser and versioned storage key. Hide the Egypt entry and publish a new shell revision so the installed app receives the rollback through the restart handoff.

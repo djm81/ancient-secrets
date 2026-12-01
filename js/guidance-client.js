@@ -1,4 +1,4 @@
-import { fallbackGuidance, summarizeForGuidance, validateGuidance } from './game-core.js?rev=v18';
+import { fallbackGuidance, summarizeForGuidance, validateGuidance } from './game-core.js?rev=v19';
 
 export async function requestGuidance(state, tier, endpoint = '') {
   const fallback = fallbackGuidance(state, tier);

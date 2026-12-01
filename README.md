@@ -87,7 +87,7 @@ The live guide is deliberately optional. By default, `js/runtime-config.js` cont
 1. Deploy `workers/maestro-guide.js` with Cloudflare Wrangler.
 2. Add `OPENAI_API_KEY` as a Worker secret; never add it to repository files or `js/runtime-config.js`.
 3. Set Worker `ALLOWED_ORIGIN` to the published GitHub Pages origin. `wrangler.toml` provisions a five-requests-per-minute Worker rate-limit binding; retain it (and use an account-unique `namespace_id`) and add a Cloudflare WAF rate-limit rule for `POST /api/maestro-guide` as a second edge boundary. The Worker fails closed if an AI key is present without its origin or rate-limit binding.
-4. Set `MAESTRO_GUIDE_ENDPOINT` in `js/runtime-config.js` to the public Worker URL.
+4. Set `MAESTRO_GUIDE_ENDPOINT` in `js/runtime-config.js` to the public Worker URL ending in `/api/maestro-guide`. The Worker serves guidance only at this path, so the handler and the documented WAF rule cover the same route.
 
 Rollback is immediate: clear that endpoint or disable the Worker. The static game and authored hints continue to work.
 
@@ -135,6 +135,6 @@ The three dialogue backdrops are local WebP files generated with Codex’s built
 
 ## Publish with GitHub Pages
 
-The included workflow builds the repository with Jekyll and deploys it whenever `main` is pushed. Egypt adds same-origin static files and a version 5 chronicle migration. No deployment variable is required. If a rollback is needed after players save in version 5, publish a forward fix that hides the Egypt entry while keeping the version 5 parser and chronicle data. Increment the shell revision so players receive the fix through the usual restart prompt. In the repository’s **Settings → Pages**, choose **GitHub Actions** as the source once. The site root then launches the game automatically through `index.html`; no filename needs to be added to the URL.
+The included workflow builds the repository with Jekyll and deploys it whenever `main` is pushed. Egypt adds same-origin static files and a version 5 chronicle migration. The updated game saves under a versioned key and reads the old key only when no version 5 save exists. An older open client can continue using its own save during the update. No deployment variable is required. If a rollback is needed after players save in version 5, publish a forward fix that hides the Egypt entry while keeping the version 5 parser and chronicle data. Increment the shell revision so players receive the fix through the usual restart prompt. In the repository’s **Settings → Pages**, choose **GitHub Actions** as the source once. The site root then launches the game automatically through `index.html`; no filename needs to be added to the URL.
 
 To preview locally, open `index.html` in a browser. The root page now introduces the project before linking into the game.

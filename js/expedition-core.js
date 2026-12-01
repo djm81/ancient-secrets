@@ -1,4 +1,4 @@
-import { BABYLON_CONTENT, BABYLON_ID, EGYPT_CONTENT, EGYPT_ID, ERAS, FINOPS_DOMAINS } from './era-content.js?rev=v18';
+import { BABYLON_CONTENT, BABYLON_ID, EGYPT_CONTENT, EGYPT_ID, ERAS, FINOPS_DOMAINS } from './era-content.js?rev=v19';
 
 export { BABYLON_ID, FINOPS_DOMAINS };
 
@@ -148,6 +148,7 @@ export function advanceBabylonAudit(expedition, eraId, stage) {
   if (era.status !== 'in-progress' || AUDIT_NEXT_STAGE[era.attempt.stage] !== stage) throw new Error('That Babylon audit transition is invalid.');
   const next = structuredClone(expedition);
   next.eras[eraId].attempt.stage = stage;
+  next.eras[eraId].lastFailure = null;
   return next;
 }
 

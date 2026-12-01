@@ -49,3 +49,15 @@ If the expedition block of an otherwise valid save is malformed, the game SHALL 
 - **GIVEN** a current-schema save with valid Florence state and run but a Babylon attempt missing a required field
 - **WHEN** the save is parsed
 - **THEN** the base game resumes normally and a fresh expedition is attached, with no exception thrown
+
+#### Scenario: An older open client cannot change the migrated chronicle
+
+- **GIVEN** an older tab and an updated client share an origin
+- **WHEN** the updated client resumes a legacy chronicle and the older tab later writes or removes its own save
+- **THEN** the updated client can resume its saved expedition from its versioned key
+
+#### Scenario: Unknown import fields stay outside the restored game
+
+- **GIVEN** a chronicle has valid mastery scores and curiosities plus unknown fields in those records
+- **WHEN** the player imports it
+- **THEN** the four scores and five curiosities restore in the game's defined order, without rendering unknown fields

@@ -150,3 +150,19 @@ test('@a11y Wave A: the Codex hub has no automated accessibility violations', as
   await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
   expect((await new AxeBuilder({ page }).include('#expedition').analyze()).violations).toEqual([]);
 });
+
+test('Babylon: a saved audit resumes at the accepted stage', async ({ page }) => {
+  await openBabylonAudit(page);
+  await page.getByRole('button', { name: 'Mark the tablet line as doubtful' }).click();
+  await page.locator('#babylon-delivery').selectOption('90');
+  await page.getByRole('button', { name: 'Confirm the corrected total' }).click();
+  await page.reload();
+  await page.getByRole('button', { name: 'Continue Chronicle' }).click();
+  await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+  await page.getByRole('button', { name: 'Resume Babylon' }).click();
+  await expect(page.getByRole('heading', { name: 'Apply the public silver rule' })).toBeVisible();
+  await page.locator('#babylon-rate').selectOption('20');
+  await page.getByRole('button', { name: 'Apply the lawful rate' }).click();
+  await page.getByRole('button', { name: 'Seal the corrected entry' }).click();
+  await expect(page.getByRole('heading', { name: 'The jars are counted; the claim is bounded.' })).toBeVisible();
+});

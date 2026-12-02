@@ -46,6 +46,9 @@ test('withdraw keeps clues, grants reduced credit, and a later pass never demote
   assert.equal(withdrawn.eras[BABYLON_ID].status, 'withdrawn');
   assert.equal(withdrawn.eras[BABYLON_ID].clues.length, 3);
   assert.equal(withdrawn.eras[BABYLON_ID].bestCredit, 1);
+  const unfinishedAnswers = [true, true];
+  unfinishedAnswers.length = 3;
+  assert.throws(() => applyDebriefAnswers(withdrawn, BABYLON_ID, 'withdrawn', unfinishedAnswers), /Finish every debrief question/);
   const debriefedWithdrawal = applyDebriefAnswers(withdrawn, BABYLON_ID, 'withdrawn', [false, false, false]);
   const retry = beginEra(debriefedWithdrawal, BABYLON_ID, 10);
   assert.deepEqual(retry.eras[BABYLON_ID].clues, ['deliveries', 'ledger', 'law']);

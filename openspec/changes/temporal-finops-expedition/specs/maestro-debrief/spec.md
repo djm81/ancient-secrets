@@ -34,6 +34,24 @@ Each era's debrief SHALL ask exactly three authored multiple-choice questions th
 - **WHEN** the questions are presented
 - **THEN** they come from that era's fixed authored bank of three, with only option order varying by seed
 
+#### Scenario: An answer is committed for the round
+
+- **GIVEN** any passage into Leonardo's debrief
+- **WHEN** the player chooses an answer
+- **THEN** the answer is fixed for the question and all the question's options become unavailable
+- **AND THEN** correct feedback shows a green rule and explains the reasoning
+- **AND THEN** incorrect feedback shows a red rule, explains the selected mistake, and states and explains the correct answer
+- **AND THEN** the result is available as text and to assistive technology
+
+#### Scenario: A new round practices the same ideas
+
+- **GIVEN** the player finishes three questions
+- **WHEN** the game shows the result
+- **THEN** it shows the number correct out of three and offers to record the result or repeat the debrief
+- **AND WHEN** the player repeats the debrief
+- **THEN** the same questions start a new round with reordered options and no old answers or feedback
+- **AND THEN** partial and repeated rounds cannot accumulate credit or reduce previously earned mastery
+
 ### Requirement: MD-003 The closing Codex dialogue bridges all eras to the modern framework
 
 When all seven eras are complete, an authored closing dialogue SHALL walk the reconstructed Codex forward from Babylon to the present, explicitly naming the modern discipline's phases (Inform, Optimize, Operate) and four domains, crediting the FinOps Foundation framework, and stating that the game teaches concepts rather than granting certification.

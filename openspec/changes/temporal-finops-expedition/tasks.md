@@ -27,7 +27,8 @@ Ordering follows the repository discipline: spec → tests → failing evidence 
 - [x] B1. Author and integrate Egypt’s nilometer forecasting and granary budgeting trial, stage hints, debrief, mastery, and aerial screw. Record failing and passing evidence for the trial, save migration, and browser route.
 - [x] B1a. Produce and review Egypt’s three illustrations, verify explicit offline download, and record desktop, mobile, and cross-browser evidence.
 - [ ] B1b. Clear outstanding Wave A physical-device and installed-app release gates before promoting Egypt to the public site.
-- [ ] B2. Author Athens content (tribute allocation, liturgies, cost-per-trireme) + tests → implement → evidence.
+- [x] B2. Integrate Athens tribute allocation, trierarchy, cost per readied trireme, debrief, ornithopter, and version 6 save migration. Record the trial, replay, and migration evidence.
+- [x] B2a. Produce and review the Athens illustration pack. Verify the opt-in download and offline decode. Record shared Codex button alignment evidence.
 - [ ] B3. Author Rome content (farmed-contract commitment choice, publicani audit) + tests → implement → evidence.
 - [ ] B4. Write art briefs and generate/curate/optimize the image sets for Egypt, Athens, and Rome with alt text; keep the payload-budget check green (EE-006).
 - [ ] B5. Verify Act I → Act II unlocks and domain tagging for eras 1–4 match the design mapping table (TH-002, FM-001); update Ledger data; run gates and record manual era walkthrough evidence.

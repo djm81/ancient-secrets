@@ -189,3 +189,23 @@ Status: **Wave A in progress** — Babylon is the first vertical slice. Assumpti
 - Red. `node --test tests/save-recovery.test.js tests/worker.test.js` failed the four targeted assertions for unknown fields, early byte-bound cancellation, rate limiting before body read, and route enforcement. The focused three-case browser run failed because the old key was rewritten to v5, Shift+Tab moved out of the expedition controls, and Babylon resumed at investigation instead of the saved silver stage.
 - Green. All 61 Node and 61 Chromium browser tests passed, including the four save/Worker tests and three focused browser regressions. All five dedicated accessibility checks passed. The fixture helper now deliberately resets both keys when replacing its synthetic chronicle between scenarios.
 - Native Chrome 157.0.8103.80 on macOS passed an actual standalone v19 install, offline relaunch and Egypt completion with the server stopped, file export/import, and explicit v17-to-v19 update. A v17 save write left the new Egypt save intact. The physical-device matrix remains open.
+
+## Wave B2 Athens
+
+- Started 2 December 2026, Europe/Berlin.
+- First command `node --test tests/athens-expedition.test.js`. The assertions should fail while the Athens registry, trial, and version 6 migration are absent.
+- The same command must pass after implementation. Browser and offline evidence belongs in the Wave B2 validation matrix.
+- Red run on 2 December 2026 at 09:25 CET. Five cases failed because the Athens trial and registry were absent and the save version remained 5.
+
+### Codex control alignment follow-up
+
+- Started 2 December 2026, Europe/Berlin. The Playwright CLI alignment probe checks workshop gaps, clue-card button baselines, trial control width, and debrief padding in Babylon, Egypt, and Athens. First run should show the missing or inconsistent spacing. Run the same probe after the layout change at 1280 × 800 and 390 × 844.
+- Red run on 2 December 2026 at 09:39 CET. Workshop gap, clue baselines, trial edges, and debrief edges or padding failed across Babylon, Egypt, or Athens. Browser snapshots came from the live game with a synthetic post-Florence chronicle.
+- Interrogate replay extension. The unit test failed with zero retained clues after withdrawal from a previously completed Athens revisit. The accepted path must retain the earned folio and carry the recorded clues into a different case.
+- Green checks on 2 December 2026 at 09:42 CET. The Athens unit suite passed all five tests, including the completed-revisit retry. Playwright passed 52 alignment assertions in Babylon, Egypt, and Athens at 1280 × 800, 844 × 390, 390 × 844, and 320 × 568. The complete Athens browser playthrough also passed.
+
+### Leonardo’s quiz follow-up
+
+- Started 2 December 2026, Europe/Berlin. The Playwright CLI quiz probe checks disabled choices, answer explanations, green and red rules, the final score, a fresh quiz round, and unchanged recorded mastery until the player records a result. Expected red result before implementation: choices remain enabled after an answer.
+- Red runs. Playwright reproduced that a submitted Babylon choice could be replaced. The Node debrief check also reproduced a missing-answer array being counted as complete.
+- Green runs finished 2 December 2026 at 09:50 CET. The Node test rejects an incomplete answers array. The Playwright CLI quiz probe passed in Babylon, Egypt, and Athens. Each withdrawal debrief locked the first choice, explained a miss in red and a correct choice in green, graded 2 of 3, then graded a fresh round at 3 of 3. No quiz credit was stored before recording. The Browser plugin confirmed both feedback states and the retry on the Athens phone viewport.

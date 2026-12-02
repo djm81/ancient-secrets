@@ -61,3 +61,10 @@ If the expedition block of an otherwise valid save is malformed, the game SHALL 
 - **GIVEN** a chronicle has valid mastery scores and curiosities plus unknown fields in those records
 - **WHEN** the player imports it
 - **THEN** the four scores and five curiosities restore in the game's defined order, without rendering unknown fields
+
+#### Scenario: Version 5 to version 6 preserves Egypt and Babylon
+
+- **GIVEN** a version 5 chronicle includes a Babylon folio or an active Egypt attempt
+- **WHEN** the updated player resumes the chronicle
+- **THEN** the earlier era data and mastery are preserved, and Athens is independently available
+- **AND THEN** the updated client saves to its version 6 key, which a version 5 tab cannot overwrite or remove through its normal save path

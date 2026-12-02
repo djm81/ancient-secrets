@@ -1,6 +1,6 @@
 # Validation matrix: temporal-finops-expedition
 
-Status: **Babylon and Egypt browser evidence recorded.** Five era implementations, real-device offline confirmation, and the broader physical viewport matrix remain pending. See the Wave B1 matrix below and `tasks.md`.
+Status: **Babylon, Egypt, and Athens browser evidence recorded.** Four era implementations, real-device offline confirmation, and the broader physical viewport matrix remain pending. See the Wave B1 and B2 matrices and `tasks.md`.
 
 | Requirement | Evidence type | Evidence | Status |
 |---|---|---|---|
@@ -111,3 +111,26 @@ The game checks used the same `524d7470dea728a98d8f01dc99c6df96968bdc5d` runtime
 | TalkBack | TalkBack 15.0 was enabled and Android listed its service as enabled. With its **Display speech output** option selected, browser debugging controls triggered Egypt's clue counter (**2 of 3 clues recorded.**) and wrong-forecast feedback (**You chose a harvest from a different flood mark.**). Both updates were visible in the game. The captures showed no TalkBack speech overlay, and the device log did not confirm either utterance. Gesture navigation and announcements remain unverified. | Partial |
 
 Wave A A11 and Wave B1 B1b remain open. The release still needs the required physical iOS and Android play checks, verified cold offline launch and saved-state recovery from an installed mobile app, and actual VoiceOver and TalkBack announcement evidence. The linked prerequisite matrices still track native desktop Safari and Edge coverage. Native desktop Chrome's installed offline, update, and recovery results remain recorded above.
+
+## Wave B2 Athens and Codex layout
+
+Verified 2 December 2026, Europe/Berlin. Browser and Playwright CLI used a synthetic version 5 post-Florence chronicle with a completed Babylon folio. The trial, debrief, and workshop controls ran in the actual game.
+
+| Scenario | Observed result | Evidence |
+| --- | --- | --- |
+| Victory unlocks Athens and preserves older eras | The workshop offered all three Act I levels. Migrated Babylon retained its folio. The Node migration test retained Egypt at assessment and preserved the earlier mastery and invention. Removing the older key in a second Chromium tab left the version 6 Athens attempt available on reload. | Browser, Playwright CLI, and `tests/athens-expedition.test.js` |
+| Seeded choices, guidance, and feedback | All 48 seeds offered one valid allocation, one fair and sufficient pledge, and one supported unit cost. Chromium rejected a bad allocation and a pledge from the prior trierarch. The allocation button retained focus after rejection. All three authored guidance tiers gave distinct stage-specific text. | Node and Playwright CLI |
+| Withdrawal and replay | Chromium resumed the pending withdrawal debrief and then kept the three clues in a changed case. Interrogate reproduced a second-withdrawal bug after a prior completion. The corrected regression retains the clues, chooses a different case, and keeps earned credit, the ornithopter, and Act II progress. | Playwright CLI and the completed-revisit regression in `tests/athens-expedition.test.js` |
+| Funded fleet and unit-cost consequence | The correct path posted a silver cost per readied trireme. On the other path, a wrong unit cost left the public line blank after reload. Leonardo explained the calculation, the unit test confirmed the lower trial credit, and both outcomes revealed the ornithopter after debrief. The workshop showed Act II readiness at two recovered folios. | Browser, Playwright CLI, and Node |
+| Optional art and offline play | Chromium requested no Athens art before entry and cached none during play before explicit consent. Athens completed offline without the art pack. After consent, all three WebP files decoded offline. The revised portrait has no standing scale. The table shows a plain beam, cord-hung pans, a small bronze weight, and irregular coins. | Playwright CLI and [Athens art record](../../../assets/era-packs/athens/ART_MANIFEST.md) |
+| Codex button alignment | Workshop, clue, trial, and debrief checks passed for Babylon, Egypt, and Athens at 1280 × 800, 844 × 390, 390 × 844, and 320 × 568. The Browser plugin also inspected all three trials. Chromium resumed Athens with focus on the active heading, reached the choice by keyboard, and reported zero axe violations in the Athens trial with default and high-contrast settings. Reduced-motion mode stayed enabled on the narrow offline run. | Browser and Playwright CLI |
+
+Independent Interrogate reviewers exercised trial transitions, save continuity, offline play, and the player flow. Two reviewers independently reproduced the completed-revisit defect. The mechanics sweep also passed 1,152 debrief combinations and 2,400 exact save/resume checkpoints. The offline reviewer completed Athens without the pack in Chromium. The experience reviewer ran the five Athens Node tests and could not bind a local server for a separate browser run.
+
+Final local gates passed with 66 unit tests, 61 repository browser tests, and five repository accessibility tests. Strict OpenSpec validation and `git diff --check` passed. The Browser and Playwright checks use desktop and emulated viewport sizes. Physical-device, installed mobile cold-launch, and screen-reader announcement checks remain open for public promotion.
+
+To roll back Athens after release, hide its selection with a forward fix and keep the version 6 parser, chronicle key, and existing folio data. Use a new app-shell revision for the rollback.
+
+### Leonardo’s quiz
+
+On 2 December 2026, Playwright exercised each Act I withdrawal quiz in Chromium at 390 × 844. After the first choice, all options became disabled, focus moved to the written result, and Tab reached the next-question control. The incorrect result kept the dark red edge and showed both the selected option's reasoning and the correct answer with its reasoning. The correct result used a dark green edge and explained the correct choice. Each quiz scored two of three, then reordered the options for a fresh round that scored three of three. Local mastery did not change until the player recorded a result. Browser inspection confirmed the text and both colors in Athens. The independent handler probe ran all eight answer patterns for each era. An unrecorded round restarts if the page reloads. The trial outcome and recorded mastery remain saved.

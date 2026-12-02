@@ -8,4 +8,4 @@
 
 ## Manual/service follow-up
 
-After CodeRabbit is installed for the GitHub repository, open or update a non-draft pull request targeting `dev` and confirm its review/check appears. This external integration confirmation cannot be performed from a local checkout without the GitHub App installation.
+After CodeRabbit is installed for the GitHub repository, open or update a non-draft pull request targeting `dev` and confirm its review/check appears. PR #24 had green GitHub CI and an independent browser review on 2 December 2026. A hosted CodeRabbit review remained unverified. [Independent review evidence](https://github.com/djm81/ancient-secrets/pull/24#issuecomment-7343219617)

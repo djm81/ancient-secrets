@@ -134,3 +134,11 @@ To roll back Athens after release, hide its selection with a forward fix and kee
 ### Leonardo’s quiz
 
 On 2 December 2026, Playwright exercised each Act I withdrawal quiz in Chromium at 390 × 844. After the first choice, all options became disabled, focus moved to the written result, and Tab reached the next-question control. The incorrect result kept the dark red edge and showed both the selected option's reasoning and the correct answer with its reasoning. The correct result used a dark green edge and explained the correct choice. Each quiz scored two of three, then reordered the options for a fresh round that scored three of three. Local mastery did not change until the player recorded a result. Browser inspection confirmed the text and both colors in Athens. The independent handler probe ran all eight answer patterns for each era. An unrecorded round restarts if the page reloads. The trial outcome and recorded mastery remain saved.
+
+## Pages promotion rehearsal, 2 December 2026
+
+The candidate applies the Egypt and Athens commits from `dev` onto the current `main` release tree. Before the documentation changes, its tree matched `dev` at `4caef16`.
+
+Chromium opened the project-relative `/ancient-secrets/` landing page and launched the version 17 shell from `main`. A synthetic version 4 chronicle with a completed Babylon folio migrated to version 6 under the candidate. A still-open version 17 tab wrote its legacy save without changing the new Athens save. **Restart with new version** activated shell version 21, resumed Athens at one recorded clue, and retained the clue through an offline reload.
+
+The maintainer deferred physical Android play, installed-app, and TalkBack checks for this promotion on 2 December 2026 because an Android device was unavailable. The deferral applies to this promotion. Physical iPhone and VoiceOver results remain open until recorded.

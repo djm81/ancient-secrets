@@ -4,7 +4,7 @@
 
 The game currently ends when the player uncovers the trapdoor and meets the Maestro. That ending is a beginning we never use. Leonardo da Vinci historically collaborated with Luca Pacioli — the Franciscan friar who codified double-entry bookkeeping in *Summa de Arithmetica* (1494) and whose *Divina Proportione* Leonardo illustrated. This gives the game an authentic, unexploited bridge between Renaissance craft and the modern FinOps discipline (finops.org/framework).
 
-No existing game teaches FinOps — the operating model of Inform, Optimize, Operate; the domains of understanding cost, quantifying value, optimizing usage, and managing the practice — by translating it back into the financial operations real civilizations actually ran: Babylonian temple ledgers, Egyptian grain forecasting, Athenian tribute allocation, Roman tax-farming commitments, Templar letters of credit, and Medici double-entry books. The expedition makes the player *practice* each discipline with the materials, arithmetic, and constraints of its era, then debrief with Leonardo, who names what the player understood, what they missed, and how the same discipline reappears in every age including ours.
+The expedition uses historical financial practices such as temple ledgers, grain forecasts, and civic contributions to teach ideas from the FinOps Framework. Players make decisions with the resources and constraints of each era. Leonardo's debrief connects the results to practices in use today.
 
 ## Story premise
 
@@ -59,7 +59,7 @@ After the current game is solved, the Maestro reveals the **Codex Rationum** —
 
 ## Wave B1 implementation
 
-The next authored folio is Egypt. It adds a complete investigation and debrief alongside Babylon and leaves the other era routes in the backlog. Egypt's optional illustrations download from the workshop under the existing offline pack policy. The level remains playable without them, and requires no new network endpoint or deployment secret.
+Wave B1 implements Egypt alongside Babylon, with a complete investigation and debrief. Egypt's optional illustrations download from the workshop under the existing offline pack policy. The level remains playable without them, and requires no new network endpoint or deployment secret.
 
 ## Out of scope
 
@@ -67,4 +67,4 @@ The next authored folio is Egypt. It adds a complete investigation and debrief a
 
 ## Wave B2 Athens slice
 
-Athens is the next authored folio. The Piraeus trial asks players to balance three public obligations, assign the remaining trierarchy under a stated fairness rule, and post the full cost per readied trireme. Babylon and Egypt remain independently playable. Rome stays in the Wave B backlog. The Athens illustration pack follows the existing explicit download policy.
+Wave B2 implements Athens. The Piraeus trial asks players to balance three public obligations, assign the remaining trierarchy under a stated fairness rule, and post the full cost per readied trireme. Babylon and Egypt remain independently playable. Rome stays in the Wave B backlog. The Athens illustration pack follows the existing explicit download policy.

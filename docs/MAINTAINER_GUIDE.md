@@ -1,0 +1,44 @@
+# Maintainer guide
+
+The Maestro's Secret uses vanilla browser modules and local save data. The GitHub Pages workflow publishes the static game. The optional Cloudflare Worker can reword an authored hint through a validated request. Game progression, hints, and saves work with the Worker disabled.
+
+## Verify the game
+
+Use Node.js 22 or newer and install the browser-test dependencies.
+
+```bash
+npm ci
+npx playwright install chromium
+npm run check
+npm test
+npm run test:browser
+npm run test:a11y
+git diff --check
+openspec validate temporal-finops-expedition --strict
+openspec validate responsive-investigative-surface --strict
+openspec validate installable-offline-web-app --strict
+ruby scripts/check-coderabbit-config.rb
+```
+
+Use the recorded scenarios for [Florence controls and viewport coverage](../openspec/changes/responsive-investigative-surface/validation.md), [offline launch and save recovery](../openspec/changes/installable-offline-web-app/validation.md), and [Babylon, Egypt, and Athens](../openspec/changes/temporal-finops-expedition/validation.md). The [roadmap](../openspec/IMPLEMENTATION_ORDER.md) links each release prerequisite to its evidence.
+
+The [CodeRabbit policy](../.coderabbit.yaml) applies to ready-for-review pull requests into `dev` and `main` when the GitHub App is installed. GitHub CI and the recorded manual checks are separate gates.
+
+## Optional AI guidance
+
+By default, the empty endpoint in [`js/runtime-config.js`](../js/runtime-config.js) selects authored guidance.
+
+1. Deploy [`workers/maestro-guide.js`](../workers/maestro-guide.js) with Cloudflare Wrangler.
+2. Store `OPENAI_API_KEY` as a Worker secret. Keep it out of repository files.
+3. Set `ALLOWED_ORIGIN` to the published Pages origin. Keep the five-requests-per-minute binding from [`wrangler.toml`](../wrangler.toml), use an account-unique `namespace_id`, and configure an edge rate limit for `POST /api/maestro-guide`. The Worker requires both the origin and rate-limit binding when an AI key is configured.
+4. Set `MAESTRO_GUIDE_ENDPOINT` in [`js/runtime-config.js`](../js/runtime-config.js) to the public Worker URL ending in `/api/maestro-guide`.
+
+Clear the endpoint or disable the Worker to return to authored guidance.
+
+## Promote to GitHub Pages
+
+GitHub Pages uses **Settings → Pages → Source → GitHub Actions**. The [Pages workflow](../.github/workflows/jekyll-gh-pages.yml) runs the game and accessibility checks before building and publishing `main`. Its manual trigger can republish the current `main` after Pages is re-enabled.
+
+Before approving a promotion, check the [expedition release evidence](../openspec/changes/temporal-finops-expedition/validation.md) and the [offline release evidence](../openspec/changes/installable-offline-web-app/validation.md). After deployment, open the public [home page](https://djm81.github.io/ancient-secrets/) and launch the game in a fresh browser session. Check an existing chronicle and confirm that the update waits for **Restart with new version**.
+
+After version 6 has been published, use a forward fix to hide a problematic expedition while retaining the version 6 save reader and stored progress. Increment the app-shell revision so installed clients get the fix through the restart prompt.

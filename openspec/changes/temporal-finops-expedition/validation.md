@@ -142,3 +142,7 @@ The candidate applies the Egypt and Athens commits from `dev` onto the current `
 Chromium opened the project-relative `/ancient-secrets/` landing page and launched the version 17 shell from `main`. A synthetic version 4 chronicle with a completed Babylon folio migrated to version 6 under the candidate. A still-open version 17 tab wrote its legacy save without changing the new Athens save. **Restart with new version** activated shell version 21, resumed Athens at one recorded clue, and retained the clue through an offline reload.
 
 The maintainer deferred physical Android play, installed-app, and TalkBack checks for this promotion on 2 December 2026 because an Android device was unavailable. The deferral applies to this promotion. Physical iPhone and VoiceOver results remain open until recorded.
+
+### Physical iPhone Safari launch
+
+On 2 December 2026, remote Safari Web Inspector confirmed that a physical iPhone loaded the promotion candidate over HTTPS. The game document and web app manifest returned HTTP 200. The game selected phone portrait layout and offered **Continue Chronicle** for the synthetic test save. Touch playthrough, spoken VoiceOver feedback, and installed offline cold launch remain open.

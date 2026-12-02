@@ -12,11 +12,15 @@ Future era packs are an explicit player action. The app shows approximate size a
 
 ## Updates and saves
 
+During installation, the root, `index.html`, and `maestros-secret.html` precache requests use `cache: 'reload'` to bypass a still-fresh browser HTTP cache entry from an older deployment. Other core requests retain their existing cache behavior. A single `cache.addAll` batch preserves all-of installation: any failed core request rejects installation. The repair advances the shell cache, lifecycle import, and worker registration together to v23; routing, activation, saved data, and retained caches are unchanged.
+
 A newly installed worker waits. The UI shows a non-modal “A new edition is ready after this chronicle” state; activation occurs after explicit restart or a clean title-screen/new-chronicle boundary. The worker records the client that requested restart, activates without claiming every controlled client, and sends `UPDATE_READY` only to that client; that client reloads into the new edition while other active chronicles remain with their existing worker and cache. Save writes remain local and occur after material transitions plus lifecycle suspension. Export/import is a user-initiated, schema-validated local file flow for recovery; it is not a cloud feature and does not claim storage continuity between browser and installed instances.
 
 ## Platform behavior
 
 The in-game Install control handles `beforeinstallprompt` only when feature-detected. Otherwise it presents neutral platform instructions; it never reports failure because a browser declines installation promotion. Home Screen and Add to Dock paths are manual QA targets. No core feature requires installation, notifications, background execution, or a specific browser.
+
+The cached game generates music and effects locally. Audio activation runs from a completed click, including a touch-generated or assistive click. The keyboard activation handler also covers controls that handle Enter or Space directly.
 
 ## Rollback
 

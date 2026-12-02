@@ -92,7 +92,7 @@ Every new scene and dialogue follows the standards already specified in `experie
 
 ### Authoring pipeline (build-time, never runtime)
 
-- Images are generated during authoring with an image-generation skill from authored art briefs (one brief per image recorded alongside `era-content.js`: composition, period-accurate details, palette, mood). Generated candidates are curated by hand; the chosen image is optimized (modern compressed format, e.g. WebP/AVIF with fallback) and committed under `assets/eras/<era>/`.
+- Images are generated during authoring with an image-generation skill from authored art briefs (one brief per image recorded alongside `era-content.js`: composition, period-accurate details, palette, mood). Generated candidates are curated by hand; the chosen image is optimized (modern compressed format, e.g. WebP/AVIF with fallback) and committed under `assets/eras/<era>/` or `assets/era-packs/<era>/` for explicitly downloaded packs.
 - Historical review is part of curation: no anachronistic instruments, scripts, or architecture in the selected images.
 
 ### Budgets and accessibility
@@ -112,3 +112,33 @@ No framework, no router, no build step is added. The expedition reuses the exist
 - **Wave D — polish & proof:** Ledger of Mastery surface polish, invention gallery states, README/attribution, full validation matrix.
 
 Each wave lands behind the previous one's evidence; the game ships playable after every wave because eras are independently reachable.
+
+## 7. Wave B1 implementation slice
+
+**The Measure of the River.** At a Theban granary around 1300 BCE, Merit must finish her assessment before the boats leave. The apprentice studies the historical flood record, a grain assessment rule, and the two granaries' obligations. The flood record, grain shares, and reserve exercise use fictional numbers and local rules. Leonardo links the exercise to Planning & Estimating, Forecasting, and Budgeting under Quantify Business Value.
+
+The player matches this year's nilometer mark to the comparable harvest among three recorded seasons, calculates a fifth of the forecast for the granary assessment, then assigns that share to the quay, village, and lean-year reserve. A wrong choice gets stage-specific feedback and leaves the player at the current stage. A correct budget visibly fills the reserve. Leonardo asks three questions and reveals the aerial screw after debrief. Withdrawal carries the latest mistake or unfinished stage to Leonardo. Clues remain available on retry, and the next seed changes the forecast case after withdrawal.
+
+Keep the shared era registry and attempt shape. Store Egypt's stage and seed in the same chronicle block as Babylon. A correct choice advances the stage immediately. Reconstruct the validated forecast and assessment from the seed on resume, which avoids storing duplicate values. A version 4 chronicle gains the fresh Egypt entry in version 5 while preserving Babylon. Version 5 writes to its own browser-storage key. A remaining older client can read, write, or remove only the legacy key. The updated client reads the legacy key only when the version 5 key is absent. Egypt's artwork has an explicit per-era offline download in the workshop. Completing that download makes all three illustrations available offline without putting them in the opening request or the application install precache. The pack uses a distinct asset path so an older active service worker with Babylon’s automatic art cache cannot store Egypt art before consent. Trial controls, clue text, and progression also work when art is unavailable.
+
+Egypt is independently selectable alongside Babylon. This slice implements only Egypt's route and aerial screw alcove. Act II content and the remaining Wave B tasks retain their own backlog entries. Native Wave A and installed app evidence remains a release dependency.
+
+## 8. Wave B2 implementation slice
+
+**The Price of an Oar.** An envoy wants the harbor's accounts displayed before the fleet sails. Mneson, a fictional banker at Piraeus around 447 BCE, asks the apprentice to balance a season's tribute across fleet readiness, Parthenon works, and the festival. A citizen's separate trierarchy contribution closes the fleet's funding gap. The case uses fictional amounts and an authored rotation rule. Athens' public inscriptions record a portion of allied tribute. The trial's spending plan is a fictional document. [Athenian Tribute List, IG I³ 259](https://www.atticinscriptions.com/inscription/IGI3/259)
+
+The three clues establish the tribute and fleet target, the temple and festival obligations, and the trierarchy candidates. The choices use whole silver minae. A valid allocation spends exactly the tribute and meets every obligation. The valid assignment covers the gap and follows the rotation rule. The unit cost is the sum of tribute spent on the fleet and the citizen's pledge divided by the number of ships readied. An unsupported allocation or assignment stays at the same stage and explains the issue. An incorrect unit-cost entry still allows the funded fleet to sail. The public account leaves that figure open for correction, and Leonardo names the missed calculation before asking his three fixed questions. The trial credit reflects the missed calculation. A finished folio reveals the ornithopter.
+
+Use the existing expedition registry and persist only the seed, stage, and outcome. Treat an incorrect posted unit cost as an authored category on a passed Athens trial. The approved allocation, eligible sponsor, and actual unit cost derive from the preset. The next Athens retry after withdrawal keeps the clues and changes the case. Version 6 reads version 5 when its own key is absent and preserves Babylon and Egypt, including in-progress attempts. Athens is the third Act I choice. Any two completed Act I folios satisfy the threshold and announce readiness in the Codex. The Act II destinations open as they are authored.
+
+### Athens art briefs
+
+- **Piraeus harbor.** Look out from a timber portico at early light. Set shipsheds and oared vessels beyond a limestone quay. Use deep marine teal, warm stone, and shadows on the left behind the title.
+- **Mneson.** Show the fictional banker in an umber mantle and a terracotta chiton. Frame him chest-up in a timber stall, with light on his face and no modern items.
+- **Tribute table.** Show worn silver owls, a balance, a wax tablet, a stylus, and ship's rope against dark timber. Keep budget entries and all instructions in accessible HTML. Use the same sea-washed palette as the harbor.
+
+The workshop and all three Act I levels share button padding, minimum height, and group spacing. The three era choices align in a row on wide screens and stack on phones. Clue buttons align along the bottom of their desktop cards. Trial actions and debrief choices share the width of their panels.
+
+### Leonardo's quiz
+
+Each question accepts one choice per round. After a miss, the feedback explains both the chosen option and the correct one. After the third question, the player sees the number correct out of three and can record that round or repeat it before leaving. A correct answer earns one point in the quiz result. A miss earns zero. The Ledger keeps the best recorded era credit. The trial outcome still decides whether the folio and invention are earned. Repeating the quiz neither replays the trial nor adds points to previously earned mastery.

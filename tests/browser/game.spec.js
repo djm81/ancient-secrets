@@ -1,14 +1,17 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const saveKey = 'maestros-secret:chronicle';
+import { LEGACY_SAVE_KEY, SAVE_KEY } from '../../js/game-core.js';
 const run = { route: 'fresco', gearRoute: 'well', code: [1, 2, 3, 4], bellPattern: [0, 1, 2] };
 const baseFlags = { mirrorTaken: false, noteRead: false, keyTaken: false, breadTaken: false, gearTaken: false, gearInstalled: false, trapdoorShown: false, chestOpen: false, lensTaken: false, cipherSeen: false, boxOpen: false, ornateTaken: false, catClicks: 0, wellUsed: false, duomoSolved: false, galleryVisited: false, bellSteps: [] };
 const secrets = { cat: false, pigeon: false, well: false, spiral: false, redbook: false };
 
 async function setChronicle(page, state, version = 1, chronicleRun = run) {
   await page.goto('/maestros-secret.html');
-  await page.evaluate(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), { key: saveKey, value: { version, savedAt: '2026-07-13T23:18:02+0200', state, run: chronicleRun } });
+  await page.evaluate(({ legacyKey, currentKey, value }) => {
+    localStorage.removeItem(currentKey);
+    localStorage.setItem(legacyKey, JSON.stringify(value));
+  }, { legacyKey: LEGACY_SAVE_KEY, currentKey: SAVE_KEY, value: { version, savedAt: '2026-07-13T23:18:02+0200', state, run: chronicleRun } });
   await page.reload();
 }
 
@@ -163,7 +166,7 @@ test('ID-002: a migrated bread reward still permits the baker dialogue without d
   await expect(page.getByRole('dialog', { name: 'The Baker’s Gift' })).toBeVisible();
   await page.getByRole('button', { name: 'Offer care' }).click();
   await expect(page.getByRole('button', { name: 'Select Fresh Bread' })).toHaveCount(0);
-  await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key)).state.dialogue.choices.baker, saveKey)).toBe('compassion');
+  await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key)).state.dialogue.choices.baker, SAVE_KEY)).toBe('compassion');
 });
 
 test('ID-001: Leonardo’s terminal dialogue requires a finale choice', async ({ page }) => {
@@ -192,7 +195,7 @@ test('ID-001: Leonardo’s terminal dialogue requires a finale choice', async ({
   await expect(light).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(dialogue).toBeVisible();
-  await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key)).state.dialogue.ending, saveKey)).toBeNull();
+  await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key)).state.dialogue.ending, SAVE_KEY)).toBeNull();
 });
 
 test('ID-001: Brother Matteo keeps the monk cipher route after a dialogue choice', async ({ page }) => {

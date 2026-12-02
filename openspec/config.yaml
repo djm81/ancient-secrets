@@ -12,7 +12,7 @@ context: |
   Constraints:
   - Static-first: core game progression, save/resume, and guidance fallback work without the Worker
   - No provider keys, player-entered text, accounts, or personal data in the browser payload
-  - Keep the experience compact; do not add scenes, generic chat, analytics, or unrelated framework migrations
+  - Keep the experience compact; add scenes only for the authored expedition; keep generic chat, analytics, and unrelated framework migrations out of scope
   - Preserve keyboard access, reduced-motion support, and meaningful feedback for every interactive change
 
   Development discipline:

@@ -10,6 +10,7 @@ The game is static-first but not yet an installable web app: it has no manifest,
 - Register a versioned service worker that precaches the core game shell, icons, and local fonts; era art is cached in the active release only after its era is first entered online. It never caches POST requests, AI responses, secrets, or optional model assets.
 - Self-host the game fonts so a cached game launch does not depend on Google Fonts.
 - Add an explicit per-client update handoff: a new service-worker version waits until the player restarts or accepts “restart with new version,” never interrupts an active chronicle, and retains the prior cache for other open chronicles.
+- Bypass the browser HTTP cache for unversioned entry HTML during shell installation so a new release cannot precache still-fresh HTML from an earlier release; keep the core install atomic.
 - Add local save export/import recovery and truthful storage messaging; installation must not promise that browser and installed-app storage are shared.
 - Let players optionally download future era packs for offline play, with a size disclosure and storage-estimate check. The base game remains small and available offline after its first successful launch.
 

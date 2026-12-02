@@ -1,8 +1,8 @@
-const CACHE_VERSION = 'maestros-secret-shell-v17';
+const CACHE_VERSION = 'maestros-secret-shell-v23';
 const CORE_ASSETS = [
   './', './index.html', './maestros-secret.html', './manifest.webmanifest',
-  './js/game-core.js?rev=v15', './js/expedition-core.js?rev=v15', './js/era-content.js?rev=v14', './js/guidance-client.js?rev=v15', './js/browser-storage.js?rev=v14', './js/runtime-config.js?rev=v14',
-  './js/save-recovery.js?rev=v15', './js/pwa-lifecycle.js?rev=v17',
+  './js/game-core.js?rev=v21', './js/expedition-core.js?rev=v21', './js/era-content.js?rev=v21', './js/guidance-client.js?rev=v21', './js/browser-storage.js?rev=v14', './js/runtime-config.js?rev=v14',
+  './js/save-recovery.js?rev=v21', './js/pwa-lifecycle.js?rev=v23', './js/era-packs.js?rev=v21',
   './assets/fonts/fonts.css', './assets/fonts/cinzel-500.ttf', './assets/fonts/cinzel-600.ttf',
   './assets/fonts/cinzel-700.ttf', './assets/fonts/eb-garamond-400.ttf', './assets/fonts/eb-garamond-500.ttf',
   './assets/fonts/eb-garamond-italic-400.ttf', './assets/icons/app-192.png', './assets/icons/app-512.png',
@@ -13,11 +13,14 @@ const CORE_ASSETS = [
 
 const cacheName = () => CACHE_VERSION;
 const offlineGame = () => new URL('./maestros-secret.html', self.registration.scope).toString();
-const eraAssetsPath = () => new URL('./assets/eras/', self.registration.scope).pathname;
+const babylonArtPath = () => new URL('./assets/eras/babylon/', self.registration.scope).pathname;
 let restartClientId = null;
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName()).then(cache => cache.addAll(CORE_ASSETS)));
+  const requests = CORE_ASSETS.map(asset => asset === './' || asset.endsWith('.html')
+    ? new Request(new URL(asset, self.registration.scope), { cache: 'reload' })
+    : asset);
+  event.waitUntil(caches.open(cacheName()).then(cache => cache.addAll(requests)));
 });
 
 self.addEventListener('activate', event => {
@@ -44,7 +47,7 @@ self.addEventListener('fetch', event => {
       .then(cache => cache.match(request,{ignoreSearch:true}).then(cached => cached || cache.match(offlineGame())))));
     return;
   }
-  if (url.pathname.startsWith(eraAssetsPath())) {
+  if (url.pathname.startsWith(babylonArtPath())) {
     event.respondWith(caches.open(cacheName()).then(async cache => {
       const cached = await cache.match(request);
       if (cached) return cached;

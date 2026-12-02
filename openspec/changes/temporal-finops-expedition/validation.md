@@ -1,6 +1,6 @@
 # Validation matrix: temporal-finops-expedition
 
-Status: **Wave A automated evidence recorded** — Babylon and its shared foundations have focused unit/browser evidence below. The remaining six eras, real-device offline confirmation, and the broader viewport matrix remain pending (see tasks.md).
+Status: **Babylon and Egypt browser evidence recorded.** Five era implementations, real-device offline confirmation, and the broader physical viewport matrix remain pending. See the Wave B1 matrix below and `tasks.md`.
 
 | Requirement | Evidence type | Evidence | Status |
 |---|---|---|---|
@@ -54,3 +54,60 @@ Recorded here with date, browser, viewport (desktop + narrow), and observed beha
 - Review follow-up: 2026-08-02 22:30 CEST — the terminal-dialogue regression now proves Tab and Shift+Tab cycle only among enabled finale choices and never escape the dialog before a finale is selected. The Wave A matrix records the existing Babylon evidence rather than leaving implemented requirements marked pending.
 - Review follow-up: 2026-08-02 — the EE-003 matrix now links the authored Babylon withdrawal and failure-category regressions. The 2026-08-01 Wave A checkpoints remain `npm test` 43/43 and `npm run test:browser` 47/47; the current final gates passed `npm test` 52/52 and `npm run test:browser` 54/54.
 - Still required before Wave A can be declared fully validated: real-device and installed-app offline confirmation, plus the broader responsive-device evidence that remains outstanding in its own change.
+
+## Wave B1 Egypt matrix
+
+Status as of 2026-12-02 Europe/Berlin. Egypt has implementation, automated regression coverage, cross-browser playthroughs, and desktop/mobile visual review. Physical and installed-app release checks remain open under Wave A and the offline foundation.
+
+| Scenario | Verification | Result |
+| --- | --- | --- |
+| Victory unlocks Egypt beside Babylon; legacy chronicle retains prior completion and invention | Version 2 victory fixture through the Codex; version 4 migration in `tests/egypt-expedition.test.js`; existing full Florence and Babylon browser routes | Pass |
+| Three clues, seeded forecast, one-fifth assessment, balanced allocation, visible reserve | Node sweeps 48 seeds against the recorded mark and the allocation constraints. Chromium and Firefox complete the three stages and check the reserve. | Pass |
+| Wrong choice, stage-specific hints, withdrawal and changed retry, three debrief questions | Browser observes stage-specific feedback while focus stays on the submitted control. It resumes a pending withdrawal after refresh and checks that retry uses a different mark without losing clues. Node checks stage-specific reveals and mastery. | Pass |
+| Refresh at a saved stage, local mastery, inspectable aerial screw, revisit | Chromium checks refresh at assessment and four points in Quantify Business Value after a perfect debrief. WebKit repeats the aerial screw inspection after reload. Node tests best-credit replay. Unrecorded debrief answers restart at question one after reload. | Pass |
+| Optional art download, same-origin caching, offline refresh and completion | Chromium checks consent, then retrieves all three WebP responses while offline and completes the trial and debrief. Independent Firefox verification completes both with and without downloaded illustrations. Pack quota, failed fetch, and eviction have Node checks. | Pass |
+| Narrow touch, keyboard, reduced motion, high contrast, and scene readability | Chromium screenshots inspected at 1280 × 720 and 390 × 844. Axe passes at 390 × 844 in default and high-contrast settings. WebKit emulated touch at 390 × 844 and 844 × 390 completes the casebook, shows the reserve, and retrieves the saved reveal. Independent Firefox also completes the narrow route. | Pass in tested browser contexts |
+| Physical and installed-device release certification | Wave A real-device checks and the native responsive/offline matrices remain open. Emulation does not certify installation, physical iOS/Android, or VoiceOver announcements. | Open |
+
+Final local gates on 2026-12-02. `npm run check`, `npm test` (57), `npm run test:browser -- --workers=1` (59), `npm run test:a11y -- --workers=1` (5), `git diff --check`, and strict OpenSpec validation for `temporal-finops-expedition`, `responsive-investigative-surface`, and `installable-offline-web-app`. An independent Playwright Firefox pass covered seven Egypt checks.
+
+## PR #23 review and installed desktop evidence, 2026-12-02
+
+| Check | Evidence | Result |
+| --- | --- | --- |
+| Independent local review | Fixed cross-version save clobbering, backward Tab escaping the expedition dialog, the selected-answer focus indicator, stale download guidance, and the optional-art cache assertion. Fixed Babylon audit resume and restored accepted answers from the seeded trial. | Pass |
+| Codex Security Standard audit | Four source findings from the initial PR revision. Save import and the Ledger now use only the defined mastery and curiosity fields. The optional Worker checks the exact route, applies the limiter before reading, and caps accumulated request data at 4 KiB. Independent static review confirmed the original paths are closed. No live Worker or WAF configuration was used. | Remediations verified |
+| Native Chrome installed app offline | Chrome 157.0.8103.80 on macOS 27.2.1. In a separate Chrome profile, installed the v19 game via Chrome's PWA API and observed standalone display mode with an active service worker. Saved at Egypt's assessment, closed the app, stopped the origin server, confirmed it was unreachable, and relaunched. Completed the reserve plan and debrief, then verified the aerial screw in the stored v5 chronicle. | Pass |
+| Native Chrome recovery in the installed app | With the origin still stopped, exported and read the completed chronicle, rejected a malformed file, then imported the valid export and inspected the aerial screw. | Pass |
+| Native Chrome installed update handoff | Started an installed v17 client and offered v19 from the same local origin. The v17 client remained controlled by v17 until **Restart with new version**. A v17 save write left the new key unchanged; after restart, the v19 standalone app resumed Egypt. | Pass |
+| Physical and missing native browsers | Physical iOS and Android devices were unavailable. The SafariDriver session was blocked by Safari's disabled Allow Remote Automation setting; native desktop Edge was unavailable. No native mobile installation, rotation, screen-reader, or installed app results are claimed. | Open, blocks release |
+
+The review fixes were rerun with 61 Node tests, 61 Chromium browser tests, five dedicated accessibility checks, `npm run check`, strict OpenSpec validation of the four affected or prerequisite changes, and `git diff --check`. The two hosted review requests did not produce replies before the local review was performed.
+
+Rollback preserves the version 5 parser and versioned storage key. Hide the Egypt entry and publish a new shell revision so the installed app receives the rollback through the restart handoff.
+
+## Appetize mobile-browser evidence, 2026-12-02
+
+Tested PR #23 runtime commit `524d7470dea728a98d8f01dc99c6df96968bdc5d` over a temporary authenticated HTTPS preview. The preview served a Git archive of the PR's static game files. Its separate entry page supplied a synthetic version 2 post-Florence chronicle. Both flows used the browsers' touch controls and native select pickers.
+
+| Appetize target | Observed behavior | Result |
+| --- | --- | --- |
+| iPhone 15 Pro simulator, iOS 26.0 Safari | Continued the chronicle through the Codex, read all three clues in portrait, and rotated during the forecast. A wrong forecast produced the specific flood-mark explanation. Returned to portrait, passed the forecast and assessment, and assigned 8 sacks to the quay, 12 to the village, and 15 to the reserve. Completed all three debrief questions, inspected the aerial screw, and reopened the chronicle with the reward still inspectable. | Pass |
+| Pixel 8 emulator, Android 15.0 Chrome | Continued the chronicle through the Codex, read all three clues in portrait, and confirmed the forecast in landscape. Reopened the browser page and resumed at the assessment. Assigned 8 sacks to the quay, 12 to the village, and 5 to the reserve. Completed all three debrief questions, inspected the aerial screw, and reopened the chronicle with the reward still inspectable. | Pass |
+| Illustration download | Both browsers confirmed that Egypt's illustration pack was saved after the explicit download from the workshop. | Pass |
+| Mobile installed-app and physical-device matrix | This run covered online browser play, browser reopening, and the download confirmation. The follow-up below records the mobile installation and screen-reader attempts. | Open |
+
+Checked screenshots of the portrait investigation, reserve consequence, and invention reveal. The shorter landscape viewport sometimes required scrolling to reach the next control. Both cloud sessions and the temporary preview were stopped after testing.
+
+## Appetize installed-app and screen-reader follow-up, 2026-12-02
+
+The game checks used the same `524d7470dea728a98d8f01dc99c6df96968bdc5d` runtime and synthetic chronicle. Both sessions were stopped with the account near its monthly time limit.
+
+| Check | Observed behavior | Result |
+| --- | --- | --- |
+| Android installed-app offline relaunch | On Pixel 8, Android 15.0 and Chrome 144.0.7559.90, Chrome found the manifest, reported zero installability errors, and the page had an active service-worker controller. Chrome offered **Install** and showed **Installing Maestro's Secret…** after confirmation. The emulator showed no WebAPK package or verified standalone launcher entry. Cold relaunch with the network disabled and restoration of the Egypt save remain unverified. | Open |
+| iOS installed-app offline relaunch | On iPhone 15 Pro, iOS 27.2 Safari, the page loaded. No home-screen web app was verified before the preview session ended. Cold relaunch with the network disabled and restoration of the Egypt save remain unverified. | Open |
+| VoiceOver | In a fresh iOS 27.2 simulator session, a touch on the Settings switch opened the system **VoiceOver Gestures** prompt. The PR preview was unavailable in that session. Game navigation and announcements remain unverified. | Partial |
+| TalkBack | TalkBack 15.0 was enabled and Android listed its service as enabled. With its **Display speech output** option selected, browser debugging controls triggered Egypt's clue counter (**2 of 3 clues recorded.**) and wrong-forecast feedback (**You chose a harvest from a different flood mark.**). Both updates were visible in the game. The captures showed no TalkBack speech overlay, and the device log did not confirm either utterance. Gesture navigation and announcements remain unverified. | Partial |
+
+Wave A A11 and Wave B1 B1b remain open. The release still needs the required physical iOS and Android play checks, verified cold offline launch and saved-state recovery from an installed mobile app, and actual VoiceOver and TalkBack announcement evidence. The linked prerequisite matrices still track native desktop Safari and Edge coverage. Native desktop Chrome's installed offline, update, and recovery results remain recorded above.

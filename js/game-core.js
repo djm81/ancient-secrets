@@ -1,7 +1,8 @@
-import { createInitialExpedition, isValidExpedition } from './expedition-core.js?rev=v15';
+import { createInitialExpedition, FINOPS_DOMAINS, isValidExpedition } from './expedition-core.js?rev=v19';
 
-export const SAVE_KEY = 'maestros-secret:chronicle';
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
+export const LEGACY_SAVE_KEY = 'maestros-secret:chronicle';
+export const SAVE_KEY = LEGACY_SAVE_KEY + ':v' + SAVE_VERSION;
 
 export const DIALOGUE_VALUES = Object.freeze({ insight: 'insight', compassion: 'compassion', ambition: 'ambition' });
 export const ENDINGS = Object.freeze({ keeper: 'keeper', light: 'light', flight: 'flight' });
@@ -91,6 +92,7 @@ const FLAG_DEFAULTS = Object.freeze({
   duomoSolved: false, galleryVisited: false, bellSteps: []
 });
 const SECRET_DEFAULTS = Object.freeze({ cat: false, pigeon: false, well: false, spiral: false, redbook: false });
+export const SECRET_IDS = Object.freeze(Object.keys(SECRET_DEFAULTS));
 const SCENES = new Set(Object.keys(SCENE_GRAPH));
 const ITEMS = new Set(['mirror', 'brasskey', 'bread', 'gear', 'lens', 'ornatekey']);
 const TIERS = new Set(['nudge', 'hint', 'reveal']);
@@ -159,7 +161,7 @@ export function isValidState(state) {
       && Object.values(state.dialogue.choices).includes(ENDING_VALUES[state.dialogue.ending])));
   const validNotes = state.notes && Object.keys(state.notes).length === FIELD_NOTE_IDS.length
     && FIELD_NOTE_IDS.every(key => typeof state.notes[key] === 'boolean');
-  return validFlags && validDialogue && validNotes && Object.keys(SECRET_DEFAULTS).every(key => typeof state.secrets[key] === 'boolean');
+  return validFlags && validDialogue && validNotes && SECRET_IDS.every(key => typeof state.secrets[key] === 'boolean');
 }
 
 export function getNavigation(state) {
@@ -243,17 +245,32 @@ function migrateExpeditionV3(expedition) {
   };
 }
 
+const SAVE_MIGRATIONS = {
+  1: value => ({ ...value, version: 2, state: { ...value.state, dialogue: initialDialogue(), notes: initialNotes() } }),
+  2: value => ({ ...value, version: 3, expedition: createInitialExpedition() }),
+  3: value => ({ ...value, version: 4, expedition: migrateExpeditionV3(value.expedition) }),
+  4: value => ({
+    ...value,
+    version: 5,
+    expedition: {
+      ...value.expedition,
+      eras: { ...value.expedition?.eras, egypt: createInitialExpedition().eras.egypt }
+    }
+  })
+};
+
 export function parseSave(raw) {
   try {
     let value = typeof raw === 'string' ? JSON.parse(raw) : raw;
-    if (value?.version === 1) {
-      value = { ...value, version: 2, state: { ...value.state, dialogue: initialDialogue(), notes: initialNotes() } };
+    while (Number.isInteger(value?.version) && Object.hasOwn(SAVE_MIGRATIONS, value.version)) {
+      value = SAVE_MIGRATIONS[value.version](value);
     }
-    if (value?.version === 2) value = { ...value, version: SAVE_VERSION, expedition: createInitialExpedition() };
-    if (value?.version === 3) value = { ...value, version: SAVE_VERSION, expedition: migrateExpeditionV3(value.expedition) };
     if (!value || value.version !== SAVE_VERSION || !isValidState(value.state) || !isValidRun(value.run)) return null;
-    const expedition = isValidExpedition(value.expedition) ? value.expedition : createInitialExpedition();
-    return { version: SAVE_VERSION, savedAt: value.savedAt, state: structuredClone(value.state), run: structuredClone(value.run), expedition: structuredClone(expedition) };
+    const state = structuredClone(value.state);
+    state.secrets = Object.fromEntries(SECRET_IDS.map(key => [key, state.secrets[key]]));
+    const expedition = isValidExpedition(value.expedition) ? structuredClone(value.expedition) : createInitialExpedition();
+    expedition.mastery = Object.fromEntries(Object.keys(FINOPS_DOMAINS).map(key => [key, expedition.mastery[key]]));
+    return { version: SAVE_VERSION, savedAt: value.savedAt, state, run: structuredClone(value.run), expedition };
   } catch {
     return null;
   }

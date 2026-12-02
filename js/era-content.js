@@ -1,4 +1,5 @@
 export const BABYLON_ID = 'babylon';
+export const EGYPT_ID = 'egypt';
 
 export const FINOPS_DOMAINS = Object.freeze({
   understand: 'Understand Usage & Cost',
@@ -53,4 +54,95 @@ export const BABYLON_CONTENT = Object.freeze({
   ])
 });
 
-export const ERAS = Object.freeze({ [BABYLON_ID]: BABYLON_CONTENT });
+export const EGYPT_CONTENT = Object.freeze({
+  id: EGYPT_ID,
+  title: 'Egypt, c. 1300 BCE',
+  mentor: 'Merit, overseer of the Theban granaries',
+  invention: 'aerial-screw',
+  pack: Object.freeze({ id: EGYPT_ID, title: 'Egypt illustrations', bytes: 359288 }),
+  art: Object.freeze({
+    backdrop: 'assets/era-packs/egypt/nile-granaries.webp?rev=v1',
+    mentor: 'assets/era-packs/egypt/merit.webp?rev=v1',
+    tableau: 'assets/era-packs/egypt/flood-table.webp?rev=v1',
+    alt: Object.freeze({
+      backdrop: 'Mudbrick granaries overlook the Nile at sunset, with small boats at the quay.',
+      mentor: 'Merit stands beside a mudbrick granary holding a roll of papyrus.',
+      tableau: 'Grain samples and a reed pen lie on a workbench beside the river gauge.'
+    })
+  }),
+  clues: Object.freeze([
+    Object.freeze({
+      id: 'flood-record', title: 'Flood record',
+      text: 'Merit unrolls three years of flood marks with the grain counted after each harvest. “Find our mark in the old record. That season is the best estimate we have before the grain arrives.”'
+    }),
+    Object.freeze({
+      id: 'grain-assessment', title: 'Grain assessment',
+      text: 'A reed tally divides five sacks into two groups. “One sack in five goes to our granaries,” Merit says. “The rest stays with the growers. Divide your harvest estimate by five.”'
+    }),
+    Object.freeze({
+      id: 'granary-orders', title: 'Granary orders',
+      text: 'The quay needs eight sacks and the village twelve. The sealed reserve needs at least five for a lean year. Fill the two orders exactly, then put every remaining sack into the reserve.'
+    })
+  ]),
+  trial: Object.freeze({
+    seasons: Object.freeze([
+      Object.freeze({ mark: 11, harvest: 125 }),
+      Object.freeze({ mark: 13, harvest: 150 }),
+      Object.freeze({ mark: 15, harvest: 175 })
+    ]),
+    assessedShareDivisor: 5,
+    quay: 8,
+    village: 12,
+    reserveMinimum: 5
+  }),
+  hints: Object.freeze({
+    investigate: Object.freeze({
+      nudge: 'Merit left three records in the casebook. Look through them before you send the boats away.',
+      hint: 'Study the flood record, grain assessment, and granary orders to unlock the trial.',
+      reveal: 'Study each of the three clues, then choose Prepare the assessment.'
+    }),
+    forecast: Object.freeze({
+      nudge: 'Begin at the river gauge. Its mark is your evidence for this year.',
+      hint: 'Compare this year’s mark to the three recorded seasons. Use the harvest paired with the same mark.'
+    }),
+    share: Object.freeze({
+      nudge: 'Merit’s tally divides the harvest between the growers and the granaries.',
+      hint: 'Set aside one sack for every five in the forecast. Divide the forecast by five.'
+    }),
+    budget: Object.freeze({
+      nudge: 'Read the quay and village orders before counting out the reserve.',
+      hint: 'Set aside eight sacks for the quay and twelve for the village. Put every remaining sack in the lean-year reserve.'
+    })
+  }),
+  failure: Object.freeze({
+    'incomplete-plan': 'The boats can wait. Read the flood record, the assessment rule, and both orders before you put numbers to a promise.',
+    'forecast-mismatch': 'You chose a harvest from a different flood mark. Match the mark on the stone to the same mark in the old record before you make a promise.',
+    'share-mismatch': 'The assessment needs one fifth of the forecast. If you ask for more, the extra grain has to come out of the growers’ share.',
+    'budget-mismatch': 'The two granaries need their exact orders, and the remainder belongs in the lean-year reserve. A plan must account for the whole assessment.',
+    'unfinished-forecast': 'You found the old records. Next time, match this year’s flood mark to one of them to forecast the harvest.',
+    'unfinished-share': 'You found a comparable harvest. Next time, divide your forecast by five to calculate the granaries’ share.',
+    'unfinished-budget': 'You calculated the granaries’ share. Next time, fill the two orders and set aside the remaining grain for a lean year.'
+  }),
+  debrief: Object.freeze([
+    Object.freeze({ prompt: 'Why did Merit match this year’s flood mark to an old harvest?', options: Object.freeze([
+      Object.freeze({ text: 'To forecast from a comparable season.', correct: true, feedback: 'Yes. Forecasting uses relevant past observations to estimate what is likely to happen next.' }),
+      Object.freeze({ text: 'To guarantee that the river would provide the same harvest.', correct: false, feedback: 'The river promises nothing. A comparable season gives Merit a working forecast that she can revise when the grain arrives.' }),
+      Object.freeze({ text: 'To collect the largest harvest in the record.', correct: false, feedback: 'A large past harvest tells little on its own. A forecast starts with the conditions you can observe today.' })
+    ]) }),
+    Object.freeze({ prompt: 'When did the harvest forecast become a usable plan?', options: Object.freeze([
+      Object.freeze({ text: 'When we calculated the share the granaries could actually use.', correct: true, feedback: 'Exactly. Planning and estimating turn an expected harvest into a resource limit for the people who need to act.' }),
+      Object.freeze({ text: 'When we promised away the entire harvest.', correct: false, feedback: 'Only one fifth was available to Merit. A usable plan starts by defining which resources she can commit.' }),
+      Object.freeze({ text: 'When we stopped checking which obligations mattered.', correct: false, feedback: 'Merit needed both the estimated share and the orders it had to cover. Either one alone leaves the plan incomplete.' })
+    ]) }),
+    Object.freeze({ prompt: 'What did the sealed lean-year reserve do for the village?', options: Object.freeze([
+      Object.freeze({ text: 'It protected a future need in the current budget.', correct: true, feedback: 'Yes. A budget can set aside part of today’s resources so a later shortfall does not cancel what matters.' }),
+      Object.freeze({ text: 'It recorded grain that had already been eaten.', correct: false, feedback: 'That would be a record of actual use. Merit held this grain back so it would be there when the harvest fell short.' }),
+      Object.freeze({ text: 'It let each granary promise the same sack.', correct: false, feedback: 'A sack can only fill one order. The reserve was an explicit part of the budget, counted once.' })
+    ]) })
+  ])
+});
+
+export const ERAS = Object.freeze({
+  [BABYLON_ID]: BABYLON_CONTENT,
+  [EGYPT_ID]: EGYPT_CONTENT
+});

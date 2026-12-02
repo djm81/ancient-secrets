@@ -169,3 +169,23 @@ Status: **Wave A in progress** — Babylon is the first vertical slice. Assumpti
 - Failing evidence: 2026-08-02 00:18 CEST — focused browser regression failed because **Return to the Study** was rendered inside Leonardo’s terminal dialogue.
 - Passing evidence: 2026-08-02 00:19 CEST — focused browser regression passed after the terminal control was hidden; Escape retained the dialogue and the unchosen ending state.
 - Notes / exceptions: This is a terminal-flow repair: the existing Escape behavior still retains focus in the dialogue, while a completed ending continues to open the Codex entry point. The service-worker cache advances from v6 to v7 so open/offline clients receive the repaired HTML through the standard update flow.
+
+## Wave B1 Egypt
+
+- Planned on 2026-12-01 Europe/Berlin. Run `node --test tests/egypt-expedition.test.js` and the focused Egypt Playwright scenarios before implementation.
+- Expected red evidence. The seed/choice contract and Egypt chronicle entry are absent, and the existing workshop has no Egypt action.
+- Red, 2026-12-01 23:58 CET. The four focused Node tests failed on schema 4 instead of 5, unavailable Egypt, and missing Egypt trial generation.
+- Browser red, 2026-12-01 23:58 CET. `npx playwright test tests/browser/egypt.spec.js --workers=1 --grep 'evidence, forecast'` reached the post-victory workshop and timed out waiting for the missing “Set the Occhio for Egypt” action.
+- Core green, 2026-12-02 00:01 CET. `node --test tests/egypt-expedition.test.js tests/expedition-core.test.js tests/game-core.test.js` passed 17 tests, including all 48 seeds and the version 4 migration.
+- Offline red, 2026-12-02 CET. `node --test tests/era-packs.test.js` failed because the download status operation was absent.
+- Offline green, 2026-12-02 CET. `node --test tests/era-packs.test.js` passed the quota, failure, explicit download, repeat, and eviction scenarios. The registered service-worker browser test also verified all three WebP responses and successful offline completion.
+- Accessibility red, 2026-12-02 CET. Axe in Firefox found 2.29:1 and 2.48:1 contrast for two text styles on a black high-contrast assessment panel. White text in high contrast and an opacity wait which lets axe observe the final modal state resolved the failing browser check.
+- Integrated green, 2026-12-02 CET. `CI=1 npm run test:browser -- --workers=1` passed all 59 tests. `CI=1 npm run test:a11y -- --workers=1` passed all five checks. The independent Firefox browser verification passed seven Egypt checks. A WebKit touch-emulation playthrough completed the level across two orientations and reopened the aerial screw after reload.
+- Release evidence remains open for physical devices and installed applications. See the Wave B1 validation matrix.
+
+## PR #23 review follow-up, 2026-12-02 CET
+
+- Before implementation. The review identified shared storage across old and new clients, a backward-focus escape, and a persisted Babylon stage that reopens at investigation. The security scan identified unchecked extra mastery and curiosity fields at the chronicle import boundary and two guidance Worker admission gaps. Run the new focused browser and Node tests against the previous behavior.
+- Red. `node --test tests/save-recovery.test.js tests/worker.test.js` failed the four targeted assertions for unknown fields, early byte-bound cancellation, rate limiting before body read, and route enforcement. The focused three-case browser run failed because the old key was rewritten to v5, Shift+Tab moved out of the expedition controls, and Babylon resumed at investigation instead of the saved silver stage.
+- Green. All 61 Node and 61 Chromium browser tests passed, including the four save/Worker tests and three focused browser regressions. All five dedicated accessibility checks passed. The fixture helper now deliberately resets both keys when replacing its synthetic chronicle between scenarios.
+- Native Chrome 157.0.8103.80 on macOS passed an actual standalone v19 install, offline relaunch and Egypt completion with the server stopped, file export/import, and explicit v17-to-v19 update. A v17 save write left the new Egypt save intact. The physical-device matrix remains open.

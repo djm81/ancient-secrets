@@ -24,7 +24,9 @@ Ordering follows the repository discipline: spec → tests → failing evidence 
 
 ## Wave B — antiquity eras
 
-- [ ] B1. Author Egypt content (nilometer forecasting/budgeting trial) + failing trial tests → implement → passing evidence (EE-001, EE-002).
+- [x] B1. Author and integrate Egypt’s nilometer forecasting and granary budgeting trial, stage hints, debrief, mastery, and aerial screw. Record failing and passing evidence for the trial, save migration, and browser route.
+- [x] B1a. Produce and review Egypt’s three illustrations, verify explicit offline download, and record desktop, mobile, and cross-browser evidence.
+- [ ] B1b. Clear outstanding Wave A physical-device and installed-app release gates before promoting Egypt to the public site.
 - [ ] B2. Author Athens content (tribute allocation, liturgies, cost-per-trireme) + tests → implement → evidence.
 - [ ] B3. Author Rome content (farmed-contract commitment choice, publicani audit) + tests → implement → evidence.
 - [ ] B4. Write art briefs and generate/curate/optimize the image sets for Egypt, Athens, and Rome with alt text; keep the payload-budget check green (EE-006).

@@ -92,7 +92,7 @@ Every new scene and dialogue follows the standards already specified in `experie
 
 ### Authoring pipeline (build-time, never runtime)
 
-- Images are generated during authoring with an image-generation skill from authored art briefs (one brief per image recorded alongside `era-content.js`: composition, period-accurate details, palette, mood). Generated candidates are curated by hand; the chosen image is optimized (modern compressed format, e.g. WebP/AVIF with fallback) and committed under `assets/eras/<era>/`.
+- Images are generated during authoring with an image-generation skill from authored art briefs (one brief per image recorded alongside `era-content.js`: composition, period-accurate details, palette, mood). Generated candidates are curated by hand; the chosen image is optimized (modern compressed format, e.g. WebP/AVIF with fallback) and committed under `assets/eras/<era>/` or `assets/era-packs/<era>/` for explicitly downloaded packs.
 - Historical review is part of curation: no anachronistic instruments, scripts, or architecture in the selected images.
 
 ### Budgets and accessibility
@@ -112,3 +112,13 @@ No framework, no router, no build step is added. The expedition reuses the exist
 - **Wave D — polish & proof:** Ledger of Mastery surface polish, invention gallery states, README/attribution, full validation matrix.
 
 Each wave lands behind the previous one's evidence; the game ships playable after every wave because eras are independently reachable.
+
+## 7. Wave B1 implementation slice
+
+**The Measure of the River.** At a Theban granary around 1300 BCE, Merit must finish her assessment before the boats leave. The apprentice studies the historical flood record, a grain assessment rule, and the two granaries' obligations. The flood record, grain shares, and reserve exercise use fictional numbers and local rules. Leonardo links the exercise to Planning & Estimating, Forecasting, and Budgeting under Quantify Business Value.
+
+The player matches this year's nilometer mark to the comparable harvest among three recorded seasons, calculates a fifth of the forecast for the granary assessment, then assigns that share to the quay, village, and lean-year reserve. A wrong choice gets stage-specific feedback and leaves the player at the current stage. A correct budget visibly fills the reserve. Leonardo asks three questions and reveals the aerial screw after debrief. Withdrawal carries the latest mistake or unfinished stage to Leonardo. Clues remain available on retry, and the next seed changes the forecast case after withdrawal.
+
+Keep the shared era registry and attempt shape. Store Egypt's stage and seed in the same chronicle block as Babylon. A correct choice advances the stage immediately. Reconstruct the validated forecast and assessment from the seed on resume, which avoids storing duplicate values. A version 4 chronicle gains the fresh Egypt entry in version 5 while preserving Babylon. Version 5 writes to its own browser-storage key. A remaining older client can read, write, or remove only the legacy key. The updated client reads the legacy key only when the version 5 key is absent. Egypt's artwork has an explicit per-era offline download in the workshop. Completing that download makes all three illustrations available offline without putting them in the opening request or the application install precache. The pack uses a distinct asset path so an older active service worker with Babylon’s automatic art cache cannot store Egypt art before consent. Trial controls, clue text, and progression also work when art is unavailable.
+
+Egypt is independently selectable alongside Babylon. This slice implements only Egypt's route and aerial screw alcove. Act II content and the remaining Wave B tasks retain their own backlog entries. Native Wave A and installed app evidence remains a release dependency.

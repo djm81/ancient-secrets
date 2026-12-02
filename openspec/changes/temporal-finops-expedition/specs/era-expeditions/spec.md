@@ -141,3 +141,28 @@ Each era SHALL follow investigate → hypothesize → test → consequence: two 
 - **GIVEN** a player finishes Egypt's trial and records its three debrief answers
 - **WHEN** the workshop opens or the chronicle is next resumed
 - **THEN** the aerial screw is available to inspect, Egypt contributes to Quantify Business Value, and any prior Babylon progress remains intact
+
+#### Scenario: Athens balances tribute and assigns the trierarchy
+
+- **GIVEN** three recorded clues establish the available tribute, spending obligations, and trierarchy candidates
+- **WHEN** the player submits an offered allocation or assignment that fails those rules
+- **THEN** the trial stays at its current stage and explains the relevant rule
+- **AND WHEN** the player submits the valid allocation and assignment
+- **THEN** the ledger records both and asks for the fleet's cost per readied trireme
+
+#### Scenario: Athens separates readiness from the posted unit cost
+
+- **GIVEN** an Athens plan funds the fleet and satisfies the spending and trierarchy rules
+- **WHEN** the player posts the correct unit cost
+- **THEN** the fleet sails and the public account displays the posted unit cost
+- **AND WHEN** the player instead posts an incorrect unit cost
+- **THEN** the fleet still sails, the public account shows the missing figure, and Leonardo explains the calculation and awards reduced trial credit
+- **AND THEN** completing the debrief reveals the ornithopter in either case
+
+#### Scenario: Athens resumes and retries locally
+
+- **GIVEN** the Athens trial is in progress or awaiting debrief
+- **WHEN** the chronicle is reopened
+- **THEN** the same case, completed stages, and trial outcome are available
+- **AND WHEN** the player withdraws from an unfinished trial and later retries
+- **THEN** the clues remain recorded, the case changes, and Leonardo uses the pertinent authored explanation

@@ -64,3 +64,7 @@ The next authored folio is Egypt. It adds a complete investigation and debrief a
 ## Out of scope
 
 - Accounts, telemetry, leaderboards beyond the local Ledger of Mastery, multiplayer, free-text chat, procedurally generated or AI-generated content in the shipped payload, monetization, and any claim of formal FinOps certification.
+
+## Wave B2 Athens slice
+
+Athens is the next authored folio. The Piraeus trial asks players to balance three public obligations, assign the remaining trierarchy under a stated fairness rule, and post the full cost per readied trireme. Babylon and Egypt remain independently playable. Rome stays in the Wave B backlog. The Athens illustration pack follows the existing explicit download policy.

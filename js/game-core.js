@@ -1,7 +1,8 @@
-import { createInitialExpedition, FINOPS_DOMAINS, isValidExpedition } from './expedition-core.js?rev=v19';
+import { createInitialExpedition, FINOPS_DOMAINS, isValidExpedition } from './expedition-core.js?rev=v21';
 
-export const SAVE_VERSION = 5;
+export const SAVE_VERSION = 6;
 export const LEGACY_SAVE_KEY = 'maestros-secret:chronicle';
+export const PREVIOUS_SAVE_KEY = LEGACY_SAVE_KEY + ':v5';
 export const SAVE_KEY = LEGACY_SAVE_KEY + ':v' + SAVE_VERSION;
 
 export const DIALOGUE_VALUES = Object.freeze({ insight: 'insight', compassion: 'compassion', ambition: 'ambition' });
@@ -255,6 +256,14 @@ const SAVE_MIGRATIONS = {
     expedition: {
       ...value.expedition,
       eras: { ...value.expedition?.eras, egypt: createInitialExpedition().eras.egypt }
+    }
+  }),
+  5: value => ({
+    ...value,
+    version: 6,
+    expedition: {
+      ...value.expedition,
+      eras: { ...value.expedition?.eras, athens: createInitialExpedition().eras.athens }
     }
   })
 };

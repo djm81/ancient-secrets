@@ -23,7 +23,7 @@ test('Egypt is offered independently and a v4 chronicle retains Babylon progress
   saved.expedition.mastery = { understand: 4, value: 0, optimize: 0, practice: 1 };
   saved.expedition.inventions = ['anemometer'];
   const restored = parseSave(JSON.stringify(saved));
-  assert.equal(SAVE_VERSION, 5);
+  assert.equal(SAVE_VERSION, 6);
   assert.deepEqual(restored.expedition.eras.babylon, saved.expedition.eras.babylon);
   assert.deepEqual(restored.expedition.mastery, saved.expedition.mastery);
   assert.deepEqual(restored.expedition.inventions, ['anemometer']);

@@ -75,3 +75,10 @@ Every hub interaction (era selection, alcove inspection, Ledger of Mastery, clos
 - **GIVEN** a keyboard-only player in the hub
 - **WHEN** they traverse era selection, open an invention alcove, and open the Ledger of Mastery
 - **THEN** every control is reachable and operable in a logical order with visible focus, and each opened panel is announced
+
+#### Scenario: Consistent Codex controls
+
+- **GIVEN** a player opens the workshop or a playable Act I investigation, trial, or debrief
+- **WHEN** the controls appear at desktop or phone width
+- **THEN** each group has even button spacing and aligned edges, and button padding and minimum target height are consistent
+- **AND THEN** buttons stack within the available width on a phone without clipping labels or changing tab order

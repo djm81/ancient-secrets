@@ -1,4 +1,4 @@
-import { BABYLON_CONTENT, BABYLON_ID, EGYPT_CONTENT, EGYPT_ID, ERAS, FINOPS_DOMAINS } from './era-content.js?rev=v19';
+import { BABYLON_CONTENT, BABYLON_ID, EGYPT_CONTENT, EGYPT_ID, ATHENS_CONTENT, ATHENS_ID, ERAS, FINOPS_DOMAINS } from './era-content.js?rev=v21';
 
 export { BABYLON_ID, FINOPS_DOMAINS };
 
@@ -11,9 +11,15 @@ const EGYPT_STEPS = Object.freeze({
   share: { next: 'budget', failure: 'share-mismatch' },
   budget: { next: 'evaluated', failure: 'budget-mismatch' }
 });
+const ATHENS_STEPS = Object.freeze({
+  allocation: { next: 'sponsorship', failure: 'allocation-mismatch' },
+  sponsorship: { next: 'unitCost', failure: 'sponsorship-mismatch' },
+  unitCost: { next: 'evaluated', failure: 'unit-cost-mismatch' }
+});
 const STAGES_BY_ERA = {
   [BABYLON_ID]: AUDIT_STAGES,
-  [EGYPT_ID]: ['investigate', ...Object.keys(EGYPT_STEPS), 'evaluated']
+  [EGYPT_ID]: ['investigate', ...Object.keys(EGYPT_STEPS), 'evaluated'],
+  [ATHENS_ID]: ['investigate', ...Object.keys(ATHENS_STEPS), 'evaluated']
 };
 const rankFor = Object.freeze([
   Object.freeze({ key: 'maestro', label: 'Maestro dei Conti', stage: 'Run', minimum: 18 }),
@@ -32,14 +38,15 @@ function isValidAttempt(eraId, attempt) {
   if (!attempt || typeof attempt !== 'object' || Array.isArray(attempt) || !isSeed(attempt.seed) || !STAGES_BY_ERA[eraId].includes(attempt.stage)) return false;
   if (attempt.stage !== 'evaluated') return attempt.outcome === null && attempt.failureCategory === null;
   if (!['passed', 'withdrawn'].includes(attempt.outcome)) return false;
-  return attempt.outcome === 'passed' ? attempt.failureCategory === null : isFailureCategory(eraId, attempt.failureCategory);
+  return attempt.outcome === 'passed' ? (attempt.failureCategory === null || eraId === ATHENS_ID && attempt.failureCategory === 'unit-cost-mismatch') : isFailureCategory(eraId, attempt.failureCategory);
 }
 
 export function createInitialExpedition() {
   return {
     eras: {
       [BABYLON_ID]: freshEra('available'),
-      [EGYPT_ID]: { ...freshEra('available'), lastSeed: null }
+      [EGYPT_ID]: { ...freshEra('available'), lastSeed: null },
+      [ATHENS_ID]: { ...freshEra('available'), lastSeed: null }
     },
     mastery: freshMastery(),
     inventions: [],
@@ -55,12 +62,12 @@ export function isValidExpedition(expedition) {
     return era && ['available', 'in-progress', 'withdrawn', 'complete'].includes(era.status)
       && Array.isArray(era.clues) && era.clues.every(clue => ERAS[id].clues.some(item => item.id === clue))
       && (era.attempt === null || isValidAttempt(id, era.attempt))
-      && (id !== EGYPT_ID || (
+      && (![EGYPT_ID, ATHENS_ID].includes(id) || (
         (era.lastSeed === null || isSeed(era.lastSeed) && era.lastSeed < TRIAL_SEEDS)
         && (era.attempt === null || era.attempt.seed < TRIAL_SEEDS)
         && new Set(era.clues).size === era.clues.length
         && (era.attempt === null || era.attempt.stage === 'investigate' || era.attempt.outcome === 'withdrawn'
-          || era.clues.length === EGYPT_CONTENT.clues.length)
+          || era.clues.length === ERAS[id].clues.length)
       ))
       && Number.isInteger(era.bestCredit) && era.bestCredit >= 0 && era.bestCredit <= 4
       && (era.lastFailure === null || isFailureCategory(id, era.lastFailure))
@@ -98,20 +105,27 @@ export function orderBabylonDebriefOptions(question, seed = 0, questionIndex = 0
   return Object.freeze(question.options.map((_, index) => question.options[(index + offset) % question.options.length]));
 }
 
+export function isAthensRetry(era) {
+  return era.status === 'withdrawn'
+    || (era.status === 'complete' && era.lastFailure !== null && era.lastFailure !== 'unit-cost-mismatch');
+}
+
 export function beginEra(expedition, eraId, seed = 0) {
   if (!isValidExpedition(expedition) || !Object.hasOwn(ERAS, eraId) || !Number.isFinite(seed)) throw new Error('That era cannot begin.');
   const next = structuredClone(expedition);
   const previous = next.eras[eraId];
   if (previous.status === 'in-progress' || previous.attempt) throw new Error('That era attempt is already active.');
+  const retry = eraId === ATHENS_ID ? isAthensRetry(previous) : previous.status === 'withdrawn';
   let attemptSeed = normalizeSeed(seed);
-  if (eraId === EGYPT_ID && previous.status === 'withdrawn' && previous.lastSeed !== null
-      && attemptSeed % EGYPT_CONTENT.trial.seasons.length === previous.lastSeed % EGYPT_CONTENT.trial.seasons.length) {
+  const caseCount = eraId === ATHENS_ID ? ATHENS_CONTENT.trial.cases.length : EGYPT_CONTENT.trial.seasons.length;
+  if ([EGYPT_ID, ATHENS_ID].includes(eraId) && retry && previous.lastSeed !== null
+      && attemptSeed % caseCount === previous.lastSeed % caseCount) {
     attemptSeed = (attemptSeed + 1) % TRIAL_SEEDS;
   }
   next.eras[eraId] = {
     ...previous,
     status: 'in-progress',
-    clues: previous.status === 'withdrawn' ? previous.clues : [],
+    clues: retry ? previous.clues : [],
     attempt: { seed: attemptSeed, stage: 'investigate', outcome: null, failureCategory: null },
     lastFailure: null
   };
@@ -234,6 +248,86 @@ export function egyptHint(trial, stage, tier) {
   return 'The record for ' + trial.currentMark + ' cubits shows ' + forecast + ' sacks.';
 }
 
+export function createAthensTrial(seed = 0) {
+  if (!Number.isFinite(seed)) throw new Error('An Athens seed must be finite.');
+  const normalized = normalizeSeed(seed);
+  const preset = ATHENS_CONTENT.trial.cases[normalized % ATHENS_CONTENT.trial.cases.length];
+  const { tribute, minFleet, minWorks, minFestival, gap, ships } = preset;
+  const allocation = { fleet: minFleet, works: minWorks, festival: minFestival };
+  const sponsors = [
+    { id: 'philokles', name: 'Philokles', pledge: gap + 10, servedLastSeason: true },
+    { id: 'diodoros', name: 'Diodoros', pledge: gap, servedLastSeason: false },
+    { id: 'lysias', name: 'Lysias', pledge: gap - 5, servedLastSeason: false }
+  ];
+  const unitCost = (allocation.fleet + gap) / ships;
+  return {
+    ...preset, sponsors,
+    solution: { allocation, sponsorship: 'diodoros', unitCost },
+    choices: {
+      allocation: rotateChoices([
+        { fleet: minFleet + 10, works: minWorks - 10, festival: minFestival },
+        allocation,
+        { fleet: minFleet, works: minWorks, festival: minFestival + 10 }
+      ], normalized),
+      sponsorship: rotateChoices(sponsors.map(sponsor => sponsor.id), Math.floor(normalized / 3)),
+      unitCost: rotateChoices([unitCost - 2, unitCost, unitCost + 2], normalized)
+    }
+  };
+}
+
+export function beginAthensTrial(expedition) {
+  if (!isValidExpedition(expedition)) throw new Error('That trial cannot begin.');
+  const era = expedition.eras[ATHENS_ID];
+  if (era.status !== 'in-progress' || era.attempt.stage !== 'investigate' || era.clues.length !== ATHENS_CONTENT.clues.length) {
+    throw new Error('The Athens evidence is not ready.');
+  }
+  const next = structuredClone(expedition);
+  next.eras[ATHENS_ID].attempt.stage = 'allocation';
+  return next;
+}
+
+export function submitAthensChoice(expedition, choice) {
+  if (!isValidExpedition(expedition)) throw new Error('That choice cannot be recorded.');
+  const era = expedition.eras[ATHENS_ID];
+  const stage = era.attempt?.stage;
+  if (era.status !== 'in-progress' || !Object.hasOwn(ATHENS_STEPS, stage)) throw new Error('That choice cannot be recorded.');
+  const trial = createAthensTrial(era.attempt.seed);
+  const offered = trial.choices[stage].find(option => stage === 'allocation'
+    ? option.fleet === choice?.fleet && option.works === choice?.works && option.festival === choice?.festival
+    : option === choice);
+  if (offered === undefined) throw new Error('That choice was not offered.');
+  const correct = offered === trial.solution[stage];
+  const step = ATHENS_STEPS[stage];
+  const next = structuredClone(expedition);
+  const nextEra = next.eras[ATHENS_ID];
+  nextEra.lastFailure = correct ? null : step.failure;
+  if (correct || stage === 'unitCost') {
+    nextEra.attempt.stage = step.next;
+    if (step.next === 'evaluated') {
+      nextEra.attempt.outcome = 'passed';
+      nextEra.attempt.failureCategory = correct ? null : step.failure;
+    }
+  }
+  return { expedition: next, correct };
+}
+
+export function athensHint(trial, stage, tier) {
+  const hints = Object.hasOwn(ATHENS_CONTENT.hints, stage) ? ATHENS_CONTENT.hints[stage] : ATHENS_CONTENT.hints.allocation;
+  if (tier !== 'reveal') return tier === 'hint' ? hints.hint : hints.nudge;
+  if (stage === 'investigate') return hints.reveal;
+  const { allocation, sponsorship, unitCost } = trial.solution;
+  if (stage === 'sponsorship') {
+    const sponsor = trial.sponsors.find(item => item.id === sponsorship);
+    return 'Assign ' + sponsor.name + ': ' + sponsor.pledge + ' minae covers the gap, and he did not serve last season.';
+  }
+  if (stage === 'unitCost') return '(' + allocation.fleet + ' + ' + trial.gap + ') ÷ ' + trial.ships + ' = ' + unitCost + ' minae per readied trireme.';
+  return 'Allocate ' + allocation.fleet + ' minae to the fleet, ' + allocation.works + ' to the works, and ' + allocation.festival + ' to the festival: exactly ' + trial.tribute + ' minae.';
+}
+
+export function actOneCompletions(expedition) {
+  return [BABYLON_ID, EGYPT_ID, ATHENS_ID].filter(id => expedition.inventions.includes(ERAS[id].invention)).length;
+}
+
 function creditFor(outcome, correctAnswers) {
   const answers = correctAnswers.filter(answer => answer === true).length;
   return Math.min(4, (outcome === 'passed' ? 1 : 0) + answers);
@@ -241,6 +335,7 @@ function creditFor(outcome, correctAnswers) {
 
 function masteryForCredit(eraId, credit) {
   if (eraId === EGYPT_ID) return { understand: 0, practice: 0, value: credit, optimize: 0 };
+  if (eraId === ATHENS_ID) return { understand: 0, practice: credit >= 2 ? 1 : 0, value: credit, optimize: 0 };
   return { understand: credit, practice: credit >= 2 ? 1 : 0, value: 0, optimize: 0 };
 }
 
@@ -254,19 +349,20 @@ function addMasteryDelta(expedition, eraId, previousCredit, credit) {
 
 export function applyDebriefAnswers(expedition, eraId, outcome, answers) {
   if (!isValidExpedition(expedition) || !Object.hasOwn(ERAS, eraId) || !['passed', 'withdrawn'].includes(outcome)) throw new Error('Invalid debrief outcome.');
-  if (!Array.isArray(answers) || answers.length !== ERAS[eraId].debrief.length || answers.some(answer => typeof answer !== 'boolean')) {
+  if (!Array.isArray(answers) || answers.length !== ERAS[eraId].debrief.length || Array.from(answers).some(answer => typeof answer !== 'boolean')) {
     throw new Error('Finish every debrief question before recording it.');
   }
   const next = structuredClone(expedition);
   const era = next.eras[eraId];
   if (!era.attempt || era.attempt.stage !== 'evaluated' || era.attempt.outcome !== outcome) throw new Error('The trial outcome has not been recorded.');
-  const credit = Math.max(era.bestCredit, creditFor(outcome, answers));
+  const missedUnitCost = eraId === ATHENS_ID && era.attempt.failureCategory === 'unit-cost-mismatch';
+  const credit = Math.max(era.bestCredit, Math.max(0, creditFor(outcome, answers) - (missedUnitCost ? 1 : 0)));
   addMasteryDelta(next, eraId, era.bestCredit, credit);
-  if (eraId === EGYPT_ID) era.lastSeed = era.attempt.seed;
+  if ([EGYPT_ID, ATHENS_ID].includes(eraId)) era.lastSeed = era.attempt.seed;
   era.bestCredit = credit;
-  era.lastFailure = outcome === 'passed' ? null : era.attempt.failureCategory;
+  era.lastFailure = era.attempt.failureCategory;
   era.attempt = null;
-  era.status = outcome === 'passed' ? 'complete' : 'withdrawn';
+  era.status = outcome === 'passed' || eraId === ATHENS_ID && next.inventions.includes(ERAS[eraId].invention) ? 'complete' : 'withdrawn';
   const invention = ERAS[eraId].invention;
   if (outcome === 'passed' && !next.inventions.includes(invention)) next.inventions.push(invention);
   return next;

@@ -1,5 +1,6 @@
 export const BABYLON_ID = 'babylon';
 export const EGYPT_ID = 'egypt';
+export const ATHENS_ID = 'athens';
 
 export const FINOPS_DOMAINS = Object.freeze({
   understand: 'Understand Usage & Cost',
@@ -142,7 +143,70 @@ export const EGYPT_CONTENT = Object.freeze({
   ])
 });
 
+export const ATHENS_CONTENT = Object.freeze({
+  id: ATHENS_ID,
+  title: 'Athens, c. 447 BCE',
+  mentor: 'Mneson, banker at Piraeus',
+  invention: 'ornithopter',
+  pack: Object.freeze({ id: ATHENS_ID, title: 'Athens illustrations', bytes: 306386 }),
+  art: Object.freeze({
+    backdrop: 'assets/era-packs/athens/piraeus-harbor.webp?rev=v1',
+    mentor: 'assets/era-packs/athens/mneson.webp?rev=v1',
+    tableau: 'assets/era-packs/athens/tribute-table.webp?rev=v1',
+    alt: Object.freeze({
+      backdrop: 'Early light falls across the limestone quay and oared vessels of Piraeus, seen from a timber portico.',
+      mentor: 'Mneson, a fictional Athenian banker in an umber mantle, sits at the harbor with a wax tablet and cloth purse.',
+      tableau: 'Irregular silver coins, a weighing beam, two cord-hung pans, a small bronze weight, and a wax tally rest on a timber table.'
+    })
+  }),
+  clues: Object.freeze([
+    Object.freeze({ id: 'tribute-account', title: 'The tribute account', text: 'An envoy waits for the harbor account to be displayed. Count the season’s tribute in whole silver minae. Divide all of it between fleet readiness, Parthenon works, and the festival. The fleet’s remaining gap must be met by a separate citizen pledge.' }),
+    Object.freeze({ id: 'public-obligations', title: 'The public obligations', text: 'The works and festival each have a minimum promise. Keep both promises and the fleet’s minimum, without spending more or less than the tribute. The cost of each readied trireme is the fleet allocation plus the citizen pledge, divided by the number of ships.' }),
+    Object.freeze({ id: 'trierarchy-roll', title: 'The trierarchy roll', text: 'Mneson lays out three citizen pledges. The citizen assigned this season must cover the whole fleet gap and must not have served last season. A large pledge alone does not make an assignment fair.' })
+  ]),
+  trial: Object.freeze({
+    cases: Object.freeze([
+      Object.freeze({ tribute: 120, minFleet: 60, minWorks: 40, minFestival: 20, gap: 20, ships: 8 }),
+      Object.freeze({ tribute: 150, minFleet: 80, minWorks: 45, minFestival: 25, gap: 30, ships: 10 }),
+      Object.freeze({ tribute: 180, minFleet: 100, minWorks: 50, minFestival: 30, gap: 44, ships: 12 })
+    ])
+  }),
+  hints: Object.freeze({
+    investigate: Object.freeze({ nudge: 'The envoy needs an account that everyone at the quay can inspect.', hint: 'Study the tribute account, public obligations, and trierarchy roll before proposing a plan.', reveal: 'Study all three clues, then choose Prepare the harbor account.' }),
+    allocation: Object.freeze({ nudge: 'Each public promise needs a place in the same account.', hint: 'Add fleet, works, and festival. Spend exactly the tribute and meet each minimum.' }),
+    sponsorship: Object.freeze({ nudge: 'A pledge has to answer two questions: is it enough, and is it this citizen’s turn?', hint: 'Choose a citizen who did not serve last season and whose pledge covers the entire fleet gap.' }),
+    unitCost: Object.freeze({ nudge: 'The ships use both public silver and the citizen’s pledge.', hint: 'Add the fleet’s tribute allocation to the eligible pledge, then divide by the number of readied triremes.' })
+  }),
+  failure: Object.freeze({
+    'incomplete-plan': 'The harbor account is unfinished. Read all three records before promising tribute or a citizen’s silver.',
+    'allocation-mismatch': 'This allocation does not spend exactly the tribute while meeting the fleet, works, and festival promises. Check every minimum and the total.',
+    'sponsorship-mismatch': 'The assigned citizen must cover the whole fleet gap and must not have served last season. Check the pledge and rotation together.',
+    'unit-cost-mismatch': 'The fleet is funded, but its cost line is still blank. Add the public fleet allocation and the citizen’s pledge, then divide by the readied triremes. Leaving out either source understates the cost.',
+    'unfinished-allocation': 'Next time, allocate exactly the tribute across the fleet, works, and festival while keeping all three promises.',
+    'unfinished-sponsorship': 'The public tribute is allocated. Next time, choose a sufficient citizen pledge that also follows the rotation rule.',
+    'unfinished-unitCost': 'The ships are funded. Next time, combine both funding sources and divide by the number of triremes before posting the account.'
+  }),
+  debrief: Object.freeze([
+    Object.freeze({ prompt: 'What made the tribute allocation usable for the harbor?', options: Object.freeze([
+      Object.freeze({ text: 'It assigned every mina while keeping each public promise.', correct: true, feedback: 'Yes. An allocation makes shared resources accountable to the outcomes and obligations they support.' }),
+      Object.freeze({ text: 'It spent all the tribute on the largest obligation.', correct: false, feedback: 'A large fleet allocation alone could break the works and festival promises. The whole plan must be funded.' }),
+      Object.freeze({ text: 'It left the smaller obligations outside the account.', correct: false, feedback: 'Omitting an obligation hides a real cost. An inspectable allocation accounts for every promised use.' })
+    ]) }),
+    Object.freeze({ prompt: 'Why did Mneson check last season’s trierarchy roll?', options: Object.freeze([
+      Object.freeze({ text: 'A sufficient pledge also had to follow the shared rotation rule.', correct: true, feedback: 'Exactly. Governance makes responsibility explicit and applies a common rule alongside the funding requirement.' }),
+      Object.freeze({ text: 'The richest citizen should always pay twice.', correct: false, feedback: 'A large pledge does not override the case’s rotation rule. Responsibility must be assigned fairly as well as funded.' }),
+      Object.freeze({ text: 'The roll replaced the need to check the pledge.', correct: false, feedback: 'Rotation and sufficiency are separate checks. The eligible citizen must still cover the entire gap.' })
+    ]) }),
+    Object.freeze({ prompt: 'What belongs in the cost of each readied trireme?', options: Object.freeze([
+      Object.freeze({ text: 'Public fleet silver plus the citizen’s pledge, divided by readied ships.', correct: true, feedback: 'Yes. Unit economics combines all relevant costs and relates them to one delivered outcome, making value easier to judge.' }),
+      Object.freeze({ text: 'Only the public fleet allocation divided by ships.', correct: false, feedback: 'That leaves the citizen’s real contribution invisible. Both sources paid for the readied fleet.' }),
+      Object.freeze({ text: 'The entire city tribute without counting ships.', correct: false, feedback: 'Works and the festival support other outcomes. Cost per trireme needs the fleet’s full cost and its ship count.' })
+    ]) })
+  ])
+});
+
 export const ERAS = Object.freeze({
   [BABYLON_ID]: BABYLON_CONTENT,
-  [EGYPT_ID]: EGYPT_CONTENT
+  [EGYPT_ID]: EGYPT_CONTENT,
+  [ATHENS_ID]: ATHENS_CONTENT
 });

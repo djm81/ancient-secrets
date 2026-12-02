@@ -9,7 +9,7 @@ The project is a compact, browser-based Renaissance point-and-click adventure. I
 - The game remains playable as a static GitHub Pages site.
 - AI may enhance guidance but must never be required to progress.
 - No provider secret, player-entered free text, account, or personal data belongs in the browser payload.
-- Preserve the compact authored experience; do not add scenes, accounts, analytics, or a generic chatbot as part of this change.
+- Preserve the compact authored experience. New scenes belong to the bounded temporal expedition. Accounts, analytics, and generic chat remain outside the project scope.
 
 ## Validation standard
 

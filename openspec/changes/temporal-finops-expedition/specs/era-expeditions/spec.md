@@ -85,12 +85,12 @@ Every era scene, clue interaction, trial control, and withdraw action SHALL be k
 
 ### Requirement: EE-006 Each era presents an authored, realistic visual identity
 
-Each era SHALL ship three authored realistic images unique to its civilization — scene backdrop, mentor portrait, and trial tableau — generated at authoring time from recorded art briefs, curated for historical accuracy, and committed as optimized static assets. All era interaction SHALL use the established dialogue-panel pattern with fixed multiple-choice options rendered over the imagery; text SHALL never be baked into images. Every image SHALL carry authored alt text. The compressed payload SHALL NOT exceed 200 KB per image and 3.0 MB across all era imagery, images SHALL lazy-load per era, and the base game's initial payload SHALL be unchanged. Dialogue panels SHALL keep required text contrast over any imagery, high-contrast mode SHALL use a solid panel background, and reduced motion SHALL disable any backdrop motion treatment.
+Each era SHALL have a realistic backdrop, mentor portrait, and trial tableau. Generate the images from recorded art briefs during authoring, review their historical details, and ship them as optimized local assets. Images SHALL carry authored descriptions and load on demand. The game SHALL use fixed-choice dialogue over the illustrations and render all dialogue as accessible text.
 
 #### Scenario: Era imagery loads offline with alt text
 
-- **GIVEN** the site is served statically with no network beyond the page itself
-- **WHEN** the player enters any era
+- **GIVEN** the player has downloaded the era assets through the applicable offline policy
+- **WHEN** the player enters the era without a network connection
 - **THEN** the backdrop, mentor portrait, and trial tableau render from local assets and each exposes its authored alt text through a semantic image or equivalent accessible description
 
 #### Scenario: Dialogue stays readable over imagery
@@ -98,12 +98,13 @@ Each era SHALL ship three authored realistic images unique to its civilization �
 - **GIVEN** a dialogue panel with multiple-choice options over the brightest region of an era backdrop
 - **WHEN** rendered in default and high-contrast modes
 - **THEN** the panel meets contrast requirements in both, using a solid background in high contrast
+- **AND THEN** any backdrop motion stops when reduced motion is enabled
 
 #### Scenario: Payload budget holds
 
 - **GIVEN** the complete set of committed era images
 - **WHEN** compressed sizes are measured in the automated check
-- **THEN** no image exceeds 200 KB and the total does not exceed 3.0 MB, and the base game's initial payload is unchanged
+- **THEN** no image exceeds 200 KB and the total does not exceed 3.0 MB, and the base game makes no initial requests for era imagery
 
 ### Requirement: EE-007 Every era is an investigation with an authored consequence
 
@@ -122,3 +123,21 @@ Each era SHALL follow investigate → hypothesize → test → consequence: two 
 - **THEN** the trial presents the sealed deliveries, the tablet's disputed claim, and the public silver rule beside the relevant choice
 - **AND** the player must flag the doubtful tablet, establish the evidence-backed grain total, and apply the lawful rate in that order
 - **AND** an incorrect intermediate choice explains the evidence or rule before the player can continue
+
+#### Scenario: Egypt budgets a forecast harvest
+
+- **GIVEN** the three Egypt clues record the comparable flood seasons, local grain assessment, and granary obligations
+- **WHEN** the player matches the current mark, calculates the one-fifth share, and allocates its full amount to the two obligations and the lean-year reserve
+- **THEN** each valid choice advances the trial, an invalid choice keeps the current stage with authored feedback, and a valid final allocation visibly funds the reserve before Leonardo's debrief
+
+#### Scenario: Egypt resumes offline and can be retried
+
+- **GIVEN** the player has entered Egypt after victory and saved its optional illustrations for offline play
+- **WHEN** they reload offline during the trial, or withdraw after a mistake and return after debrief
+- **THEN** a reload preserves the seeded stage, the downloaded art remains available, and a retry keeps the collected clues and changes the forecast case
+
+#### Scenario: Egypt's folio reveals the aerial screw
+
+- **GIVEN** a player finishes Egypt's trial and records its three debrief answers
+- **WHEN** the workshop opens or the chronicle is next resumed
+- **THEN** the aerial screw is available to inspect, Egypt contributes to Quantify Business Value, and any prior Babylon progress remains intact

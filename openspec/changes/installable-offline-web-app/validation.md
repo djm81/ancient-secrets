@@ -29,3 +29,9 @@ Status: **in progress** — automated requirements and native desktop Chrome/Saf
 - These are local-server smoke checks, not installed-app or network-disabled physical-device certification. The Playwright offline contract supplies automated coverage for the latter flow.
 
 Required commands: `npm run check`, `npm test`, `npm run test:browser`, `npm run test:a11y`, `git diff --check`, and `openspec validate installable-offline-web-app --strict`.
+
+## Native Chrome installed update, recovery, and offline completion, 2026-12-02
+
+Chrome 157.0.8103.80 on macOS 27.2.1 installed the PR #23 candidate in a separate profile. Standalone display and the active v19 controller were observed after relaunch with the local origin stopped. The saved Egypt assessment resumed, the debrief completed, and the persistent aerial screw was visible. Export produced a valid JSON backup, a malformed import left the saved progress readable, and reimport restored the reveal. A separate installed v17-to-v19 run observed the required explicit restart and preserved the v5 Egypt chronicle while the v17 client wrote to its legacy key. The art-pack check confirmed that no Egypt artwork was cached before consent and that the downloaded art worked offline.
+
+This closes the native Chrome desktop offline, update, and recovery cases for the candidate. Physical iOS and Android, Safari's native installed mode on this revision, and the remaining native platform matrix stay open.

@@ -57,6 +57,10 @@ After the current game is solved, the Maestro reveals the **Codex Rationum** —
 - The expedition save shape is additive; the ordered migration registry retains existing paths, and a save from a later schema encountered by rolled-back code is discarded safely rather than partially restored.
 - The optional era field in guidance requests is additive; the Worker and fallback both function if it is never sent.
 
+## Wave B1 implementation
+
+The next authored folio is Egypt. It adds a complete investigation and debrief alongside Babylon and leaves the other era routes in the backlog. Egypt's optional illustrations download from the workshop under the existing offline pack policy. The level remains playable without them, and requires no new network endpoint or deployment secret.
+
 ## Out of scope
 
 - Accounts, telemetry, leaderboards beyond the local Ledger of Mastery, multiplayer, free-text chat, procedurally generated or AI-generated content in the shipped payload, monetization, and any claim of formal FinOps certification.

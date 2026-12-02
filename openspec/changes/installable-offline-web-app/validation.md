@@ -10,7 +10,14 @@ Status: **in progress** — automated requirements and native desktop Chrome/Saf
 | OGS-002 cache boundary excludes remote/AI content | service-worker unit + network inspection | `offline-shell.test.js` passed: explicit core list, GET-only path, same-origin restriction, Worker/model exclusion, network-first navigation, and active-cache offline fallback. Native Chrome’s `maestros-secret-shell-v1` inventory is a historical desktop checkpoint. | automated pass; network-inspection manual pending |
 | OGS-003 update handoff protects active chronicles | service-worker simulation + lifecycle test + browser lifecycle test | `offline-shell.test.js` executes the worker lifecycle and proves that accepting an update deletes no old cache, claims no other clients, and posts `UPDATE_READY` only to the requester. `pwa-lifecycle.test.js` proves the requester reloads only after that message. Full browser suite passed 45/45. | automated pass; device update manual pending |
 | OGS-004 validated local save recovery | unit + manual export/import | `save-recovery.test.js` passed 2/2 for valid, corrupt, and future-version saves. Native Safari exposed user-initiated **Export chronicle** and **Import chronicle** controls. | automated pass; physical file-flow manual pending |
-| OGS-005 optional offline era packs are consented and failure-safe | unit + manual storage test | `era-packs.test.js` passed for consent, estimate, insufficient storage, and failure. No era assets exist, so the UI truthfully exposes no downloadable pack. | automated pass; download manual deferred until assets exist |
+| OGS-005 optional offline era packs are consented and failure-safe | unit + manual storage test | `era-packs.test.js` passed for consent, estimate, insufficient storage, and failure. Chromium checks cover explicit Egypt and Athens downloads, offline decode of their illustrations, and offline play without the packs. See the [expedition evidence](../temporal-finops-expedition/validation.md). | browser pass; remaining physical-device checks open |
+
+## Fresh old HTTP-cache entry during installation — 2026-12-02
+
+- OGS-001/OGS-003: `node --test --test-name-pattern='install bypasses|install rejects' tests/offline-shell.test.js` failed before implementation (1 passed, 1 failed: actual cache mode `default`, expected `reload`) and passed after implementation (2/2). The runtime check covers root/index/game under the project subpath, other assets retaining default cache mode, one core precache batch, and install rejection on a failed batch.
+- The repair installs v23 entry HTML using `Request` objects with `cache: 'reload'`. Shell cache, lifecycle import, and worker registration all use v23. Save formats, routing, activation, and cache retention are unchanged.
+- Gates passed: `npm run check`, `npm test` (68/68), `git diff --check`, and strict OpenSpec validation. Full Chromium browser suite passed 62/62 and accessibility passed 5/5 at 23:27 CET using the repository tests with a temporary port-4189 config; exact commands are in `TDD_EVIDENCE.md`.
+- Independent Chromium warmed-cache replay passed: prior v17 HTML was warmed with `Cache-Control: max-age=600`, then the same origin switched to the candidate. A cache-busted navigation installed v23 while v17 remained controller. The v23 cache contained current game HTML, explicit restart activated v23, and the offline page imported v23 and restored a saved Hand Mirror. The same fixture reproduced the original v22 failure. Public Pages separately served HTTP 200 v17 with `Cache-Control: max-age=600` after baseline restoration. This evidence exercises a cacheable prior release, not merely a fresh-profile/no-store launch.
 
 ## Cache-coherence regression — 2026-08-02
 
@@ -29,3 +36,17 @@ Status: **in progress** — automated requirements and native desktop Chrome/Saf
 - These are local-server smoke checks, not installed-app or network-disabled physical-device certification. The Playwright offline contract supplies automated coverage for the latter flow.
 
 Required commands: `npm run check`, `npm test`, `npm run test:browser`, `npm run test:a11y`, `git diff --check`, and `openspec validate installable-offline-web-app --strict`.
+
+## Native Chrome installed update, recovery, and offline completion, 2026-12-02
+
+Chrome 157.0.8103.80 on macOS 27.2.1 installed the PR #23 candidate in a separate profile. Standalone display and the active v19 controller were observed after relaunch with the local origin stopped. The saved Egypt assessment resumed, the debrief completed, and the persistent aerial screw was visible. Export produced a valid JSON backup, a malformed import left the saved progress readable, and reimport restored the reveal. A separate installed v17-to-v19 run observed the required explicit restart and preserved the v5 Egypt chronicle while the v17 client wrote to its legacy key. The art-pack check confirmed that no Egypt artwork was cached before consent and that the downloaded art worked offline.
+
+This closes the native Chrome desktop offline, update, and recovery cases for the candidate. Physical iOS and Android, Safari's native installed mode on this revision, and the remaining native platform matrix stay open.
+
+## iPhone Home Screen and touch audio, 2026-12-02
+
+- The maintainer reported that the Home Screen link and icon worked and the game was playable with the network disabled. No music was heard on the v21 preview. Exact cold-launch and saved-state recovery steps still need confirmation.
+- The v22 Playwright regression cached the game, disabled network access, and resumed an existing chronicle on a touch-enabled page. A Web Audio probe held a premature resume request open until a completed touch could initiate playback. The v21 code stalled on **Starting music**. The v22 code reached **Mute music** after the context was running.
+- Playwright WebKit 26.5 also resumed from the worker cache and the native audio clock advanced after the local origin was stopped. WebKit's Playwright offline-emulation mode returned an internal error on reload, so this check used a real origin shutdown.
+- The iPhone fetched v22. The maintainer reported that the music button toggled in Florence and that turning off iPhone Silent Mode restored audible sound. They also confirmed sound worked offline with Silent Mode off.
+- Physical cold-launch and save-recovery details remain open. For that check, keep Silent Mode off, close the Home Screen app in the app switcher, disable the network, reopen from the icon, and verify saved progress after **Continue Chronicle**.

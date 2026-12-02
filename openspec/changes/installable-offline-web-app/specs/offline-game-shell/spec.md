@@ -12,6 +12,12 @@ After one successful online launch, the cached core game SHALL launch and resume
 - **WHEN** they disable network access and launch the installed app
 - **THEN** the chronicle resumes and authored guidance remains usable without a network error
 
+#### Scenario: Touch activation can start audio in an offline chronicle
+
+- **GIVEN** the cached game has relaunched with a suspended audio context and the browser grants audio activation when a tap completes
+- **WHEN** the player taps Continue Chronicle
+- **THEN** the game requests audio from the completed tap and the music control reports playback when the context runs
+
 #### Scenario: Visited era artwork remains offline
 
 - **GIVEN** a player entered Babylon online under the current release
@@ -49,6 +55,13 @@ A newly available service-worker version SHALL wait until explicit restart or a 
 - **GIVEN** a browser is controlled by an older cached shell
 - **WHEN** it explicitly restarts or opens a release-revision URL while online
 - **THEN** its HTML, modules, and local era art resolve to the same current release rather than combining new markup with stale cached assets
+
+#### Scenario: An update installs while old entry HTML remains fresh in the HTTP cache
+
+- **GIVEN** the browser HTTP cache contains still-fresh root, index, or game HTML from an earlier release
+- **WHEN** a newer service worker installs
+- **THEN** its entry HTML requests bypass that HTTP cache and its new core cache contains the current origin HTML
+- **AND** all core assets remain one install batch whose failure rejects installation
 
 ### Requirement: OGS-004 Save recovery is local, explicit, and schema-validated
 

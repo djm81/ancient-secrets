@@ -1,6 +1,6 @@
 # Planned implementation order
 
-Status: active roadmap. `responsive-investigative-surface` has its executable viewport matrix and iPhone Safari touch/VoiceOver focus evidence; native desktop Edge/Safari full loops and VoiceOver announcement evidence remain required. `installable-offline-web-app` now has its implementation, automated evidence, and native Chrome/Safari desktop smoke evidence; installed-device offline, update, and recovery certification remains required. This note orders accepted work; it does not relax a change's own validation gates.
+Status as of 2 December 2026. The responsive layout and offline shell are implemented. The prior main release includes Babylon. Egypt and Athens are merged to `dev` and included in the promotion candidate. Four later eras remain planned. Follow the [expedition release evidence](changes/temporal-finops-expedition/validation.md), [offline validation](changes/installable-offline-web-app/validation.md), and [responsive validation](changes/responsive-investigative-surface/validation.md) before approving public promotion.
 
 ## 1. Playability foundations
 
@@ -9,8 +9,8 @@ Status: active roadmap. `responsive-investigative-surface` has its executable vi
 
 ## 2. Story and game vertical slice
 
-3. `temporal-finops-expedition`, Wave A only — ship Babylon as the first-act vertical slice using the responsive and offline foundations. Validate its investigation loop and story pacing on real iOS Safari and Android Chrome before scaling content.
-4. `temporal-finops-expedition`, Waves B–D — add the remaining acts only after the Babylon evidence passes.
+3. `temporal-finops-expedition`, Wave A. Babylon establishes the investigation, debrief, save, and invention loop. The Wave A physical-device checks remain open.
+4. `temporal-finops-expedition`, Waves B–D. Egypt and Athens complete the authored Act I roster. Rome, Champagne Fairs, Florence 1494, and The Age to Come remain planned.
 
 ## 3. Optional AI and authoring enhancements
 

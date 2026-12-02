@@ -4,6 +4,28 @@ Status: **in progress** — automated A1–B3 evidence is recorded; optional era
 
 For each task record: requirement IDs, test and command, dated failing evidence, implementation reference, dated passing evidence, and any justified manual-device exception.
 
+## B1e — fresh old HTTP-cache entry during shell installation
+
+- Requirements: OGS-001, OGS-003.
+- Assumption: the same-origin deployment serves current entry HTML when explicitly bypassing the browser HTTP cache; this repair does not alter origin/CDN cache policy.
+- Test and command: `node --test --test-name-pattern='install bypasses|install rejects' tests/offline-shell.test.js`.
+- Expected failing result, 2026-12-02 23:23 CET: existing `cache.addAll(CORE_ASSETS)` produces default-cache requests for unversioned root/index/game HTML. The focused runtime test must fail with actual `default` versus expected `reload`; the single-batch rejection test should already pass.
+- Red result, recorded 2026-12-02 23:25 CET: command exited 1; `tests 2`, `pass 1`, `fail 1`. The entry-page test reported `AssertionError [ERR_ASSERTION]: https://example.test/ancient-secrets/ must bypass fresh old HTTP-cache HTML`, actual `'default'`, expected `'reload'`. The core-batch rejection test passed.
+- Implementation: entry pages become absolute `Request` objects with `cache: 'reload'`; other core URLs retain default fetching in the same `cache.addAll` call. Shell/cache/lifecycle URLs advance to v23.
+- Green result, recorded 2026-12-02 23:25 CET: the identical command exited 0; `tests 2`, `pass 2`, `fail 0`. Both bypassing fresh HTTP-cache HTML and propagating a failed core batch passed.
+- Required gates, 2026-12-02: `npm run check` passed; `npm test` passed 68/68; `git diff --check` passed; `openspec validate installable-offline-web-app --strict` returned `Change 'installable-offline-web-app' is valid`.
+- Browser gates, 2026-12-02 23:27 CET: `npm run test:browser -- --config=/private/tmp/ancient-secrets-ship25-130bc4d/cache-fix-playwright.config.mjs` passed 62/62 (23.5 seconds); `npm run test:a11y -- --config=/private/tmp/ancient-secrets-ship25-130bc4d/cache-fix-playwright.config.mjs` passed 5/5 (4.9 seconds). The temporary config changes only server/test-output paths and uses isolated port 4189; the suite includes offline resume, touch audio, desktop/narrow scenarios, and Egypt/Athens recovery. Initial sandbox server startup failed with `PermissionError: [Errno 1] Operation not permitted`; the authorized rerun with localhost access passed.
+- Independent Chromium warmed-cache replay, 2026-12-02: prior v17 HTML was cached with `Cache-Control: max-age=600`; the same origin then served the candidate. The original v22 installation reproduced the stale-v17 cache failure. With the repair, v17 remained controller while v23 waited; v23 cached current game HTML, explicit restart activated v23, and the offline page imported v23 and restored the saved Hand Mirror. Public Pages separately returned HTTP 200 v17 with `Cache-Control: max-age=600` after baseline restoration, confirming that the cacheable-origin precondition matches hosting behavior.
+
+## C2a — touch audio after offline relaunch
+
+- Requirements: OGS-001 and MA-001.
+- Test and command: `npm run test:browser -- tests/browser/offline-app.spec.js --grep 'completed tap' --workers=1`.
+- Expected failure: when the first touch-down calls `resume()` before audio activation and that promise stays pending, the completed tap reuses it and the music control stays on **Starting music**.
+- Failing evidence on 2026-12-02 at 20:58 CET: the saved chronicle resumed offline, but Playwright timed out waiting for **Mute music**. The browser snapshot showed **Starting music**.
+- Implementation: `maestros-secret.html` activates audio on click and retains the direct keyboard handler. The updated lifecycle registers worker v22, which precaches the repaired game page and the matching lifecycle script.
+- Passing evidence on 2026-12-02 at 20:59 CET: the same Playwright regression passed. The network-disabled reload resumed the chronicle and a completed tap put the browser's Web Audio context into the running state. The browser suite passed 62/62, accessibility passed 5/5, and Node passed 66/66. A separate Playwright WebKit 26.5 check resumed from the v22 cache with the local origin stopped and verified that the audio clock advanced. Audible output on the installed iPhone remains a manual check.
+
 ## Review follow-up — scope lazy era-art runtime caching exactly
 
 - Requirements: OGS-002, OGS-003.

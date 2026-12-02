@@ -17,6 +17,7 @@
 - [x] B1b. Remediate review finding: scope offline navigation fallback to the active release cache, advance the worker registration/cache version together, and record deterministic worker-runtime evidence in `TDD_EVIDENCE.md`.
 - [x] B1c. Remediate review finding: exclude Babylon era art from install-time core precache and cache it only after a first online era request in the active release; advance the worker/lifecycle revision and record runtime evidence.
 - [x] B1d. Remediate review finding: restrict lazy era-art caching to the exact scope-relative `assets/eras/` prefix; prove near-match paths do not open or write the active era-art cache.
+- [x] B1e. Prevent a fresh old HTTP-cache entry from contaminating a newly installed shell: the focused cache-mode regression failed with `default` instead of `reload`, then passed 2/2; root/index/game bypass HTTP cache in one all-of install batch; shell/lifecycle use v23. Independent warmed-cache Chromium replay reproduced v22 failure and passed v23 waiting-update/restart/offline-save recovery on 2026-12-02. See `TDD_EVIDENCE.md` and `validation.md`.
 - [x] B2. Implement schema-validated user-initiated save export/import; tests cover corrupt, future, and valid save files; record evidence. `tests/save-recovery.test.js` passed 2/2 on 2026-07-29.
 - [x] B3. Add progressive install control and iOS/desktop instructions; test that unsupported browsers remain fully playable. The Chrome-native prompt control and Safari Add to Dock guidance were manually observed; the unsupported-browser browser contract passed.
 
@@ -24,4 +25,6 @@
 
 - [x] C1. Add optional era-pack download/eviction state machine with storage estimate, disclosure, and failure-safe fallback; defer actual downloads until era assets exist. `js/era-packs.js` provides consent, estimate, insufficient-storage, completion, failure, retry, and eviction states; the UI truthfully reports that no authored era pack is yet available.
 - [ ] C2. Record manual installed/offline/update/resume scenarios on current iOS Safari, Android Chrome, Android Samsung Internet, desktop Chrome, Edge, Safari, and Firefox.
+- [x] C2a. Verify that a completed tap can start locally generated music after a cached touch launch. The Playwright regression passed after the v22 shell update.
+- [x] C2b. Confirm audible output during offline Home Screen play on the physical iPhone. The maintainer heard audio with Silent Mode off.
 - [x] C3. Update README, deployment notes, manual QA, and `openspec/IMPLEMENTATION_ORDER.md`; run gates and complete validation. The initial full-regression checkpoint on 2026-07-29 passed `npm run check`; `npm test` 34/34; `npm run test:browser` 44/44; `npm run test:a11y` 3/3; strict OpenSpec validation; and `git diff --check`. The final evidence record contains subsequent 35/35 and 36/36 unit-test checkpoints. C2 remains the explicit installed-device release-certification follow-up.

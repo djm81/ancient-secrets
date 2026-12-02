@@ -85,3 +85,16 @@ Final local gates on 2026-12-02. `npm run check`, `npm test` (57), `npm run test
 The review fixes were rerun with 61 Node tests, 61 Chromium browser tests, five dedicated accessibility checks, `npm run check`, strict OpenSpec validation of the four affected or prerequisite changes, and `git diff --check`. The two hosted review requests did not produce replies before the local review was performed.
 
 Rollback preserves the version 5 parser and versioned storage key. Hide the Egypt entry and publish a new shell revision so the installed app receives the rollback through the restart handoff.
+
+## Appetize mobile-browser evidence, 2026-12-02
+
+Tested PR #23 runtime commit `524d7470dea728a98d8f01dc99c6df96968bdc5d` over a temporary authenticated HTTPS preview. The preview served a Git archive of the PR's static game files. Its separate entry page supplied a synthetic version 2 post-Florence chronicle. Both flows used the browsers' touch controls and native select pickers.
+
+| Appetize target | Observed behavior | Result |
+| --- | --- | --- |
+| iPhone 15 Pro simulator, iOS 26.0 Safari | Continued the chronicle through the Codex, read all three clues in portrait, and rotated during the forecast. A wrong forecast produced the specific flood-mark explanation. Returned to portrait, passed the forecast and assessment, and assigned 8 sacks to the quay, 12 to the village, and 15 to the reserve. Completed all three debrief questions, inspected the aerial screw, and reopened the chronicle with the reward still inspectable. | Pass |
+| Pixel 8 emulator, Android 15.0 Chrome | Continued the chronicle through the Codex, read all three clues in portrait, and confirmed the forecast in landscape. Reopened the browser page and resumed at the assessment. Assigned 8 sacks to the quay, 12 to the village, and 5 to the reserve. Completed all three debrief questions, inspected the aerial screw, and reopened the chronicle with the reward still inspectable. | Pass |
+| Illustration download | Both browsers confirmed that Egypt's illustration pack was saved after the explicit download from the workshop. | Pass |
+| Mobile installed-app and physical-device matrix | This run covered online browser play, browser reopening, and the download confirmation. Mobile installed-app offline launch, VoiceOver and TalkBack announcements, and physical-device checks remain open. | Open |
+
+Checked screenshots of the portrait investigation, reserve consequence, and invention reveal. The shorter landscape viewport sometimes required scrolling to reach the next control. Both cloud sessions and the temporary preview were stopped after testing.

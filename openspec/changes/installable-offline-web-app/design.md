@@ -18,6 +18,8 @@ A newly installed worker waits. The UI shows a non-modal “A new edition is rea
 
 The in-game Install control handles `beforeinstallprompt` only when feature-detected. Otherwise it presents neutral platform instructions; it never reports failure because a browser declines installation promotion. Home Screen and Add to Dock paths are manual QA targets. No core feature requires installation, notifications, background execution, or a specific browser.
 
+The cached game generates music and effects locally. Audio activation runs from a completed click, including a touch-generated or assistive click. The keyboard activation handler also covers controls that handle Enter or Space directly.
+
 ## Rollback
 
 The game loads normally without a controlling service worker. Unregistering the worker and removing manifest links restores the current web-only delivery; invalid imported saves are rejected by existing validation.

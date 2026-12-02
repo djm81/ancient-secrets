@@ -41,4 +41,6 @@ GitHub Pages uses **Settings → Pages → Source → GitHub Actions**. The [Pag
 
 Before approving a promotion, check the [expedition release evidence](../openspec/changes/temporal-finops-expedition/validation.md) and the [offline release evidence](../openspec/changes/installable-offline-web-app/validation.md). After deployment, open the public [home page](https://djm81.github.io/ancient-secrets/) and launch the game in a fresh browser session. Check an existing chronicle and confirm that the update waits for **Restart with new version**.
 
+For the iPhone audio check, accept the update in the Home Screen app while connected. Close it in the app switcher, disable the network, reopen from its icon, and listen for the soundtrack after tapping **Continue Chronicle**. Record audible playback separately from saved progress and VoiceOver speech.
+
 After version 6 has been published, use a forward fix to hide a problematic expedition while retaining the version 6 save reader and stored progress. Increment the app-shell revision so installed clients get the fix through the restart prompt.

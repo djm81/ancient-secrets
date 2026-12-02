@@ -14,6 +14,8 @@ Examine hotspots, collect useful objects, and decipher the clues they leave behi
 
 Open the **Casebook** if you prefer a list of nearby actions. Field Notes keep track of useful observations, and **Maestro's Guidance** offers a nudge when you want one. The game saves in your browser and includes keyboard controls, high contrast, and reduced motion. You can play without an account or an AI service.
 
+For offline play, add the game to your Home Screen and open it once while connected. The game generates its soundtrack on your device. Use the **♪** control to toggle it.
+
 ![Leonardo's candlelit workshop with the Casebook open beside the easel, flying machine, and workbench](docs/screenshots/florence-workshop.webp)
 
 ## The Codex Rationum

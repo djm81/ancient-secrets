@@ -12,6 +12,12 @@ After one successful online launch, the cached core game SHALL launch and resume
 - **WHEN** they disable network access and launch the installed app
 - **THEN** the chronicle resumes and authored guidance remains usable without a network error
 
+#### Scenario: Touch activation can start audio in an offline chronicle
+
+- **GIVEN** the cached game has relaunched with a suspended audio context and the browser grants audio activation when a tap completes
+- **WHEN** the player taps Continue Chronicle
+- **THEN** the game requests audio from the completed tap and the music control reports playback when the context runs
+
 #### Scenario: Visited era artwork remains offline
 
 - **GIVEN** a player entered Babylon online under the current release

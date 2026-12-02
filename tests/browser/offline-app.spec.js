@@ -28,7 +28,7 @@ test('OGS-001/002: the registered shell contains the core assets and emits no co
 
   expect(pwaState.controller).toBe(true);
   expect(pwaState.active).toBe('activated');
-  expect(pwaState.cacheNames).toContain('maestros-secret-shell-v21');
+  expect(pwaState.cacheNames).toContain('maestros-secret-shell-v22');
   expect(pwaState.entries.flat()).toContain('/maestros-secret.html');
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);
@@ -48,6 +48,42 @@ test('OGS-001: a cached chronicle resumes and authored guidance remains availabl
   await expect(page.getByRole('button', { name: 'Select Hand Mirror' })).toBeVisible();
   await page.getByRole('button', { name: 'GUIDANCE' }).click();
   await expect(page.getByText(/authored guidance/i)).toBeVisible();
+});
+
+test.describe('touch audio', () => {
+  test.use({ hasTouch: true });
+
+  test('OGS-001/MA-001: a completed tap can start music after an offline relaunch', async ({ page, context }) => {
+    await page.goto('/maestros-secret.html');
+    await page.getByRole('button', { name: 'Begin the Adventure' }).tap();
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+
+    await page.addInitScript(() => {
+      let touchActivated = false;
+      document.addEventListener('pointerup', event => {
+        if (event.isTrusted && event.pointerType === 'touch') touchActivated = true;
+      }, { capture: true });
+
+      const NativeAudioContext = window.AudioContext;
+      window.AudioContext = class extends NativeAudioContext {
+        #resumed = false;
+
+        get state() { return this.#resumed ? super.state : 'suspended'; }
+
+        resume() {
+          if (!touchActivated) return new Promise(() => {});
+          return super.resume().then(() => { this.#resumed = true; });
+        }
+      };
+    });
+    await context.setOffline(true);
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => navigator.onLine)).toBe(false);
+    await page.getByRole('button', { name: 'Continue Chronicle' }).tap();
+    await expect(page.getByRole('button', { name: 'Mute music' })).toBeVisible();
+  });
 });
 
 test('PWA-002: a browser without an install prompt keeps the full game playable without a misleading install action', async ({ page }) => {

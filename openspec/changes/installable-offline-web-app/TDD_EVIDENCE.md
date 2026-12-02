@@ -4,6 +4,15 @@ Status: **in progress** — automated A1–B3 evidence is recorded; optional era
 
 For each task record: requirement IDs, test and command, dated failing evidence, implementation reference, dated passing evidence, and any justified manual-device exception.
 
+## C2a — touch audio after offline relaunch
+
+- Requirements: OGS-001 and MA-001.
+- Test and command: `npm run test:browser -- tests/browser/offline-app.spec.js --grep 'completed tap' --workers=1`.
+- Expected failure: when the first touch-down calls `resume()` before audio activation and that promise stays pending, the completed tap reuses it and the music control stays on **Starting music**.
+- Failing evidence on 2026-12-02 at 20:58 CET: the saved chronicle resumed offline, but Playwright timed out waiting for **Mute music**. The browser snapshot showed **Starting music**.
+- Implementation: `maestros-secret.html` activates audio on click and retains the direct keyboard handler. The updated lifecycle registers worker v22, which precaches the repaired game page and the matching lifecycle script.
+- Passing evidence on 2026-12-02 at 20:59 CET: the same Playwright regression passed. The network-disabled reload resumed the chronicle and a completed tap put the browser's Web Audio context into the running state. The browser suite passed 62/62, accessibility passed 5/5, and Node passed 66/66. A separate Playwright WebKit 26.5 check resumed from the v22 cache with the local origin stopped and verified that the audio clock advanced. Audible output on the installed iPhone remains a manual check.
+
 ## Review follow-up — scope lazy era-art runtime caching exactly
 
 - Requirements: OGS-002, OGS-003.

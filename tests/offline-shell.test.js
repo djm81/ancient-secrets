@@ -10,17 +10,63 @@ const eraContent = await readFile(new URL('../js/era-content.js', import.meta.ur
 const gameCore = await readFile(new URL('../js/game-core.js', import.meta.url), 'utf8');
 const expeditionCore = await readFile(new URL('../js/expedition-core.js', import.meta.url), 'utf8');
 
+function installWorker(addAll) {
+  const handlers = new Map();
+  const scope = 'https://example.test/ancient-secrets/';
+  vm.runInNewContext(worker, {
+    URL,
+    Request,
+    caches: { open: async () => ({ addAll }) },
+    self: {
+      registration: { scope },
+      addEventListener: (type, handler) => handlers.set(type, handler)
+    }
+  });
+  let installation;
+  handlers.get('install')({ waitUntil: work => { installation = work; } });
+  return installation;
+}
+
+test('OGS-001/003: install bypasses fresh old HTTP-cache entries for every unversioned entry page', async () => {
+  const batches = [];
+  await installWorker(async inputs => {
+    batches.push(Array.from(inputs, input => input instanceof Request
+      ? input
+      : new Request(new URL(input, 'https://example.test/ancient-secrets/'))));
+  });
+  assert.equal(batches.length, 1, 'core precache stays one all-of install batch');
+  for (const path of ['', 'index.html', 'maestros-secret.html']) {
+    const url = `https://example.test/ancient-secrets/${path}`;
+    const request = batches[0].find(entry => entry.url === url);
+    assert.ok(request, `missing entry page: ${url}`);
+    assert.equal(request.cache, 'reload', `${url} must bypass fresh old HTTP-cache HTML`);
+  }
+  for (const request of batches[0].filter(entry => !['/ancient-secrets/', '/ancient-secrets/index.html', '/ancient-secrets/maestros-secret.html'].includes(new URL(entry.url).pathname))) {
+    assert.equal(request.cache, 'default', `${request.url} retains existing cache behavior`);
+  }
+});
+
+test('OGS-001/003: install rejects when the core precache batch fails', async () => {
+  const failure = new Error('one core asset failed');
+  let batches = 0;
+  await assert.rejects(installWorker(async () => {
+    batches += 1;
+    throw failure;
+  }), error => error === failure);
+  assert.equal(batches, 1);
+});
+
 test('OGS-001 and OGS-002: the service worker precaches the local shell and excludes unsafe traffic', () => {
   for (const asset of [
-    './maestros-secret.html', './index.html', './js/game-core.js?rev=v15', './js/expedition-core.js?rev=v15',
-    './js/era-content.js?rev=v14', './js/guidance-client.js?rev=v15', './js/browser-storage.js?rev=v14',
-    './js/runtime-config.js?rev=v14', './assets/fonts/fonts.css',
+    './maestros-secret.html', './index.html', './js/game-core.js?rev=v21', './js/expedition-core.js?rev=v21',
+    './js/era-content.js?rev=v21', './js/guidance-client.js?rev=v21', './js/browser-storage.js?rev=v14',
+    './js/runtime-config.js?rev=v14', './js/era-packs.js?rev=v21', './js/pwa-lifecycle.js?rev=v23', './assets/fonts/fonts.css',
     './assets/icons/app-192.png', './assets/icons/app-512.png'
   ]) assert.match(worker, new RegExp(asset.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 
   const coreAssets = worker.match(/const CORE_ASSETS = \[([\s\S]*?)\];/)[1];
-  assert.doesNotMatch(coreAssets, /assets\/eras\/babylon\//);
-  assert.match(worker, /url\.pathname\.startsWith\(eraAssetsPath\(\)\)/);
+  assert.doesNotMatch(coreAssets, /assets\/(?:eras|era-packs)\//);
+  assert.match(worker, /url\.pathname\.startsWith\(babylonArtPath\(\)\)/);
   assert.match(worker, /cache\.put\(request,response\.clone\(\)\)/);
 
   assert.match(worker, /request\.method\s*!==\s*['"]GET['"]/);
@@ -34,7 +80,7 @@ test('OGS-001 and OGS-002: the service worker precaches the local shell and excl
 
 test('OGS-003 and PWA-002: the game registers a waiting worker and only exposes install UI when it is actionable', () => {
   assert.match(gamePage, /startOfflineAppLifecycle\(\)/);
-  assert.match(lifecycle, /register\(['"]\.\/service-worker\.js\?rev=v17['"]/);
+  assert.match(lifecycle, /register\(['"]\.\/service-worker\.js\?rev=v23['"]/);
   assert.match(lifecycle, /beforeinstallprompt/);
   assert.match(lifecycle, /SKIP_WAITING/);
   assert.match(gamePage, /id="installbtn"/);
@@ -43,11 +89,12 @@ test('OGS-003 and PWA-002: the game registers a waiting worker and only exposes 
 });
 
 test('OGS-001 and OGS-003: a refreshed release uses matching revisioned local assets', () => {
-  assert.match(gamePage, /\.\/js\/game-core\.js\?rev=v15/);
-  assert.match(gamePage, /\.\/js\/era-content\.js\?rev=v14/);
-  assert.match(lifecycle, /\.\/service-worker\.js\?rev=v17/);
-  assert.match(gameCore, /\.\/expedition-core\.js\?rev=v15/);
-  assert.match(expeditionCore, /\.\/era-content\.js\?rev=v14/);
+  assert.match(gamePage, /\.\/js\/game-core\.js\?rev=v21/);
+  assert.match(gamePage, /\.\/js\/era-content\.js\?rev=v21/);
+  assert.match(gamePage, /\.\/js\/pwa-lifecycle\.js\?rev=v23/);
+  assert.match(lifecycle, /\.\/service-worker\.js\?rev=v23/);
+  assert.match(gameCore, /\.\/expedition-core\.js\?rev=v21/);
+  assert.match(expeditionCore, /\.\/era-content\.js\?rev=v21/);
   assert.match(eraContent, /grain-tablets\.jpg\?rev=v8/);
   assert.match(worker, /caches\.match\(request\)\.then/);
 });
@@ -60,7 +107,7 @@ test('OGS-001: offline navigation fallback uses only the active release cache', 
     URL,
     caches: {
       open: async name => {
-        assert.equal(name, 'maestros-secret-shell-v17');
+        assert.equal(name, 'maestros-secret-shell-v23');
         return { match: async (request, options) => {
           matches.push({ request: String(request), options });
           return request === 'https://example.test/ancient-secrets/maestros-secret.html'
@@ -79,7 +126,7 @@ test('OGS-001: offline navigation fallback uses only the active release cache', 
   });
 
   handlers.get('fetch')({
-    request: { method: 'GET', mode: 'navigate', url: 'https://example.test/ancient-secrets/maestros-secret.html?release=v17' },
+    request: { method: 'GET', mode: 'navigate', url: 'https://example.test/ancient-secrets/maestros-secret.html?release=v23' },
     respondWith: work => { responseWork = work; }
   });
   const response = await responseWork;
@@ -98,7 +145,7 @@ test('OGS-001: Babylon artwork enters only the active release cache after its fi
     URL,
     caches: {
       open: async name => {
-        assert.equal(name, 'maestros-secret-shell-v17');
+        assert.equal(name, 'maestros-secret-shell-v23');
         return {
           match: async () => undefined,
           put: async (request, response) => { cached.push({ request: String(request), text: await response.text() }); }

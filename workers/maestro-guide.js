@@ -63,12 +63,35 @@ function validModelReply(value, tier, action) {
   return message && message.split(' ').length <= 45 ? { tier, message, nextActionId: action } : null;
 }
 
+const MAX_BODY_BYTES = 4096;
+async function readGuidanceBody(request) {
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const buffer = new Uint8Array(MAX_BODY_BYTES);
+  let length = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) return new TextDecoder().decode(buffer.subarray(0, length));
+      if (length + value.byteLength > MAX_BODY_BYTES) {
+        await reader.cancel().catch(() => {});
+        return null;
+      }
+      buffer.set(value, length);
+      length += value.byteLength;
+    }
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 export default {
   async fetch(request, env) {
     const configuredOrigin = env.ALLOWED_ORIGIN;
     const requestOrigin = request.headers.get('Origin');
     const origin = configuredOrigin && requestOrigin === configuredOrigin ? configuredOrigin : undefined;
     const aiEnabled = Boolean(env.OPENAI_API_KEY);
+    if (new URL(request.url).pathname !== '/api/maestro-guide') return json({ error: 'Not found' }, 404, origin);
     if (request.method === 'OPTIONS') {
       if (!configuredOrigin || requestOrigin !== configuredOrigin) return new Response(null, { status: 403 });
       return new Response(null, { headers: { 'Access-Control-Allow-Origin': configuredOrigin, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', Vary: 'Origin' } });
@@ -76,12 +99,6 @@ export default {
     if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405, origin);
     if (aiEnabled && (!configuredOrigin || !env.MAESTRO_RATE_LIMIT)) return json({ error: 'Guide deployment is not safely configured' }, 503, origin);
     if (aiEnabled && requestOrigin !== configuredOrigin) return json({ error: 'Origin not allowed' }, 403);
-    let rawBody;
-    try { rawBody = await request.text(); } catch { return json({ error: 'Invalid request body' }, 400, origin); }
-    if (new TextEncoder().encode(rawBody).byteLength > 4096) return json({ error: 'Payload too large' }, 413, origin);
-    let body;
-    try { body = JSON.parse(rawBody); } catch { return json({ error: 'Invalid JSON' }, 400, origin); }
-    if (!isValidRequest(body)) return json({ error: 'Invalid guidance request' }, 400, origin);
     if (env.MAESTRO_RATE_LIMIT) {
       try {
         const ip = request.headers.get('CF-Connecting-IP') || 'anonymous';
@@ -91,6 +108,12 @@ export default {
         return json({ error: 'Guide rate limit is unavailable' }, 503, origin);
       }
     }
+    let rawBody;
+    try { rawBody = await readGuidanceBody(request); } catch { return json({ error: 'Invalid request body' }, 400, origin); }
+    if (rawBody === null) return json({ error: 'Payload too large' }, 413, origin);
+    let body;
+    try { body = JSON.parse(rawBody); } catch { return json({ error: 'Invalid JSON' }, 400, origin); }
+    if (!isValidRequest(body)) return json({ error: 'Invalid guidance request' }, 400, origin);
     const action = body.state.nextActionId;
     if (!aiEnabled) return json(fallback(body.tier, action), 200, origin);
 

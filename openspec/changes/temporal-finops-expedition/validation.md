@@ -95,6 +95,19 @@ Tested PR #23 runtime commit `524d7470dea728a98d8f01dc99c6df96968bdc5d` over a t
 | iPhone 15 Pro simulator, iOS 26.0 Safari | Continued the chronicle through the Codex, read all three clues in portrait, and rotated during the forecast. A wrong forecast produced the specific flood-mark explanation. Returned to portrait, passed the forecast and assessment, and assigned 8 sacks to the quay, 12 to the village, and 15 to the reserve. Completed all three debrief questions, inspected the aerial screw, and reopened the chronicle with the reward still inspectable. | Pass |
 | Pixel 8 emulator, Android 15.0 Chrome | Continued the chronicle through the Codex, read all three clues in portrait, and confirmed the forecast in landscape. Reopened the browser page and resumed at the assessment. Assigned 8 sacks to the quay, 12 to the village, and 5 to the reserve. Completed all three debrief questions, inspected the aerial screw, and reopened the chronicle with the reward still inspectable. | Pass |
 | Illustration download | Both browsers confirmed that Egypt's illustration pack was saved after the explicit download from the workshop. | Pass |
-| Mobile installed-app and physical-device matrix | This run covered online browser play, browser reopening, and the download confirmation. Mobile installed-app offline launch, VoiceOver and TalkBack announcements, and physical-device checks remain open. | Open |
+| Mobile installed-app and physical-device matrix | This run covered online browser play, browser reopening, and the download confirmation. The follow-up below records the mobile installation and screen-reader attempts. | Open |
 
 Checked screenshots of the portrait investigation, reserve consequence, and invention reveal. The shorter landscape viewport sometimes required scrolling to reach the next control. Both cloud sessions and the temporary preview were stopped after testing.
+
+## Appetize installed-app and screen-reader follow-up, 2026-12-02
+
+The game checks used the same `524d7470dea728a98d8f01dc99c6df96968bdc5d` runtime and synthetic chronicle. Both sessions were stopped with the account near its monthly time limit.
+
+| Check | Observed behavior | Result |
+| --- | --- | --- |
+| Android installed-app offline relaunch | On Pixel 8, Android 15.0 and Chrome 144.0.7559.90, Chrome found the manifest, reported zero installability errors, and the page had an active service-worker controller. Chrome offered **Install** and showed **Installing Maestro's Secret…** after confirmation. The emulator showed no WebAPK package or verified standalone launcher entry. Cold relaunch with the network disabled and restoration of the Egypt save remain unverified. | Open |
+| iOS installed-app offline relaunch | On iPhone 15 Pro, iOS 27.2 Safari, the page loaded. No home-screen web app was verified before the preview session ended. Cold relaunch with the network disabled and restoration of the Egypt save remain unverified. | Open |
+| VoiceOver | In a fresh iOS 27.2 simulator session, a touch on the Settings switch opened the system **VoiceOver Gestures** prompt. The PR preview was unavailable in that session. Game navigation and announcements remain unverified. | Partial |
+| TalkBack | TalkBack 15.0 was enabled and Android listed its service as enabled. With its **Display speech output** option selected, browser debugging controls triggered Egypt's clue counter (**2 of 3 clues recorded.**) and wrong-forecast feedback (**You chose a harvest from a different flood mark.**). Both updates were visible in the game. The captures showed no TalkBack speech overlay, and the device log did not confirm either utterance. Gesture navigation and announcements remain unverified. | Partial |
+
+Wave A A11 and Wave B1 B1b remain open. The release still needs the required physical iOS and Android play checks, verified cold offline launch and saved-state recovery from an installed mobile app, and actual VoiceOver and TalkBack announcement evidence. The linked prerequisite matrices still track native desktop Safari and Edge coverage. Native desktop Chrome's installed offline, update, and recovery results remain recorded above.

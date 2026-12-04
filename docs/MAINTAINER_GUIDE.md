@@ -20,7 +20,7 @@ openspec validate installable-offline-web-app --strict
 ruby scripts/check-coderabbit-config.rb
 ```
 
-Use the recorded scenarios for [Florence controls and viewport coverage](../openspec/changes/responsive-investigative-surface/validation.md), [offline launch and save recovery](../openspec/changes/installable-offline-web-app/validation.md), and [Babylon, Egypt, and Athens](../openspec/changes/temporal-finops-expedition/validation.md). The [roadmap](../openspec/IMPLEMENTATION_ORDER.md) links each release prerequisite to its evidence.
+Use the recorded scenarios for [Florence controls and viewport coverage](../openspec/changes/responsive-investigative-surface/validation.md), [offline launch and save recovery](../openspec/changes/installable-offline-web-app/validation.md), and [Babylon, Egypt, Athens, and Rome](../openspec/changes/temporal-finops-expedition/validation.md). The [roadmap](../openspec/IMPLEMENTATION_ORDER.md) links each release prerequisite to its evidence.
 
 The [CodeRabbit policy](../.coderabbit.yaml) applies to ready-for-review pull requests into `dev` and `main` when the GitHub App is installed. GitHub CI and the recorded manual checks are separate gates.
 
@@ -41,8 +41,8 @@ GitHub Pages uses **Settings → Pages → Source → GitHub Actions**. The [Pag
 
 Before approving a promotion, check the [expedition release evidence](../openspec/changes/temporal-finops-expedition/validation.md) and the [offline release evidence](../openspec/changes/installable-offline-web-app/validation.md). After deployment, open the public [home page](https://djm81.github.io/ancient-secrets/) and launch the game in a fresh browser session. Check an existing chronicle and confirm that the update waits for **Restart with new version**.
 
-For an update rehearsal, load the previous release with cacheable HTML and save progress. Serve the candidate at the same origin. Accept **Restart with new version**, then reopen offline and confirm the candidate loads the save. The worker installs the landing and game pages with `cache: 'reload'` so it receives the latest HTML. Keep the shell cache, lifecycle import, and worker URL revisions in sync.
+For an update rehearsal, load the previous release with cacheable HTML and save progress. Serve the candidate at the same origin. Accept **Restart with new version**, then reopen offline and confirm the candidate loads the save. The worker installs the landing and game pages with `cache: 'reload'` so it receives the latest HTML. Keep the shell cache, lifecycle import, and worker URL revisions in sync (Rome: v24). The complete static Rome logic belongs in the core graph; its 376,330-byte optional illustration pack stays outside CORE_ASSETS and downloads only after the workshop action. Verify a v6 saved Act I folio migrates without changing the old key, then finish Rome offline and reopen the saved cart.
 
 For the iPhone audio check, turn off Silent Mode and verify media volume in Control Center. Accept the update in the Home Screen app while connected. Close it in the app switcher, disable the network, reopen from its icon, and listen for the soundtrack after tapping **Continue Chronicle**. Record audible playback separately from saved progress and VoiceOver speech.
 
-After version 6 has been published, use a forward fix to hide a problematic expedition while retaining the version 6 save reader and stored progress. Increment the app-shell revision so installed clients get the fix through the restart prompt.
+Rome uses save version 7 with its own `maestros-secret:chronicle:v7` key; readers also accept v6, v5, and the original legacy key. After version 7 is published, use a forward fix to hide a problematic expedition while retaining the version 7 save reader and stored progress. Increment the app-shell revision so installed clients get the fix through the restart prompt.

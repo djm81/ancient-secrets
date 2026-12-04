@@ -1,4 +1,4 @@
-import { BABYLON_CONTENT, BABYLON_ID, EGYPT_CONTENT, EGYPT_ID, ATHENS_CONTENT, ATHENS_ID, ERAS, FINOPS_DOMAINS } from './era-content.js?rev=v21';
+import { BABYLON_CONTENT, BABYLON_ID, EGYPT_CONTENT, EGYPT_ID, ATHENS_CONTENT, ATHENS_ID, ROME_CONTENT, ROME_ID, ERAS, FINOPS_DOMAINS } from './era-content.js?rev=v24';
 
 export { BABYLON_ID, FINOPS_DOMAINS };
 
@@ -16,10 +16,12 @@ const ATHENS_STEPS = Object.freeze({
   sponsorship: { next: 'unitCost', failure: 'sponsorship-mismatch' },
   unitCost: { next: 'evaluated', failure: 'unit-cost-mismatch' }
 });
+const ROME_STEPS = Object.freeze({ contract: { next: 'audit', failure: 'contract-mismatch' }, audit: { next: 'correction', failure: 'audit-mismatch' }, correction: { next: 'evaluated', failure: 'correction-mismatch' } });
 const STAGES_BY_ERA = {
   [BABYLON_ID]: AUDIT_STAGES,
   [EGYPT_ID]: ['investigate', ...Object.keys(EGYPT_STEPS), 'evaluated'],
-  [ATHENS_ID]: ['investigate', ...Object.keys(ATHENS_STEPS), 'evaluated']
+  [ATHENS_ID]: ['investigate', ...Object.keys(ATHENS_STEPS), 'evaluated'],
+  [ROME_ID]: ['investigate', ...Object.keys(ROME_STEPS), 'evaluated']
 };
 const rankFor = Object.freeze([
   Object.freeze({ key: 'maestro', label: 'Maestro dei Conti', stage: 'Run', minimum: 18 }),
@@ -46,7 +48,8 @@ export function createInitialExpedition() {
     eras: {
       [BABYLON_ID]: freshEra('available'),
       [EGYPT_ID]: { ...freshEra('available'), lastSeed: null },
-      [ATHENS_ID]: { ...freshEra('available'), lastSeed: null }
+      [ATHENS_ID]: { ...freshEra('available'), lastSeed: null },
+      [ROME_ID]: { ...freshEra('available'), lastSeed: null }
     },
     mastery: freshMastery(),
     inventions: [],
@@ -62,7 +65,7 @@ export function isValidExpedition(expedition) {
     return era && ['available', 'in-progress', 'withdrawn', 'complete'].includes(era.status)
       && Array.isArray(era.clues) && era.clues.every(clue => ERAS[id].clues.some(item => item.id === clue))
       && (era.attempt === null || isValidAttempt(id, era.attempt))
-      && (![EGYPT_ID, ATHENS_ID].includes(id) || (
+      && (![EGYPT_ID, ATHENS_ID, ROME_ID].includes(id) || (
         (era.lastSeed === null || isSeed(era.lastSeed) && era.lastSeed < TRIAL_SEEDS)
         && (era.attempt === null || era.attempt.seed < TRIAL_SEEDS)
         && new Set(era.clues).size === era.clues.length
@@ -112,13 +115,14 @@ export function isAthensRetry(era) {
 
 export function beginEra(expedition, eraId, seed = 0) {
   if (!isValidExpedition(expedition) || !Object.hasOwn(ERAS, eraId) || !Number.isFinite(seed)) throw new Error('That era cannot begin.');
+  if (eraId === ROME_ID && !canEnterRome(expedition)) throw new Error('Recover two Act I folios before entering Rome.');
   const next = structuredClone(expedition);
   const previous = next.eras[eraId];
   if (previous.status === 'in-progress' || previous.attempt) throw new Error('That era attempt is already active.');
-  const retry = eraId === ATHENS_ID ? isAthensRetry(previous) : previous.status === 'withdrawn';
+  const retry = eraId === ATHENS_ID ? isAthensRetry(previous) : previous.status === 'withdrawn' || eraId === ROME_ID && previous.status === 'complete' && previous.lastFailure !== null;
   let attemptSeed = normalizeSeed(seed);
-  const caseCount = eraId === ATHENS_ID ? ATHENS_CONTENT.trial.cases.length : EGYPT_CONTENT.trial.seasons.length;
-  if ([EGYPT_ID, ATHENS_ID].includes(eraId) && retry && previous.lastSeed !== null
+  const caseCount = eraId === ROME_ID ? ROME_CONTENT.trial.cases.length : eraId === ATHENS_ID ? ATHENS_CONTENT.trial.cases.length : EGYPT_CONTENT.trial.seasons.length;
+  if ([EGYPT_ID, ATHENS_ID, ROME_ID].includes(eraId) && retry && previous.lastSeed !== null
       && attemptSeed % caseCount === previous.lastSeed % caseCount) {
     attemptSeed = (attemptSeed + 1) % TRIAL_SEEDS;
   }
@@ -334,6 +338,7 @@ function creditFor(outcome, correctAnswers) {
 }
 
 function masteryForCredit(eraId, credit) {
+  if (eraId === ROME_ID) return { understand: 0, practice: credit >= 2 ? 1 : 0, value: 0, optimize: credit };
   if (eraId === EGYPT_ID) return { understand: 0, practice: 0, value: credit, optimize: 0 };
   if (eraId === ATHENS_ID) return { understand: 0, practice: credit >= 2 ? 1 : 0, value: credit, optimize: 0 };
   return { understand: credit, practice: credit >= 2 ? 1 : 0, value: 0, optimize: 0 };
@@ -358,11 +363,11 @@ export function applyDebriefAnswers(expedition, eraId, outcome, answers) {
   const missedUnitCost = eraId === ATHENS_ID && era.attempt.failureCategory === 'unit-cost-mismatch';
   const credit = Math.max(era.bestCredit, Math.max(0, creditFor(outcome, answers) - (missedUnitCost ? 1 : 0)));
   addMasteryDelta(next, eraId, era.bestCredit, credit);
-  if ([EGYPT_ID, ATHENS_ID].includes(eraId)) era.lastSeed = era.attempt.seed;
+  if ([EGYPT_ID, ATHENS_ID, ROME_ID].includes(eraId)) era.lastSeed = era.attempt.seed;
   era.bestCredit = credit;
   era.lastFailure = era.attempt.failureCategory;
   era.attempt = null;
-  era.status = outcome === 'passed' || eraId === ATHENS_ID && next.inventions.includes(ERAS[eraId].invention) ? 'complete' : 'withdrawn';
+  era.status = outcome === 'passed' || [ATHENS_ID, ROME_ID].includes(eraId) && next.inventions.includes(ERAS[eraId].invention) ? 'complete' : 'withdrawn';
   const invention = ERAS[eraId].invention;
   if (outcome === 'passed' && !next.inventions.includes(invention)) next.inventions.push(invention);
   return next;
@@ -389,4 +394,79 @@ export function deriveRank(mastery) {
 
 export function babylonFailureExplanation(category) {
   return Object.hasOwn(BABYLON_CONTENT.failure, category) ? BABYLON_CONTENT.failure[category] : BABYLON_CONTENT.failure['incomplete-plan'];
+}
+
+export function canEnterRome(expedition) {
+  return actOneCompletions(expedition) >= 2;
+}
+
+export function createRomeTrial(seed = 0) {
+  if (!Number.isFinite(seed)) throw new Error('A Rome seed must be finite.');
+  const normalized = normalizeSeed(seed);
+  const preset = ROME_CONTENT.trial.cases[normalized % ROME_CONTENT.trial.cases.length];
+  const guaranteeAnnualNet = preset.guarantee - preset.oversightCost;
+  const guaranteeNet = guaranteeAnnualNet * 5;
+  const directAnnualNet = preset.receipts.map(value => value - preset.directCost);
+  const directNet = directAnnualNet.reduce((sum, value) => sum + value, 0);
+  const contract = Math.min(...directAnnualNet) >= preset.floor && directNet > guaranteeNet ? 'direct' : 'guarantee';
+  const rows = [
+    { id: 'oil', docket: 'O-17', cargo: 'oil amphorae', quantity: 12 + normalized % 3, rate: 2 },
+    { id: 'wool', docket: 'W-08', cargo: 'wool bales', quantity: 8 + normalized % 3, rate: 3 },
+    { id: 'grain', docket: 'G-21', cargo: 'grain sacks', quantity: 10 + normalized % 3, rate: 1 }
+  ].map((row, index) => ({
+    ...row,
+    claim: row.quantity * row.rate * (index === preset.disputed ? 2 : 1),
+    annotation: index === preset.disputed && preset.duplicate
+      ? 'Claim entries: ' + row.docket + ' · ' + row.quantity * row.rate + '; ' + row.docket + ' · ' + row.quantity * row.rate + ' sesterces.'
+      : 'Claim entry: ' + row.docket + ' · ' + row.quantity + ' units at ' + row.rate * (index === preset.disputed ? 2 : 1) + ' sesterces per unit.'
+  }));
+  const disputed = rows[preset.disputed];
+  const correction = disputed.quantity * disputed.rate;
+  return {
+    ...preset, guaranteeAnnualNet, guaranteeNet, directAnnualNet, directNet, rows,
+    refund: disputed.claim - correction,
+    solution: { contract, audit: disputed.id, correction },
+    choices: {
+      contract: rotateChoices(['guarantee', 'direct'], normalized),
+      audit: rotateChoices(rows.map(row => row.id), Math.floor(normalized / 2)),
+      correction: rotateChoices([correction, disputed.claim, correction + disputed.rate], normalized)
+    }
+  };
+}
+
+export function beginRomeTrial(expedition) {
+  if (!isValidExpedition(expedition)) throw new Error('That trial cannot begin.');
+  const era = expedition.eras[ROME_ID];
+  if (era.status !== 'in-progress' || era.attempt.stage !== 'investigate' || era.clues.length !== ROME_CONTENT.clues.length) throw new Error('The Rome evidence is not ready.');
+  const next = structuredClone(expedition);
+  next.eras[ROME_ID].attempt.stage = 'contract';
+  return next;
+}
+
+export function submitRomeChoice(expedition, choice) {
+  if (!isValidExpedition(expedition)) throw new Error('That choice cannot be recorded.');
+  const era = expedition.eras[ROME_ID];
+  const stage = era.attempt?.stage;
+  if (era.status !== 'in-progress' || !Object.hasOwn(ROME_STEPS, stage)) throw new Error('That choice cannot be recorded.');
+  const trial = createRomeTrial(era.attempt.seed);
+  if (!trial.choices[stage].includes(choice)) throw new Error('That choice was not offered.');
+  const correct = choice === trial.solution[stage];
+  const next = structuredClone(expedition);
+  const nextEra = next.eras[ROME_ID];
+  nextEra.lastFailure = correct ? null : ROME_STEPS[stage].failure;
+  if (correct) {
+    nextEra.attempt.stage = ROME_STEPS[stage].next;
+    if (nextEra.attempt.stage === 'evaluated') nextEra.attempt.outcome = 'passed';
+  }
+  return { expedition: next, correct };
+}
+
+export function romeHint(trial, stage, tier) {
+  const hints = Object.hasOwn(ROME_CONTENT.hints, stage) ? ROME_CONTENT.hints[stage] : ROME_CONTENT.hints.contract;
+  if (tier !== 'reveal') return tier === 'hint' ? hints.hint : hints.nudge;
+  if (stage === 'investigate') return hints.reveal;
+  const row = trial.rows.find(item => item.id === trial.solution.audit);
+  if (stage === 'audit') return 'Audit docket ' + row.docket + ': ' + row.quantity + ' × ' + row.rate + ' = ' + trial.solution.correction + ' sesterces, but the claim is ' + row.claim + '.';
+  if (stage === 'correction') return 'Post ' + row.quantity + ' × ' + row.rate + ' = ' + trial.solution.correction + ' sesterces. Return the excess ' + trial.refund + ' sesterces.';
+  return 'Choose ' + (trial.solution.contract === 'direct' ? 'direct collection' : 'the five-year guarantee') + '. Direct annual net estimates: ' + trial.directAnnualNet.join(', ') + '; floor: ' + trial.floor + '. Five-year net: guarantee ' + trial.guaranteeNet + ', direct ' + trial.directNet + ' sesterces.';
 }

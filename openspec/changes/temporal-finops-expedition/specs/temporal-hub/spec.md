@@ -125,6 +125,13 @@ Every hub interaction (era selection, alcove inspection, Ledger of Mastery, clos
 - **THEN** it toggles background music with the same on/off state as the Florence control and resumes the current destination’s theme when enabled
 - **AND THEN** muting music leaves the separate travel cues available
 
+#### Scenario: Florence and Leonardo’s workshop share a theme
+
+- **GIVEN** the player has enabled music and the recording is available
+- **WHEN** they explore Florence or open the Codex workshop, Ledger of Mastery, or an invention alcove
+- **THEN** the same Renaissance ensemble theme supports those scenes without restarting between them
+- **AND THEN** traveling to an act changes the score, and returning to the workshop restores the Renaissance theme, including offline
+
 #### Scenario: Rome opens at the Act I threshold
 
 - **GIVEN** fewer than two Act I folios

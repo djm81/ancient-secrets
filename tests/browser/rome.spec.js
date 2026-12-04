@@ -309,7 +309,7 @@ test('both acts and all four stations have distinct travel cues offline', async 
   expect(signatures.size).toBe(6);
 
   const signals = await page.evaluate(async () => {
-    const { CODEX_CUE_SECONDS, scheduleCodexCue } = await import('/js/codex-audio.js?rev=v30');
+    const { CODEX_CUE_SECONDS, scheduleCodexCue } = await import('/js/codex-audio.js?rev=v31');
     const sampleRate = 24000;
     const destinations = ['act-one', 'act-two', 'babylon', 'egypt', 'athens', 'rome'];
     const rendered = await Promise.all(destinations.map(async destination => {
@@ -414,7 +414,9 @@ test('destination music continues after arrival and through play offline', async
   const codex = page.getByRole('dialog', { name: 'The Codex Rationum' });
   const score = () => page.evaluate(() => window.musicStarts.at(-1)?.score ?? 0);
   const recording = () => page.evaluate(() => window.musicStarts.at(-1)?.recording);
-  await expect.poll(score).toBeGreaterThan(0);
+  const fingerprint = async () => (await recording())?.fingerprint;
+  await expect.poll(async () => (await recording())?.duration ?? 0).toBeGreaterThan(36);
+  const florenceFingerprint = await fingerprint();
   let activeScore = await score();
   const expectedDurations = {
     'Travel to Act I': 50.53, 'Travel to Act II': 50.93, 'Revisit Babylon': 48.88,
@@ -441,7 +443,7 @@ test('destination music continues after arrival and through play offline', async
   await expect.poll(score).toBe(babylonScore);
   await page.keyboard.press('Escape');
   await expect.poll(score).toBeGreaterThan(babylonScore);
-  expect(await recording()).toBeNull();
+  await expect.poll(fingerprint).toEqual(florenceFingerprint);
   activeScore = await score();
 
   for (const station of ['Revisit Egypt', 'Set the Occhio for Athens']) {
@@ -449,7 +451,7 @@ test('destination music continues after arrival and through play offline', async
     await playDestination('Travel to Act I');
     await playDestination(station);
     await page.keyboard.press('Escape');
-    await expect.poll(recording).toBeNull();
+    await expect.poll(fingerprint).toEqual(florenceFingerprint);
     activeScore = await score();
   }
   await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
@@ -478,7 +480,7 @@ test('acoustic ensemble tracks are bundled offline and start on entry', async ({
   await openWorkshop(page);
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
   const installed = await page.evaluate(async () => {
-    const shell = await caches.open('maestros-secret-shell-v30');
+    const shell = await caches.open('maestros-secret-shell-v31');
     return (await shell.keys()).map(request => new URL(request.url).pathname).filter(path => path.startsWith('/assets/audio/codex/'));
   });
   expect(installed.sort()).toEqual(['act-one', 'act-two', 'athens', 'babylon', 'egypt', 'rome'].map(id => `/assets/audio/codex/${id}.mp3`));
@@ -486,6 +488,46 @@ test('acoustic ensemble tracks are bundled offline and start on entry', async ({
   await resumeWorkshop(page);
   await travelToAct(page, 'I');
   await expect.poll(() => page.evaluate(() => window.ensembleTracks.at(-1) ?? 0), { timeout: 2500 }).toBeGreaterThan(36);
+});
+
+test('Florence and the Codex workshop share the Renaissance loop offline', async ({ page, context }) => {
+  await page.addInitScript(() => {
+    window.recordings = [];
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if (this.loop) {
+        const samples = this.buffer.getChannelData(0);
+        window.recordings.push({ duration: this.buffer.duration, fingerprint: Array.from({ length: 10 }, (_, index) => samples[(index + 1) * 1024]) });
+      }
+      return start.apply(this, args);
+    };
+  });
+  const recordings = () => page.evaluate(() => window.recordings);
+  await page.goto('/maestros-secret.html');
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  await page.reload();
+  await page.getByRole('button', { name: 'Begin the Adventure' }).click();
+  await page.getByRole('button', { name: 'Begin Exploring' }).click();
+  await expect.poll(recordings, { timeout: 2500 }).toHaveLength(1);
+  const [florence] = await recordings();
+  expect(florence.duration).toBeGreaterThan(36);
+  await page.getByRole('button', { name: 'Go right to Piazza della Signoria' }).click();
+  await expect.poll(recordings).toEqual([florence]);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openWorkshop(page);
+  await context.setOffline(true);
+  await resumeWorkshop(page);
+  await expect.poll(recordings).toEqual([florence]);
+  await page.getByRole('button', { name: 'Read the Ledger of Mastery' }).click();
+  await page.getByRole('button', { name: 'Back to the workshop' }).click();
+  expect(await recordings()).toEqual([florence]);
+  await travelToAct(page, 'I');
+  await expect.poll(recordings).toHaveLength(2);
+  expect((await recordings())[1].fingerprint).not.toEqual(florence.fingerprint);
+  await page.getByRole('button', { name: 'Back to the timeline' }).click();
+  await expect.poll(recordings).toHaveLength(3);
+  expect((await recordings()).at(-1)).toEqual(florence);
 });
 
 test('the Codex music control is reachable on a phone and shares the soundtrack state', async ({ page }) => {

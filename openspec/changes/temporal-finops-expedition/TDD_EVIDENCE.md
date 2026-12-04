@@ -243,6 +243,11 @@ Acoustic ensemble follow-up. Before implementation, `npm run test:browser -- tes
 - Red on 4 December 2026. Act I played its procedural score, and the audio probe found zero looping recordings when it expected one over 36 seconds.
 - Green on 4 December 2026. The 73-test Chromium suite verified that all six chosen recordings were cached, decoded to the expected durations offline, and kept playing in their destinations. The Rome recording persisted beyond the arrival cue and restarted correctly after toggling music. WebKit separately decoded and started the actual Act II and Rome loops. All 77 unit tests passed.
 
+Maestro ensemble follow-up. Before implementation, `npm run test:browser -- tests/browser/rome.spec.js --grep 'Florence and the Codex workshop share' --workers=1` should fail because Florence plays the procedural lute and never starts a recorded loop.
+
+- Red across 4–5 December 2026 in Berlin. The game started Florence normally, and the playback probe received an empty list of recorded loops where it expected one.
+- Green on 5 December 2026. All 74 Chromium tests passed. The new offline scenario observed the 54.95-second recording, continuity into the piazza and through the Codex workshop and ledger, and its return after Act I. WebKit observed Florence, Act II, and Florence again without restarting the theme on entry to the Codex workshop. All 77 unit tests passed.
+
 Spec-first contract: EE-008, EC-003 v7 migration, TH-002 threshold, MD-002 Rome debrief. Before engine changes, run `node --test tests/rome-expedition.test.js`. Expected red: missing Rome trial, transition, hints, registry entry, and SAVE_VERSION 7. Browser tests will cover the normal workshop route, wrong decisions and charges, withdrawal, reload/offline, quiz locking, and cart reveal at desktop and narrow widths. Physical-device and installed-mobile checks are outside this run and stay open.
 
 Red captured 4 December 2026: `node --test tests/rome-expedition.test.js` exits 1 with all six scenarios failing before engine implementation: missing `canEnterRome` / `createRomeTrial`, Rome absent from ERAS, and SAVE_VERSION is 6 rather than 7. A first import-level red was replaced by namespace access so each behavior could fail independently.

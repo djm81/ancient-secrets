@@ -97,6 +97,13 @@ Every hub interaction (era selection, alcove inspection, Ledger of Mastery, clos
 - **AND THEN** the cues differ in timbre and rhythm, and the soundtrack briefly drops in level while a cue plays
 - **AND THEN** the visible destination and its controls work independently of audio
 
+#### Scenario: Destination music continues throughout the visit
+
+- **GIVEN** the soundtrack is on and the player travels to an unlocked act or station
+- **WHEN** the arrival cue ends and the player stays in that destination, including a station trial or debrief
+- **THEN** the destination’s own recurring theme continues with its instrument palette and rhythm
+- **AND THEN** another destination replaces it, and returning to the workshop restores Florence’s music
+
 #### Scenario: History stays available beside play
 
 - **GIVEN** a player opens an act or one of its stations
@@ -108,7 +115,7 @@ Every hub interaction (era selection, alcove inspection, Ledger of Mastery, clos
 
 - **GIVEN** the player is anywhere in the Codex, including a long investigation or debrief
 - **WHEN** they use its upper-right music control
-- **THEN** it toggles the same background soundtrack as the Florence control and shows the synced state through navigation
+- **THEN** it toggles background music with the same on/off state as the Florence control and resumes the current destination’s theme when enabled
 - **AND THEN** muting music leaves the separate travel cues available
 
 #### Scenario: Rome opens at the Act I threshold

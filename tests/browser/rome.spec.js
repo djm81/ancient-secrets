@@ -309,7 +309,7 @@ test('both acts and all four stations have distinct travel cues offline', async 
   expect(signatures.size).toBe(6);
 
   const signals = await page.evaluate(async () => {
-    const { CODEX_CUE_SECONDS, scheduleCodexCue } = await import('/js/codex-audio.js?rev=v28');
+    const { CODEX_CUE_SECONDS, scheduleCodexCue } = await import('/js/codex-audio.js?rev=v29');
     const sampleRate = 24000;
     const destinations = ['act-one', 'act-two', 'babylon', 'egypt', 'athens', 'rome'];
     const rendered = await Promise.all(destinations.map(async destination => {
@@ -360,6 +360,89 @@ test('historical notes across both acts and all four stations work offline', asy
   await checkNote('A hill made from shipping jars', /Monte Testaccio/);
   await page.getByRole('button', { name: 'Set the Occhio for Rome' }).click();
   await checkNote('A port charge you could challenge', /Tacitus/);
+});
+
+test('destination music continues after arrival and through play offline', async ({ page, context }) => {
+  await page.addInitScript(() => {
+    window.musicNotes = [];
+    window.disconnectedScores = [];
+    const outputs = new WeakMap();
+    const filters = new WeakMap();
+    const scoreOutputs = new WeakMap();
+    let nextFilter = 0;
+    const connect = AudioNode.prototype.connect;
+    AudioNode.prototype.connect = function (destination, ...args) {
+      outputs.set(this, destination);
+      return connect.call(this, destination, ...args);
+    };
+    const disconnect = AudioNode.prototype.disconnect;
+    AudioNode.prototype.disconnect = function (...args) {
+      const score = scoreOutputs.get(this);
+      if (score) window.disconnectedScores.push(score);
+      return disconnect.apply(this, args);
+    };
+    const start = OscillatorNode.prototype.start;
+    OscillatorNode.prototype.start = function (when = 0) {
+      let output = outputs.get(this);
+      while (output instanceof GainNode) output = outputs.get(output);
+      if (output instanceof BiquadFilterNode) {
+        if (!filters.has(output)) filters.set(output, ++nextFilter);
+        const score = filters.get(output);
+        scoreOutputs.set(outputs.get(output), score);
+        window.musicNotes.push({ score, when, pitch: this.frequency.value });
+      }
+      return start.call(this, when);
+    };
+  });
+  await openWorkshop(page);
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  await context.setOffline(true);
+  await resumeWorkshop(page);
+  const codex = page.getByRole('dialog', { name: 'The Codex Rationum' });
+  const score = () => page.evaluate(() => window.musicNotes.at(-1)?.score ?? 0);
+  await expect.poll(score).toBeGreaterThan(0);
+  let activeScore = await score();
+  const playDestination = async label => {
+    const previousScore = activeScore;
+    await codex.getByRole('button', { name: label, exact: true }).click();
+    await expect.poll(score, { timeout: 1800, message: label }).toBeGreaterThan(previousScore);
+    activeScore = await score();
+    await expect.poll(() => page.evaluate(id => window.disconnectedScores.includes(id), previousScore)).toBe(true);
+    const notes = await page.evaluate(id => window.musicNotes.filter(note => note.score === id), activeScore);
+    expect(Math.max(...notes.map(note => note.when)) - Math.min(...notes.map(note => note.when)), label).toBeGreaterThan(1.55);
+  };
+  await playDestination('Travel to Act I');
+  await playDestination('Revisit Babylon');
+  const babylonScore = activeScore;
+  for (let clue = 0; clue < 3; clue++) await page.getByRole('button', { name: 'Study this clue' }).first().click();
+  await page.getByRole('button', { name: 'Prepare the reconciliation' }).click();
+  await expect.poll(score).toBe(babylonScore);
+  await page.getByRole('button', { name: 'Withdraw to Leonardo' }).click();
+  await expect.poll(score).toBe(babylonScore);
+  await page.keyboard.press('Escape');
+  await expect.poll(score).toBeGreaterThan(babylonScore);
+  activeScore = await score();
+
+  for (const station of ['Revisit Egypt', 'Set the Occhio for Athens']) {
+    await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+    await playDestination('Travel to Act I');
+    await playDestination(station);
+    await page.keyboard.press('Escape');
+  }
+  await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+  await playDestination('Travel to Act II');
+  await playDestination('Set the Occhio for Rome');
+
+  const scoreEnd = id => page.evaluate(current => Math.max(...window.musicNotes.filter(note => note.score === current).map(note => note.when)), id);
+  const openingEnd = await scoreEnd(activeScore);
+  await expect.poll(() => scoreEnd(activeScore), { timeout: 4500 }).toBeGreaterThan(openingEnd + 1.55);
+
+  const pitches = id => page.evaluate(current => window.musicNotes.filter(note => note.score === current).slice(0, 8).map(note => note.pitch), id);
+  const romeOpening = await pitches(activeScore);
+  await codex.getByRole('button', { name: 'Mute music' }).click();
+  await expect(codex.getByRole('button', { name: 'Play music' })).toBeVisible();
+  await playDestination('Play music');
+  expect(await pitches(activeScore)).toEqual(romeOpening);
 });
 
 test('the Codex music control is reachable on a phone and shares the soundtrack state', async ({ page }) => {

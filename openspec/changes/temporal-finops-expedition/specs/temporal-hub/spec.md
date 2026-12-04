@@ -89,6 +89,20 @@ Every hub interaction (era selection, alcove inspection, Ledger of Mastery, clos
 - **THEN** each group has even button spacing and aligned edges, and button padding and minimum target height are consistent
 - **AND THEN** buttons stack within the available width on a phone without clipping labels or changing tab order
 
+#### Scenario: Audio marks deliberate time travel
+
+- **GIVEN** a player is using the Occhio timeline or an act's station page
+- **WHEN** they travel to an unlocked act or enter a station
+- **THEN** a short, distinct cue plays for that destination if browser audio is available, including offline
+- **AND THEN** the visible destination and its controls work independently of audio
+
+#### Scenario: Music control stays available in the Codex
+
+- **GIVEN** the player is anywhere in the Codex, including a long investigation or debrief
+- **WHEN** they use its upper-right music control
+- **THEN** it toggles the same background soundtrack as the Florence control and shows the synced state through navigation
+- **AND THEN** muting music leaves the separate travel cues available
+
 #### Scenario: Rome opens at the Act I threshold
 
 - **GIVEN** fewer than two Act I folios

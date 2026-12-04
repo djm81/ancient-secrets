@@ -97,7 +97,18 @@ test('Rome enters after two folios, rejects wrong decisions and charges, persist
   await expect(page.getByRole('status', { name: 'Rome account consequence' })).toContainText(String(t.refund));
   await resume(page);
   await expect(page.getByRole('heading', { name: 'The public account answers the claim.' })).toBeVisible();
-  await page.getByRole('button', { name: 'Return to Leonardo for a debrief' }).click();
+  const debrief = page.getByRole('button', { name: 'Return to Leonardo for a debrief' });
+  const history = page.locator('details').filter({ hasText: 'Historical note and sources' });
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const buttonBounds = await debrief.boundingBox();
+    const noteBounds = await history.boundingBox();
+    expect(noteBounds.y - buttonBounds.y - buttonBounds.height, `Historical note gap at ${width}px`).toBeCloseTo(10, 1);
+  }
+  await history.locator('summary').click();
+  await expect(history.getByRole('link', { name: /Tacitus/ })).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await debrief.click();
   await finishDebrief(page, { wrongFirst: true });
   await page.getByRole('button', { name: 'Inspect the self-propelled cart' }).click();
   await expect(page.getByRole('heading', { name: 'The self-propelled cart' })).toBeVisible();
@@ -240,6 +251,72 @@ test('each act caches its complete illustration set in this browser', async ({ p
   await page.getByRole('button', { name: 'Set the Occhio for Rome' }).click();
   const portrait = page.getByRole('img', { name: /Aulus, a fictional/ });
   await expect.poll(() => portrait.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+});
+
+test('both acts and all four stations have distinct travel cues offline', async ({ page, context }) => {
+  await page.addInitScript(() => {
+    window.travelTones = [];
+    const outputs = new WeakMap();
+    const connect = AudioNode.prototype.connect;
+    AudioNode.prototype.connect = function (destination, ...args) {
+      outputs.set(this, destination);
+      return connect.call(this, destination, ...args);
+    };
+    const start = OscillatorNode.prototype.start;
+    OscillatorNode.prototype.start = function (...args) {
+      if (outputs.get(outputs.get(this)) === this.context.destination) {
+        window.travelTones.push([this.type, this.frequency.value]);
+      }
+      return start.apply(this, args);
+    };
+  });
+  await openWorkshop(page);
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  await context.setOffline(true);
+  await resumeWorkshop(page);
+  const codex = page.getByRole('dialog', { name: 'The Codex Rationum' });
+  await codex.getByRole('button', { name: 'Mute music' }).click();
+  await expect(codex.getByRole('button', { name: 'Play music' })).toBeVisible();
+  const signatures = new Set();
+  const hear = async (label) => {
+    const count = await page.evaluate(() => window.travelTones.length);
+    await page.getByRole('button', { name: label, exact: true }).click();
+    await expect.poll(() => page.evaluate(() => window.travelTones.length), { timeout: 2000, message: label }).toBeGreaterThan(count);
+    signatures.add(JSON.stringify(await page.evaluate(from => window.travelTones.slice(from), count)));
+  };
+  await hear('Travel to Act I');
+  for (const [index, station] of ['Revisit Babylon', 'Revisit Egypt', 'Set the Occhio for Athens'].entries()) {
+    if (index) await travelToAct(page, 'I');
+    await hear(station);
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+  }
+  await hear('Travel to Act II');
+  await hear('Set the Occhio for Rome');
+  expect(signatures.size).toBe(6);
+});
+
+test('the Codex music control is reachable on a phone and shares the soundtrack state', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openWorkshop(page);
+  const codex = page.getByRole('dialog', { name: 'The Codex Rationum' });
+  const musicOff = codex.getByRole('button', { name: 'Mute music' });
+  const musicOn = codex.getByRole('button', { name: 'Play music' });
+  await expect(musicOff).toHaveAttribute('aria-pressed', 'true');
+  await musicOff.press('Enter');
+  await expect(musicOn).toHaveAttribute('aria-pressed', 'false');
+  await travelToAct(page, 'II');
+  await page.getByRole('button', { name: 'Set the Occhio for Rome' }).click();
+  await page.getByText('Historical note and sources').scrollIntoViewIfNeeded();
+  const bounds = await musicOn.boundingBox();
+  expect(bounds.x).toBeGreaterThan(195);
+  expect(bounds.y).toBeGreaterThanOrEqual(0);
+  expect(bounds.y).toBeLessThan(80);
+  expect(bounds.height).toBeGreaterThanOrEqual(44);
+  await musicOn.click();
+  await expect(musicOff).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#musicbtn')).toHaveAttribute('aria-label', 'Mute music');
 });
 
 

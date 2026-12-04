@@ -218,6 +218,16 @@ Workshop feedback follow-up, 4 December 2026. The first Chromium run failed the 
 - The first single-worker integration run also surfaced unequal desktop station button heights when a longer label wrapped. The final layout reserves the same two-line height when stations share a row and stacks station cards at narrower widths.
 - Green at 22:30 CET. `npm run test:browser -- --workers=1` passed 68 tests, including the two new cases. Chromium verified Act II locked with one folio, keyboard focus on the act heading after entry with two, aligned desktop buttons, the 390 px layout, and offline decoding of all 12 illustrations after removing Babylon's lazy shell copies. `npm run check`, `npm test` (76), and strict OpenSpec validation also passed.
 
+Rome historical note spacing, 4 December 2026 at 22:44 CET. TH-004 already calls for even spacing. The in-app Browser measured zero pixels between **Return to Leonardo for a debrief** and **Historical note and sources** at 612 px. Before the CSS change, `npm run test:browser -- tests/browser/rome.spec.js --grep 'rejects wrong decisions' --workers=1` should fail the expected 10 px gap at desktop and phone widths.
+
+- Red on 4 December at 22:45 CET. The targeted Playwright assertion measured 0 px at 1280 px and stopped at that first failure.
+- Green on 4 December at 22:46 CET. `npm run test:browser -- --workers=1` passed 68 tests, including 10 px spacing at 1280 px and 390 px and opening the historical note. `npm run check`, 76 unit tests, strict OpenSpec validation, and `git diff --check` also passed.
+
+Codex audio, 4 December 2026 at 22:50 CET. The act and station cues use the existing local Web Audio engine. The shared soundtrack toggle stays available in the Codex above the scrolling content. Before implementation, `npm run test:browser -- tests/browser/rome.spec.js --grep 'distinct travel cues|Codex music control' --workers=1` should report no destination oscillators and no in-Codex music button.
+
+- Red at 22:50 CET. The offline Act I travel action produced no oscillator starts, and the Codex dialog had no **Mute music** control.
+- Green at 22:53 CET. `npm run test:browser -- --workers=1` passed 70 tests. Native Chromium Web Audio scheduled six distinct destination cues offline with the soundtrack off. The phone test scrolled Rome to its historical note while the 44 px music control remained in the upper-right, then restored playback and verified that Florence reflected the same setting. All 76 unit tests passed.
+
 Spec-first contract: EE-008, EC-003 v7 migration, TH-002 threshold, MD-002 Rome debrief. Before engine changes, run `node --test tests/rome-expedition.test.js`. Expected red: missing Rome trial, transition, hints, registry entry, and SAVE_VERSION 7. Browser tests will cover the normal workshop route, wrong decisions and charges, withdrawal, reload/offline, quiz locking, and cart reveal at desktop and narrow widths. Physical-device and installed-mobile checks are outside this run and stay open.
 
 Red captured 4 December 2026: `node --test tests/rome-expedition.test.js` exits 1 with all six scenarios failing before engine implementation: missing `canEnterRome` / `createRomeTrial`, Rome absent from ERAS, and SAVE_VERSION is 6 rather than 7. A first import-level red was replaced by namespace access so each behavior could fail independently.

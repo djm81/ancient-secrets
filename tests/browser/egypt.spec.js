@@ -108,6 +108,8 @@ test('@a11y Egypt: narrow keyboard, local focus, and saved-stage resume', async 
   await expect(page.locator('#expedition')).toHaveCSS('opacity', '1');
   await expect(page.getByRole('heading', { name: 'Assess the harvest' })).toBeFocused();
   await page.keyboard.press('Shift+Tab');
+  await expect(page.locator('#codexmusicbtn')).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
   await expect(page.getByRole('button', { name: 'Reveal Next Step' })).toBeFocused();
   await page.keyboard.press('Tab');
   expect(await page.evaluate(() => document.getElementById('expedition').contains(document.activeElement))).toBe(true);

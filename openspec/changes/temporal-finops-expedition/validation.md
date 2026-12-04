@@ -178,3 +178,11 @@ The v25 workshop has a neutral title and two timeline destinations. Chromium con
 Chromium used one explicit cache action per act, found nine files in Act I and three in Act II, removed Babylon's lazy shell copies, then reloaded offline and decoded all 12 images. The separate offline gameplay route still completed with no Rome pack. No save schema changed. To roll back, revert the act layout and cache action in a new shell revision while keeping v7 progress and previously cached artwork readable.
 
 In the in-app Browser, **Restart with new version** reopened the same preview chronicle with two folios. The existing save could travel to either act, and each cache action displayed its offline confirmation. The preview was left on the timeline. The standalone Chromium accessibility run passed all seven tests.
+
+### Rome historical note spacing, 4 December 2026
+
+The v26 shell places the standard 10 px expedition gap above Rome’s historical note disclosure. Chromium measured the gap on the consequence screen at 1280 px and 390 px, opened the note to expose its links, and continued to the debrief. The full browser suite, including offline shell and Rome resume, passed 68 tests. A rollback can remove the scoped margin and advance the shell revision again.
+
+### Codex travel cues and music control, 4 December 2026
+
+The v27 Chromium run exercised both act destinations and all four stations offline with the background soundtrack muted. Web Audio scheduled six distinct sets of effect tones. At 390 × 844, the 44 px control stayed above the scrollable Rome case and in the upper-right. Keyboard activation muted the soundtrack, navigation retained that state, and re-enabling it was reflected in the Florence control. Both the historic touch-audio regressions and the new checks passed in the full 70-test run. Physical-device listening remains outside these checks. A rollback can revert the audio cues and toolbar in a fresh shell revision and preserve v7 progress.

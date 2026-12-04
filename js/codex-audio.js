@@ -156,9 +156,10 @@ export const CODEX_CUE_SECONDS = 1.55;
 
 const decodedTracks = new Map();
 
-export function loadCodexTrack(context, destination) {
+export function loadSoundtrack(context, destination) {
   if (!decodedTracks.has(destination)) {
-    const url = new URL(`../assets/audio/codex/${destination}.mp3?rev=v30`, import.meta.url);
+    const path = destination ? `codex/${destination}.mp3?rev=v30` : 'maestro.mp3?rev=v31';
+    const url = new URL(`../assets/audio/${path}`, import.meta.url);
     const decoded = fetch(url)
       .then(response => {
         if (!response.ok) throw new Error('The soundtrack could not be loaded');

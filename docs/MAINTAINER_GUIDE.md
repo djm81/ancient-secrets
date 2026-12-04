@@ -47,4 +47,6 @@ For the iPhone audio check, turn off Silent Mode and verify media volume in Cont
 
 The v30 shell precaches six ensemble loops, about 2.5 MB in total. Check that the selected recording starts on each arrival, continues through the trial and debrief, and stops when the player returns to Florence. Leave enough time on a station for the recording to loop. [Track credits and remastering](../assets/audio/codex/CREDITS.md)
 
+The v31 shell adds **Lanterns of Florence**. After an offline launch, check that it plays when entering Florence, continues as the player changes rooms and enters the Codex workshop, and returns after leaving an act for Leonardo’s workshop. [Track credits and remastering](../assets/audio/codex/CREDITS.md#the-maestros-secret--lanterns-of-florence)
+
 Rome uses save version 7 with its own `maestros-secret:chronicle:v7` key; readers also accept v6, v5, and the original legacy key. After version 7 is published, use a forward fix to hide a problematic expedition while retaining the version 7 save reader and stored progress. Increment the app-shell revision so installed clients get the fix through the restart prompt.

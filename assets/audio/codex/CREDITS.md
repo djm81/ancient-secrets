@@ -12,3 +12,7 @@ Six original Suno instrumentals were produced for the game under a Pro subscript
 | Rome · Dockets at the Quay | Rounded brass calls over lower winds and a walking pulse | 1.520–54.691 | [The Met’s Pompeii cornu reproduction](https://www.metmuseum.org/art/collection/search/501667) and [study of Roman tibiae](https://www.mdpi.com/2571-9408/7/5/121) |
 
 The recorded tracks are bundled with the offline shell. To remaster a loop from its authorized download, run `node scripts/loop-codex-track.mjs input.mp3 output.mp3 start-seconds end-seconds` with FFmpeg on the path. The script blends the end into the approach to the selected opening beat and targets −21 LUFS before encoding. See [Suno’s paid-plan usage rights](https://help.suno.com/en/articles/9601665).
+
+## The Maestro’s Secret · Lanterns of Florence
+
+The second Suno take of **Lanterns of Florence** is the shared theme for the base adventure and Leonardo’s Codex workshop, Ledger of Mastery, and invention alcoves. The original lute-led ensemble takes inspiration from [Spinacino’s 1507 lute print](https://jbc.bj.uj.edu.pl/dlibra/publication/304486). The game uses a loop from 0.818 to 55.768 seconds. The recording was created under a Pro subscription on 4 December 2026 and is included in the offline shell.

@@ -14,7 +14,7 @@ Examine hotspots, collect useful objects, and decipher the clues they leave behi
 
 Open the **Casebook** if you prefer a list of nearby actions. Field Notes keep track of useful observations, and **Maestro's Guidance** offers a nudge when you want one. The game saves in your browser and includes keyboard controls, high contrast, and reduced motion. You can play without an account or an AI service.
 
-For offline play, add the game to your Home Screen and open it once while connected. Use the **♪** control to toggle the soundtrack.
+For offline play, add the game to your Home Screen and open it once while connected. **Lanterns of Florence** plays through the Florence adventure and Leonardo’s Codex workshop. Use the **♪** control to toggle the soundtrack.
 
 When an update is ready, choose **Restart with new version** while connected before your next offline session.
 

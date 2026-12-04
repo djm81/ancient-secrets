@@ -166,3 +166,25 @@ Each era SHALL follow investigate → hypothesize → test → consequence: two 
 - **THEN** the same case, completed stages, and trial outcome are available
 - **AND WHEN** the player withdraws from an unfinished trial and later retries
 - **THEN** the clues remain recorded, the case changes, and Leonardo uses the pertinent authored explanation
+
+### Requirement: EE-008 Rome compares a commitment and audits a public charge
+
+Rome SHALL require recorded evidence, a deterministic common-period net comparison under an explicit treasury rule, and an original-docket tariff audit before awarding its folio. All unfinished stages SHALL permit withdrawal without losing earned progress.
+
+#### Scenario: Evidence determines the five-year choice
+- **GIVEN** all three Rome clues and a seeded five-year guarantee/direct-collection case
+- **WHEN** the player compares annual net estimates with the posted floor and both five-year net totals
+- **THEN** exactly one offered plan satisfies the posted rule, and the accepted plan varies across cases
+- **AND** wrong choices remain at contract with a specific explanation; incomplete evidence and unoffered choices are rejected
+
+#### Scenario: A docket and tariff prove the correction
+- **GIVEN** an accepted contract plan and three customs rows paired with original cargo dockets
+- **WHEN** the player selects the duplicated or inflated row and calculates quantity times posted rate
+- **THEN** audit advances to correction, the correct charge completes the trial, and Aulus visibly posts the correction and refund before debrief
+- **AND** wrong rows and amounts remain at the current stage with a specific explanation
+
+#### Scenario: Every unfinished Rome stage permits withdrawal
+- **GIVEN** investigate, contract, audit, or correction
+- **WHEN** the player withdraws and records the debrief
+- **THEN** notes survive, the next seed uses a different case, and the stage or last mistake selects Leonardo's explanation
+- **AND** a previously recovered Rome folio and cart remain earned through repeated withdrawals

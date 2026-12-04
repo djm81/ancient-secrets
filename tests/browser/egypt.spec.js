@@ -37,7 +37,7 @@ async function prepare(page) {
 }
 async function trial(page) {
   return page.evaluate(async key => {
-    const { createEgyptTrial } = await import('/js/expedition-core.js?rev=v21');
+    const { createEgyptTrial } = await import('/js/expedition-core.js?rev=v24');
     return createEgyptTrial(JSON.parse(localStorage.getItem(key)).expedition.eras.egypt.attempt.seed);
   }, SAVE_KEY);
 }
@@ -48,7 +48,7 @@ async function choose(page, stage, value) {
 async function finishDebrief(page) {
   for (let n = 0; n < 3; n++) {
     const answer = await page.evaluate(async index => {
-      const { EGYPT_CONTENT } = await import('/js/era-content.js?rev=v21');
+      const { EGYPT_CONTENT } = await import('/js/era-content.js?rev=v24');
       return EGYPT_CONTENT.debrief[index].options.find(option => option.correct).text;
     }, n);
     await page.getByRole('button', { name: answer, exact: true }).click();
@@ -131,7 +131,7 @@ test('Egypt: optional illustrations and saved assessment complete after an offli
   await page.getByRole('button', { name: 'Resume Egypt' }).click();
   await expect(page.locator('#expedition')).toHaveCSS('opacity', '1');
   const mediaTypes = await page.evaluate(async () => {
-    const { EGYPT_CONTENT } = await import('/js/era-content.js?rev=v21');
+    const { EGYPT_CONTENT } = await import('/js/era-content.js?rev=v24');
     const { backdrop, mentor, tableau } = EGYPT_CONTENT.art;
     return Promise.all([backdrop, mentor, tableau].map(async url => {
       const response = await fetch(url, { cache: 'no-store' });

@@ -29,7 +29,11 @@ Ordering follows the repository discipline: spec → tests → failing evidence 
 - [ ] B1b. Clear outstanding Wave A physical-device and installed-app release gates before promoting Egypt to the public site.
 - [x] B2. Integrate Athens tribute allocation, trierarchy, cost per readied trireme, debrief, ornithopter, and version 6 save migration. Record the trial, replay, and migration evidence.
 - [x] B2a. Produce and review the Athens illustration pack. Verify the opt-in download and offline decode. Record shared Codex button alignment evidence.
-- [ ] B3. Author Rome content (farmed-contract commitment choice, publicani audit) + tests → implement → evidence.
+- [x] B3. Author Rome content (farmed-contract commitment choice, publicani audit) + tests → implement → evidence.
+- [x] B3a. Extend proposal/design/scenarios for the bounded Rome slice and v7 continuity.
+- [x] B3b. Record red tests before engine changes, implement seeded contract/audit, withdrawal/retry, mastery, cart, and v7 migration.
+- [x] B3c. Verify normal browser entry, wrong decisions/audit, desktop/narrow/offline resume, one-answer debrief and final cart; run required gates and record evidence.
+- [x] B3d. Integrate and verify optional Rome art pack; keep art outside core shell and retain physical-device gates as open.
 - [ ] B4. Write art briefs and generate/curate/optimize the image sets for Egypt, Athens, and Rome with alt text; keep the payload-budget check green (EE-006).
 - [ ] B5. Verify Act I → Act II unlocks and domain tagging for eras 1–4 match the design mapping table (TH-002, FM-001); update Ledger data; run gates and record manual era walkthrough evidence.
 

@@ -82,3 +82,9 @@ Every hub interaction (era selection, alcove inspection, Ledger of Mastery, clos
 - **WHEN** the controls appear at desktop or phone width
 - **THEN** each group has even button spacing and aligned edges, and button padding and minimum target height are consistent
 - **AND THEN** buttons stack within the available width on a phone without clipping labels or changing tab order
+
+#### Scenario: Rome opens at the Act I threshold
+- **GIVEN** fewer than two Act I folios
+- **THEN** Rome cannot begin
+- **WHEN** any two of Babylon, Egypt, and Athens are recovered
+- **THEN** Rome becomes playable, every Act I era stays playable, and Champagne Fairs, Florence, and The Age to Come stay future content

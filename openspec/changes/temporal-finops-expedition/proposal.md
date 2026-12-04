@@ -67,4 +67,10 @@ Wave B1 implements Egypt alongside Babylon, with a complete investigation and de
 
 ## Wave B2 Athens slice
 
-Wave B2 implements Athens. The Piraeus trial asks players to balance three public obligations, assign the remaining trierarchy under a stated fairness rule, and post the full cost per readied trireme. Babylon and Egypt remain independently playable. Rome stays in the Wave B backlog. The Athens illustration pack follows the existing explicit download policy.
+Wave B2 implements Athens. The Piraeus trial asks players to balance three public obligations, assign the remaining trierarchy under a stated fairness rule, and post the full cost per readied trireme. Babylon and Egypt remain independently playable. Rome is implemented separately in Wave B3. The Athens illustration pack follows the existing explicit download policy.
+
+## Wave B3 Rome slice
+
+Implement **The Price of a Promise**, Rome c. 58 CE. Aulus is a fictional customs clerk who reads the posted rules. The player compares a five-year committed guarantee with annual direct collection, then identifies a disputed customs row and posts the correct charge from a cargo docket and tariff. The treasury's explicit rule first checks each direct annual net estimate against its floor, then chooses the greater five-year net return among eligible plans (ties favor the guarantee). Cases vary the correct plan and disputed row by seed. The contract, rates, cargoes, treasury rule, and amounts are fictional teaching material.
+
+Rome alone opens after any two Act I folios. Other Act II destinations remain future content. Version 7 adds Rome while retaining v4/v5/v6 progression and isolating writes from older clients. Shell v24 includes all static trial logic; three optional WebP illustrations use the existing explicit-download pack policy. The self-propelled cart, Optimize Usage & Cost mastery, evidence-preserving retry, and fixed three-question debrief complete this bounded slice. Physical-device and future-act gates stay open.

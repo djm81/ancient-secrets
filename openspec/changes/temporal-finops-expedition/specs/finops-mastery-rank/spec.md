@@ -43,3 +43,8 @@ The workshop hub SHALL contain a Ledger of Mastery showing per-domain progress, 
 - **GIVEN** any expedition state
 - **WHEN** network traffic is inspected during play including guidance requests
 - **THEN** no mastery, rank, or per-era score data is transmitted
+
+#### Scenario: Rome contributes its best recorded optimization mastery
+- **GIVEN** a passed Rome trial and three debrief answers
+- **WHEN** the player records the round
+- **THEN** Rome contributes up to four Optimize Usage & Cost points and one supporting Manage the FinOps Practice point, reveals the self-propelled cart, and weaker later rounds or withdrawals cannot reduce previously earned credit

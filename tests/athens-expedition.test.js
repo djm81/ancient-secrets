@@ -119,7 +119,7 @@ test('version 5 progress migrates with Egypt in flight and earned Babylon data i
     attempt: { seed: 1, stage: 'share', outcome: null, failureCategory: null } };
   old.expedition.inventions = ['anemometer'];
   old.expedition.mastery = { understand: 4, value: 0, optimize: 0, practice: 1 };
-  assert.equal(SAVE_VERSION, 6);
+  assert.equal(SAVE_VERSION, 7);
   const migrated = parseSave(JSON.stringify(old));
   for (const era of ['babylon', 'egypt']) assert.deepEqual(migrated.expedition.eras[era], old.expedition.eras[era]);
   assert.deepEqual(migrated.expedition.mastery, old.expedition.mastery);

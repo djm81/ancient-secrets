@@ -68,3 +68,14 @@ If the expedition block of an otherwise valid save is malformed, the game SHALL 
 - **WHEN** the updated player resumes the chronicle
 - **THEN** the earlier era data and mastery are preserved, and Athens is independently available
 - **AND THEN** the updated client saves to its version 6 key, which a version 5 tab cannot overwrite or remove through its normal save path
+
+#### Scenario: Version 6 to version 7 preserves prior progress
+- **GIVEN** a v4, v5, or v6 chronicle with previous folios, mastery, or an active prior-era attempt
+- **WHEN** it migrates to v7 and an older client later writes or removes its own key
+- **THEN** all previously supported progression survives and the updated client continues from its isolated v7 key
+- **AND** Rome's seed, clues, stage, failure, outcome, debrief completion, and cart persist through reload and offline play
+
+#### Scenario: Continue immediately isolates a migrated save
+- **GIVEN** only a supported v4, v5, or v6 source key exists
+- **WHEN** Continue successfully restores that chronicle
+- **THEN** a v7 copy is written before the next player action, so an older tab removing any old source key cannot erase the migrated chronicle

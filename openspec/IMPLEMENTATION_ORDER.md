@@ -10,7 +10,7 @@ Status as of 2 December 2026. The responsive layout and offline shell are implem
 ## 2. Story and game vertical slice
 
 3. `temporal-finops-expedition`, Wave A. Babylon establishes the investigation, debrief, save, and invention loop. The Wave A physical-device checks remain open.
-4. `temporal-finops-expedition`, Waves B–D. Egypt and Athens complete the authored Act I roster. Rome, Champagne Fairs, Florence 1494, and The Age to Come remain planned.
+4. `temporal-finops-expedition`, Waves B–D. Egypt and Athens complete the authored Act I roster. Rome is the Wave B3 slice and opens after any two Act I folios. Champagne Fairs, Florence 1494, and The Age to Come remain planned.
 
 ## 3. Optional AI and authoring enhancements
 

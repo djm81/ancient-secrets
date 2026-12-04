@@ -77,6 +77,12 @@ The player SHALL be able to export and import a chronicle through a user-initiat
 
 Future non-core era assets SHALL be cached only after a player chooses an offline pack with an approximate size disclosure and storage check. Cache failure or eviction SHALL leave core play and saved progress usable.
 
+#### Scenario: One browser cache action per act
+
+- **GIVEN** the player opens an act from the Occhio timeline
+- **WHEN** they choose its browser cache action after reviewing the approximate size
+- **THEN** the browser caches one optional pack covering every station in that act. Act I covers Babylon, Egypt, and Athens. Act II covers Rome.
+
 #### Scenario: Insufficient storage for an era pack
 
 - **GIVEN** an era pack whose required storage exceeds the available budget

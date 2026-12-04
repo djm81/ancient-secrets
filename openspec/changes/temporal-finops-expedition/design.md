@@ -145,6 +145,8 @@ Each question accepts one choice per round. After a miss, the feedback explains 
 
 ## Wave B3: Rome, The Price of a Promise
 
+The workshop opens on a compact Occhio timeline. An open act has a dedicated station page, an act-wide browser cache action, and a route back to the timeline. Act I contains Babylon, Egypt, and Athens. Act II contains Rome after two Act I folios.
+
 Reuse ERAS, FINOPS_DOMAINS, and the seeded discriminated attempt state. Rome transitions strictly investigate → contract → audit → correction → evaluated. All three clues are required. Only offered choices can be submitted. Wrong choices remain at the same stage and persist a stage-specific failure explanation. No direct completion API bypasses evaluation.
 
 Four authored cases rotate across 48 seeds. Compute guarantee net per year as committed gross less annual oversight cost; multiply by five. Direct annual net is each receipt estimate less annual collection cost; add all five. The posted rule chooses direct only if every annual net estimate meets the floor and its five-year sum exceeds the guarantee; otherwise choose guarantee. Direct estimates remain uncertain; the guarantee binds five years and sacrifices annual flexibility. Tariff rows display docket identity, cargo quantity, per-unit rate, and claimed amount. One row duplicates a cargo charge or uses an inflated rate; quantity × posted tariff proves its corrected charge and subtraction proves the refund.

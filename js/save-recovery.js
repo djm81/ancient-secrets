@@ -1,4 +1,4 @@
-import { parseSave } from './game-core.js?rev=v24';
+import { parseSave } from './game-core.js?rev=v25';
 
 export function exportChronicle(value) {
   const chronicle = parseSave(value);

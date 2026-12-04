@@ -212,6 +212,12 @@ Status: **Wave A in progress** — Babylon is the first vertical slice. Assumpti
 
 ## Wave B3 Rome — 4 December 2026 (Europe/Berlin)
 
+Workshop feedback follow-up, 4 December 2026. The first Chromium run failed the navigation grouping and shared offline control checks. The final scope adds dedicated act pages and one browser cache action per act. The revised checks cover the neutral workshop title, Act II's unlock threshold, station placement, and offline decoding of both acts' full illustration packs.
+
+- Red at 22:21 CET. `npm run test:browser -- tests/browser/rome.spec.js --grep 'timeline opens|each act caches' --workers=1` exited 1. Both checks failed as expected because the named Occhio timeline and **Travel to Act I** were absent.
+- The first single-worker integration run also surfaced unequal desktop station button heights when a longer label wrapped. The final layout reserves the same two-line height when stations share a row and stacks station cards at narrower widths.
+- Green at 22:30 CET. `npm run test:browser -- --workers=1` passed 68 tests, including the two new cases. Chromium verified Act II locked with one folio, keyboard focus on the act heading after entry with two, aligned desktop buttons, the 390 px layout, and offline decoding of all 12 illustrations after removing Babylon's lazy shell copies. `npm run check`, `npm test` (76), and strict OpenSpec validation also passed.
+
 Spec-first contract: EE-008, EC-003 v7 migration, TH-002 threshold, MD-002 Rome debrief. Before engine changes, run `node --test tests/rome-expedition.test.js`. Expected red: missing Rome trial, transition, hints, registry entry, and SAVE_VERSION 7. Browser tests will cover the normal workshop route, wrong decisions and charges, withdrawal, reload/offline, quiz locking, and cart reveal at desktop and narrow widths. Physical-device and installed-mobile checks are outside this run and stay open.
 
 Red captured 4 December 2026: `node --test tests/rome-expedition.test.js` exits 1 with all six scenarios failing before engine implementation: missing `canEnterRome` / `createRomeTrial`, Rome absent from ERAS, and SAVE_VERSION is 6 rather than 7. A first import-level red was replaced by namespace access so each behavior could fail independently.

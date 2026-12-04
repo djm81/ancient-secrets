@@ -22,7 +22,7 @@ When an update is ready, choose **Restart with new version** while connected bef
 
 ## The Codex Rationum
 
-After the Florence finale, choose **Enter the Codex Rationum**. Leonardo's workshop opens onto three investigations in antiquity. In each one you gather evidence, make a plan, and see what your decisions cost the people who depend on them.
+After the Florence finale, choose **Enter the Codex Rationum**. Use the Occhio del Tempo timeline to travel to **Act I** for Babylon, Egypt, or Athens, or to **Act II** for Rome once it opens. In each investigation you gather evidence, make a plan, and see what your decisions cost the people who depend on them.
 
 | Babylon | Egypt | Athens |
 | :--- | :--- | :--- |
@@ -30,6 +30,8 @@ After the Florence finale, choose **Enter the Codex Rationum**. Leonardo's works
 | The tablet disagrees with the seals. Find the entry you can defend. | **The Measure of the River.** Read the Nile and leave enough grain for a hard year. | **The Price of an Oar.** Divide the city's silver and account for what it takes to ready the fleet. |
 
 Each recovered folio opens one of Leonardo's inventions. In the debrief, choose one answer per question and see what makes the answer work. You can retry the quiz and keep your best recorded mastery. After any two Act I folios, Rome opens in Act II. The Price of a Promise compares a five-year commitment with annual direct collection, then audits a merchant’s toll against its original docket and posted tariff. Recover its folio to uncover the self-propelled cart. The other Act II destinations and final act remain planned. [Implementation status](openspec/IMPLEMENTATION_ORDER.md)
+
+Each act has one **Cache Act illustrations in this browser** control. Use it while connected to keep that act's illustrations available offline in the same browser.
 
 The expeditions use historical settings to teach ideas from the [FinOps Foundation's FinOps Framework](https://www.finops.org/framework/). The cases use fictional scenarios and amounts. [Babylon art notes](assets/eras/babylon/ART_MANIFEST.md) · [Egypt art notes](assets/era-packs/egypt/ART_MANIFEST.md) · [Athens art notes](assets/era-packs/athens/ART_MANIFEST.md) · [Rome art notes](assets/era-packs/rome/ART_MANIFEST.md)
 

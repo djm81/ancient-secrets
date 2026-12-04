@@ -15,6 +15,7 @@ export const BABYLON_CONTENT = Object.freeze({
   title: 'Babylon, c. 1750 BCE',
   mentor: 'Nabu-etir, temple scribe of Esagila',
   invention: 'anemometer',
+  pack: Object.freeze({ id: BABYLON_ID, title: 'Babylon illustrations', bytes: 401857 }),
   art: Object.freeze({
     backdrop: 'assets/eras/babylon/temple-ledger.jpg?rev=v8',
     mentor: 'assets/eras/babylon/temple-scribe.jpg?rev=v8',
@@ -274,4 +275,18 @@ export const ERAS = Object.freeze({
   [EGYPT_ID]: EGYPT_CONTENT,
   [ATHENS_ID]: ATHENS_CONTENT,
   [ROME_ID]: ROME_CONTENT
+});
+
+function codexAct(id, label, title, eras) {
+  const contents = eras.map(era => ERAS[era]);
+  return Object.freeze({
+    id, label, title, eras: Object.freeze(eras),
+    pack: Object.freeze({ id, bytes: contents.reduce((total, { pack }) => total + pack.bytes, 0) }),
+    files: Object.freeze(contents.flatMap(({ art }) => [art.backdrop, art.mentor, art.tableau]))
+  });
+}
+
+export const CODEX_ACTS = Object.freeze({
+  'act-one': codexAct('act-one', 'Act I', 'Seeing the ledger', [BABYLON_ID, EGYPT_ID, ATHENS_ID]),
+  'act-two': codexAct('act-two', 'Act II', 'Bearing the cost', [ROME_ID])
 });

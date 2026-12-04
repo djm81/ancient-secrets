@@ -170,3 +170,11 @@ In a Chromium upgrade rehearsal under `/ancient-secrets/`, the v23 game saved th
 Playwright produces `rome-investigation-desktop.png`, `rome-cart-desktop.png`, `rome-contract-mobile.png`, and `rome-contract-mobile-contrast.png` under its Rome test-result folders. The inspected copies are retained in `/private/tmp/ancient-secrets-rome/evidence/` for the local handoff.
 
 Limits and rollback: figures, rates, decision policy, and contract are fictional; Tacitus supplies the published-rule/complaint frame and Polybius earlier Republican context. The optional pack can fail for quota or network reasons; authored text remains usable. Physical and installed mobile evidence stays open. A forward rollback hides Rome but retains the v7 parser, key, and earned progress, then increments the shell revision.
+
+### Codex timeline and act illustration caches, 4 December 2026
+
+The v25 workshop has a neutral title and two timeline destinations. Chromium confirmed that one folio leaves Act II locked, two open it, and Act I stays available. At 1280 × 720, timeline and Act I station buttons share their respective top edges. At 390 × 844, keyboard entry focuses the Act II heading and Rome is the only listed station. Both act screens passed the axe check.
+
+Chromium used one explicit cache action per act, found nine files in Act I and three in Act II, removed Babylon's lazy shell copies, then reloaded offline and decoded all 12 images. The separate offline gameplay route still completed with no Rome pack. No save schema changed. To roll back, revert the act layout and cache action in a new shell revision while keeping v7 progress and previously cached artwork readable.
+
+In the in-app Browser, **Restart with new version** reopened the same preview chronicle with two folios. The existing save could travel to either act, and each cache action displayed its offline confirmation. The preview was left on the timeline. The standalone Chromium accessibility run passed all seven tests.

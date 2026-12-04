@@ -17,6 +17,7 @@ async function openBabylonAudit(page) {
   await page.reload();
   await page.getByRole('button', { name: 'Continue Chronicle' }).click();
   await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+  await page.getByRole('button', { name: 'Travel to Act I', exact: true }).click();
   await page.getByRole('button', { name: 'Set the Occhio for Babylon' }).click();
   for (let clue = 0; clue < 3; clue += 1) await page.getByRole('button', { name: 'Study this clue' }).first().click();
   await page.getByRole('button', { name: 'Prepare the reconciliation' }).click();
@@ -32,6 +33,7 @@ test('Wave A: a completed Florence chronicle can enter, investigate, and pass th
   await page.getByRole('button', { name: 'Continue Chronicle' }).click();
   await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
   await expect(page.getByRole('dialog', { name: 'The Codex Rationum' })).toBeVisible();
+  await page.getByRole('button', { name: 'Travel to Act I', exact: true }).click();
   await page.getByRole('button', { name: 'Set the Occhio for Babylon' }).click();
   for (let clue = 1; clue <= 3; clue += 1) {
     await page.getByRole('button', { name: 'Study this clue' }).first().click();
@@ -135,6 +137,7 @@ test('a completed Babylon expedition can be revisited without dead-ending the hu
   await page.reload();
   await page.getByRole('button', { name: 'Continue Chronicle' }).click();
   await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+  await page.getByRole('button', { name: 'Travel to Act I', exact: true }).click();
   await page.getByRole('button', { name: 'Revisit Babylon' }).click();
   await expect(page.getByRole('heading', { name: 'Three seals, one doubtful tablet' })).toBeVisible();
 });
@@ -159,6 +162,7 @@ test('Babylon: a saved audit resumes at the accepted stage', async ({ page }) =>
   await page.reload();
   await page.getByRole('button', { name: 'Continue Chronicle' }).click();
   await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+  await page.getByRole('button', { name: 'Travel to Act I', exact: true }).click();
   await page.getByRole('button', { name: 'Resume Babylon' }).click();
   await expect(page.getByRole('heading', { name: 'Apply the public silver rule' })).toBeVisible();
   await page.locator('#babylon-rate').selectOption('20');

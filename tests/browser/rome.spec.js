@@ -5,8 +5,8 @@ import { LEGACY_SAVE_KEY, SAVE_KEY } from '../../js/game-core.js';
 async function openWorkshop(page, { pair = ['babylon', 'egypt'], sourceVersion = 6 } = {}) {
   await page.goto('/maestros-secret.html');
   await page.evaluate(async ({ key, pair, sourceVersion }) => {
-    const game = await import('/js/game-core.js?rev=v24');
-    const { ERAS } = await import('/js/era-content.js?rev=v24');
+    const game = await import('/js/game-core.js?rev=v25');
+    const { ERAS } = await import('/js/era-content.js?rev=v25');
     const state = game.createInitialState(); state.scene = 'cellar';
     state.dialogue.choices.baker = 'compassion'; state.dialogue.ending = 'light';
     const save = game.createSave(state, game.createRun());
@@ -22,12 +22,19 @@ async function openWorkshop(page, { pair = ['babylon', 'egypt'], sourceVersion =
     if (sourceVersion < 5) delete save.expedition.eras.egypt;
     localStorage.setItem(key, JSON.stringify(save));
   }, { key: sourceVersion === 6 ? SAVE_KEY.replace(':v7', ':v6') : sourceVersion === 5 ? SAVE_KEY.replace(':v7', ':v5') : LEGACY_SAVE_KEY, pair, sourceVersion });
+  await resumeWorkshop(page);
+}
+async function resumeWorkshop(page) {
   await page.reload();
   await page.getByRole('button', { name: 'Continue Chronicle' }).click();
   await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
 }
+async function travelToAct(page, act) {
+  await page.getByRole('button', { name: `Travel to Act ${act}`, exact: true }).click();
+}
 async function openRome(page) {
   await openWorkshop(page);
+  await travelToAct(page, 'II');
   await page.getByRole('button', { name: 'Set the Occhio for Rome' }).click();
 }
 async function prepare(page) {
@@ -36,7 +43,7 @@ async function prepare(page) {
 }
 async function trial(page) {
   return page.evaluate(async key => {
-    const { createRomeTrial } = await import('/js/expedition-core.js?rev=v24');
+    const { createRomeTrial } = await import('/js/expedition-core.js?rev=v25');
     return createRomeTrial(JSON.parse(localStorage.getItem(key)).expedition.eras.rome.attempt.seed);
   }, SAVE_KEY);
 }
@@ -45,15 +52,14 @@ async function choose(page, t, stage, value) {
   await page.getByRole('button', { name: { contract: 'Confirm the collection plan', audit: 'Mark the disputed row', correction: 'Post the corrected charge' }[stage], exact: true }).click();
 }
 async function resume(page) {
-  await page.reload();
-  await page.getByRole('button', { name: 'Continue Chronicle' }).click();
-  await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+  await resumeWorkshop(page);
+  await travelToAct(page, 'II');
   await page.getByRole('button', { name: 'Resume Rome' }).click();
 }
 async function finishDebrief(page, { wrongFirst = false } = {}) {
   for (let index = 0; index < 3; index++) {
     const answers = await page.evaluate(async index => {
-      const { ROME_CONTENT } = await import('/js/era-content.js?rev=v24');
+      const { ROME_CONTENT } = await import('/js/era-content.js?rev=v25');
       return ROME_CONTENT.debrief[index].options;
     }, index);
     const option = answers.find(option => option.correct === !(wrongFirst && index === 0));
@@ -75,7 +81,7 @@ test('Rome enters after two folios, rejects wrong decisions and charges, persist
   await expect(page.getByRole('button', { name: 'Prepare the customs account' })).toHaveCount(0);
   await expect.poll(() => page.getByRole('img', { name: /Aulus, a fictional/ }).evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
   await page.evaluate(async () => {
-    const { ROME_CONTENT } = await import('/js/era-content.js?rev=v24');
+    const { ROME_CONTENT } = await import('/js/era-content.js?rev=v25');
     const image = new Image(); image.src = ROME_CONTENT.art.backdrop; await image.decode();
   });
   await page.screenshot({ animations: 'disabled', path: testInfo.outputPath('rome-investigation-desktop.png') });
@@ -101,6 +107,7 @@ test('Rome enters after two folios, rejects wrong decisions and charges, persist
   await page.reload();
   await page.getByRole('button', { name: 'Continue Chronicle' }).click();
   await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+  await travelToAct(page, 'II');
   await expect(page.getByRole('button', { name: 'Inspect the self-propelled cart' })).toBeVisible();
 });
 
@@ -115,6 +122,7 @@ test('@a11y Rome narrow offline route works without illustrations and preserves 
   await page.reload();
   await page.getByRole('button', { name: 'Continue Chronicle' }).click();
   await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+  await travelToAct(page, 'II');
   const old = await context.newPage(); await old.goto('/');
   await old.evaluate(key => { localStorage.setItem(key, 'old-client-write'); localStorage.removeItem(key); }, SAVE_KEY.replace(':v7', ':v6'));
   await context.setOffline(true);
@@ -169,24 +177,67 @@ test('Rome withdrawal retains notes and changes case, including a completed revi
   await expect(page.getByRole('button', { name: 'Recorded in ledger' })).toHaveCount(3);
 });
 
-test('Rome remains locked below two folios and its optional pack downloads only by consent', async ({ page, context }) => {
+test('@a11y the Occhio timeline opens separate station pages and gates Act II', async ({ page }) => {
   await openWorkshop(page, { pair: ['athens'] });
-  await expect(page.locator('[data-expedition-action="begin-rome"]')).toHaveCount(0);
-  await expect(page.locator('#expeditioncontent')).toContainText('Recover any two Act I folios');
-  await expect(page.locator('[data-expedition-action="begin-athens"]')).toBeVisible();
-  await page.evaluate(() => localStorage.clear()); await openWorkshop(page, { pair: ['egypt', 'athens'] });
+  const menu = page.getByRole('navigation', { name: 'Occhio del Tempo' });
+  await expect(page.getByRole('heading', { name: 'The Codex Rationum' })).toBeVisible();
+  await expect(menu.getByRole('button', { name: 'Travel to Act II', exact: true })).toBeDisabled();
+  await expect(menu).toContainText('Recover any two Act I folios');
+  const timelineButtonTops = await menu.getByRole('button').evaluateAll(buttons => buttons.map(button => button.getBoundingClientRect().top));
+  expect(new Set(timelineButtonTops).size).toBe(1);
+  await menu.getByRole('button', { name: 'Travel to Act I', exact: true }).click();
+  const stations = page.getByRole('region', { name: 'Act stations' });
+  await expect(stations.getByRole('button')).toHaveText([/Babylon/, /Egypt/, /Athens/]);
+  await expect(stations.getByRole('heading', { name: /Rome/ })).toHaveCount(0);
+  const stationButtonTops = await stations.getByRole('button').evaluateAll(buttons => buttons.map(button => button.getBoundingClientRect().top));
+  expect(new Set(stationButtonTops).size).toBe(1);
+  expect((await new AxeBuilder({ page }).include('#expedition').analyze()).violations).toEqual([]);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openWorkshop(page, { pair: ['egypt', 'athens'] });
+  await menu.getByRole('button', { name: 'Travel to Act II', exact: true }).press('Enter');
+  await expect(page.getByRole('heading', { name: 'Act II · Bearing the cost' })).toBeFocused();
+  await expect(stations.getByRole('button')).toHaveText(['Set the Occhio for Rome']);
+  await expect(stations.getByRole('heading', { name: /Rome/ })).toBeVisible();
+  expect(await page.locator('#expeditioncontent').evaluate(shell => shell.scrollWidth <= shell.clientWidth)).toBe(true);
+  expect((await new AxeBuilder({ page }).include('#expedition').analyze()).violations).toEqual([]);
+  await page.getByRole('button', { name: 'Back to the timeline' }).click();
+  await expect(menu.getByRole('button', { name: 'Travel to Act I', exact: true })).toBeEnabled();
+});
+
+test('each act caches its complete illustration set in this browser', async ({ page, context }) => {
+  await openWorkshop(page);
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
-  await page.getByRole('button', { name: 'Save Rome illustrations offline' }).click();
-  await expect(page.locator('#rome-pack-status')).toHaveText('Rome illustrations saved for offline play.');
-  const result = await page.evaluate(async () => {
-    const { ROME_CONTENT } = await import('/js/era-content.js?rev=v24');
-    return Promise.all(['backdrop', 'mentor', 'tableau'].map(async role => {
-      const response = await caches.match(new URL(ROME_CONTENT.art[role], location.href));
-      return response && (await createImageBitmap(await response.blob())).width;
-    }));
+  const panel = page.getByRole('complementary', { name: 'Offline illustrations' });
+  for (const [act, size] of [['I', '1.0 MiB'], ['II', '368 KiB']]) {
+    await travelToAct(page, act);
+    await expect(panel).toContainText(`About ${size}`);
+    await expect(panel.getByRole('button')).toHaveCount(1);
+    await panel.getByRole('button', { name: `Cache Act ${act} illustrations in this browser` }).click();
+    await expect(panel.getByRole('status')).toHaveText(`Act ${act} illustrations are cached in this browser for offline play.`);
+    await page.getByRole('button', { name: 'Back to the timeline' }).click();
+  }
+  const urls = await page.evaluate(async () => {
+    for (const key of (await caches.keys()).filter(name => name.startsWith('maestros-secret-shell-'))) {
+      const shell = await caches.open(key);
+      for (const request of await shell.keys()) {
+        if (new URL(request.url).pathname.includes('/assets/eras/babylon/')) await shell.delete(request);
+      }
+    }
+    return Promise.all(['act-one', 'act-two'].map(async id =>
+      (await (await caches.open('maestros-secret-era-' + id)).keys()).map(request => request.url)));
   });
-  expect(result.every(width => width > 0)).toBe(true);
-  await context.setOffline(true); await page.getByRole('button', { name: 'Set the Occhio for Rome' }).click();
+  expect(urls.map(act => act.length)).toEqual([9, 3]);
+  await context.setOffline(true);
+  await resumeWorkshop(page);
+  await travelToAct(page, 'II');
+  await expect(panel.getByRole('status')).toHaveText('Act II illustrations are cached in this browser for offline play.');
+  const widths = await page.evaluate(urls => Promise.all(urls.map(async url => {
+    const response = await fetch(url);
+    return (await createImageBitmap(await response.blob())).width;
+  })), urls.flat());
+  expect(widths.every(width => width > 0)).toBe(true);
+  await page.getByRole('button', { name: 'Set the Occhio for Rome' }).click();
   const portrait = page.getByRole('img', { name: /Aulus, a fictional/ });
   await expect.poll(() => portrait.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
 });
@@ -206,6 +257,7 @@ test('Continue immediately isolates v4, v5, and v6 migration from every older sa
     await page.reload();
     await page.getByRole('button', { name: 'Continue Chronicle' }).click();
     await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+    await travelToAct(page, 'I');
     await expect(page.getByRole('button', { name: 'Revisit Babylon' })).toBeVisible();
   }
 });

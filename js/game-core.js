@@ -1,4 +1,4 @@
-import { createInitialExpedition, FINOPS_DOMAINS, isValidExpedition } from './expedition-core.js?rev=v24';
+import { createInitialExpedition, FINOPS_DOMAINS, isValidExpedition } from './expedition-core.js?rev=v25';
 
 export const SAVE_VERSION = 7;
 export const LEGACY_SAVE_KEY = 'maestros-secret:chronicle';

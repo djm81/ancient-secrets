@@ -30,15 +30,21 @@ The hub SHALL present era selection exclusively through authored fixed-choice di
 
 #### Scenario: Player selects an era
 
-- **GIVEN** the player activates the Occhio del Tempo during Act I
-- **WHEN** they choose Babylon from the era dialogue
+- **GIVEN** the player opens the Occhio del Tempo timeline and travels to Act I
+- **WHEN** they choose Babylon from the Act I station page
 - **THEN** the Babylon era scene loads and the hub state records Babylon as in progress
+
+#### Scenario: Chronological act pages
+
+- **GIVEN** the player enters the Codex Rationum after the Florence finale
+- **WHEN** they use the timeline to travel to an open act
+- **THEN** they reach a dedicated act page with destination status and actions for that act's stations. Act I contains Babylon, Egypt, and Athens. Act II currently contains Rome.
 
 #### Scenario: Era statuses are visible
 
 - **GIVEN** the player has completed Babylon and Egypt, unlocked Act II, and withdrawn from Rome
-- **WHEN** the era dialogue is opened
-- **THEN** Babylon is marked complete, Rome is marked withdrawn with a retry option, and the remaining eras are marked unattempted
+- **WHEN** the player opens each act's station page
+- **THEN** Act I marks Babylon complete and Act II marks Rome withdrawn with a retry option. Unvisited playable eras are marked unattempted.
 
 ### Requirement: TH-005 The Codex provides a three-act mystery and value-aware resolution
 
@@ -84,7 +90,8 @@ Every hub interaction (era selection, alcove inspection, Ledger of Mastery, clos
 - **AND THEN** buttons stack within the available width on a phone without clipping labels or changing tab order
 
 #### Scenario: Rome opens at the Act I threshold
+
 - **GIVEN** fewer than two Act I folios
-- **THEN** Rome cannot begin
+- **THEN** the timeline explains the two-folio threshold and Act II remains locked
 - **WHEN** any two of Babylon, Egypt, and Athens are recovered
 - **THEN** Rome becomes playable, every Act I era stays playable, and Champagne Fairs, Florence, and The Age to Come stay future content

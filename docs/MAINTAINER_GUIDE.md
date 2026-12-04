@@ -45,4 +45,6 @@ For an update rehearsal, load the previous release with cacheable HTML and save 
 
 For the iPhone audio check, turn off Silent Mode and verify media volume in Control Center. Accept the update in the Home Screen app while connected. Close it in the app switcher, disable the network, reopen from its icon, and listen for the soundtrack after tapping **Continue Chronicle**. Record audible playback separately from saved progress and VoiceOver speech.
 
+The v30 shell precaches six ensemble loops, about 2.5 MB in total. Check that the selected recording starts on each arrival, continues through the trial and debrief, and stops when the player returns to Florence. Leave enough time on a station for the recording to loop. [Track credits and remastering](../assets/audio/codex/CREDITS.md)
+
 Rome uses save version 7 with its own `maestros-secret:chronicle:v7` key; readers also accept v6, v5, and the original legacy key. After version 7 is published, use a forward fix to hide a problematic expedition while retaining the version 7 save reader and stored progress. Increment the app-shell revision so installed clients get the fix through the restart prompt.

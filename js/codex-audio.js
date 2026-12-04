@@ -154,6 +154,27 @@ function playNoise(context, output, start, duration, from, to, level, attack) {
 
 export const CODEX_CUE_SECONDS = 1.55;
 
+const decodedTracks = new Map();
+
+export function loadCodexTrack(context, destination) {
+  if (!decodedTracks.has(destination)) {
+    const url = new URL(`../assets/audio/codex/${destination}.mp3?rev=v30`, import.meta.url);
+    const decoded = fetch(url)
+      .then(response => {
+        if (!response.ok) throw new Error('The soundtrack could not be loaded');
+        return response.arrayBuffer();
+      })
+      .then(bytes => context.decodeAudioData(bytes))
+      .catch(() => {
+        if (decodedTracks.get(destination) === decoded) decodedTracks.delete(destination);
+        return null;
+      });
+    decodedTracks.set(destination, decoded);
+    if (decodedTracks.size > 2) decodedTracks.delete(decodedTracks.keys().next().value);
+  }
+  return decodedTracks.get(destination);
+}
+
 export function scheduleCodexCue(context, output, destination, start = context.currentTime) {
   const cue = CUES[destination];
   for (const [offset, voice, pitch, duration, level] of cue.notes) {

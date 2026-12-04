@@ -196,3 +196,9 @@ The browser exercised six travel destinations offline with music muted, and a se
 ### Continuing act and station scores, 4 December 2026
 
 The v29 offline browser test observed six soundtrack changes in the act and station routes and verified that each previous score disconnected. It carried Babylon’s theme across the trial and withdrawal debrief, checked that Rome scheduled a later measure after its arrival cue, and verified that toggling music in Rome replayed the same opening phrase. WebKit rendered six measures for every destination, spanning 11–18 seconds, with a signal in each final measure. The 72 browser tests and 76 unit tests passed. Physical-device listening remains open. To roll back, restore the previous score routing and advance the shell revision while keeping v7 progress.
+
+### Research-informed ensemble recordings, 4 December 2026
+
+The v30 shell precached all six selected Suno recordings, totaling 2,495,053 bytes. The browser decoded and started the corresponding loop in each destination with the network disabled. Babylon retained its recording through the trial and debrief. Rome retained its loop beyond the arrival cue and restarted the same recording after muting and unmuting. WebKit started the 50.93-second Act II loop and 53.17-second Rome loop.
+
+The mastered recordings span 48.88–55.25 seconds and measure around −21.44 LUFS after encoding. The source phrases, research, and edit command are in [the soundtrack credits](../../../assets/audio/codex/CREDITS.md). All 73 browser tests and 77 unit tests passed. Physical-device listening remains open. Roll back by restoring the prior procedural score routing in a fresh shell revision and retaining v7 progress.

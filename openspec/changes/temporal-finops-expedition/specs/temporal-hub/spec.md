@@ -104,6 +104,13 @@ Every hub interaction (era selection, alcove inspection, Ledger of Mastery, clos
 - **THEN** the destination’s own recurring theme continues with its instrument palette and rhythm
 - **AND THEN** another destination replaces it, and returning to the workshop restores Florence’s music
 
+#### Scenario: An acoustic ensemble sets the scene
+
+- **GIVEN** a player enters an act or station with music enabled
+- **WHEN** its locally bundled soundtrack is available
+- **THEN** a full-length, seamlessly looping ensemble arrangement starts on entry and remains available offline
+- **AND THEN** the four station arrangements use distinct timbres, tonal movement, and rhythms informed by surviving evidence
+
 #### Scenario: History stays available beside play
 
 - **GIVEN** a player opens an act or one of its stations

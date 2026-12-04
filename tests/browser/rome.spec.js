@@ -309,7 +309,7 @@ test('both acts and all four stations have distinct travel cues offline', async 
   expect(signatures.size).toBe(6);
 
   const signals = await page.evaluate(async () => {
-    const { CODEX_CUE_SECONDS, scheduleCodexCue } = await import('/js/codex-audio.js?rev=v29');
+    const { CODEX_CUE_SECONDS, scheduleCodexCue } = await import('/js/codex-audio.js?rev=v30');
     const sampleRate = 24000;
     const destinations = ['act-one', 'act-two', 'babylon', 'egypt', 'athens', 'rome'];
     const rendered = await Promise.all(destinations.map(async destination => {
@@ -364,7 +364,7 @@ test('historical notes across both acts and all four stations work offline', asy
 
 test('destination music continues after arrival and through play offline', async ({ page, context }) => {
   await page.addInitScript(() => {
-    window.musicNotes = [];
+    window.musicStarts = [];
     window.disconnectedScores = [];
     const outputs = new WeakMap();
     const filters = new WeakMap();
@@ -381,17 +381,30 @@ test('destination music continues after arrival and through play offline', async
       if (score) window.disconnectedScores.push(score);
       return disconnect.apply(this, args);
     };
-    const start = OscillatorNode.prototype.start;
-    OscillatorNode.prototype.start = function (when = 0) {
-      let output = outputs.get(this);
+    const record = (node, recording = null) => {
+      let output = outputs.get(node);
       while (output instanceof GainNode) output = outputs.get(output);
       if (output instanceof BiquadFilterNode) {
         if (!filters.has(output)) filters.set(output, ++nextFilter);
         const score = filters.get(output);
         scoreOutputs.set(outputs.get(output), score);
-        window.musicNotes.push({ score, when, pitch: this.frequency.value });
+        window.musicStarts.push({ score, recording });
       }
-      return start.call(this, when);
+    };
+    const startOscillator = OscillatorNode.prototype.start;
+    OscillatorNode.prototype.start = function (...args) {
+      record(this);
+      return startOscillator.apply(this, args);
+    };
+    const startBuffer = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if (this.loop) {
+        const samples = this.buffer.getChannelData(0);
+        const fingerprint = Array.from({ length: 12 }, (_, index) => samples[(index + 1) * 1024]);
+        record(this, { duration: this.buffer.duration, fingerprint, startedAt: this.context.currentTime });
+        window.scoreClock = this.context;
+      }
+      return startBuffer.apply(this, args);
     };
   });
   await openWorkshop(page);
@@ -399,17 +412,24 @@ test('destination music continues after arrival and through play offline', async
   await context.setOffline(true);
   await resumeWorkshop(page);
   const codex = page.getByRole('dialog', { name: 'The Codex Rationum' });
-  const score = () => page.evaluate(() => window.musicNotes.at(-1)?.score ?? 0);
+  const score = () => page.evaluate(() => window.musicStarts.at(-1)?.score ?? 0);
+  const recording = () => page.evaluate(() => window.musicStarts.at(-1)?.recording);
   await expect.poll(score).toBeGreaterThan(0);
   let activeScore = await score();
+  const expectedDurations = {
+    'Travel to Act I': 50.53, 'Travel to Act II': 50.93, 'Revisit Babylon': 48.88,
+    'Revisit Egypt': 52.67, 'Set the Occhio for Athens': 55.25, 'Set the Occhio for Rome': 53.17,
+    'Play music': 53.17
+  };
   const playDestination = async label => {
     const previousScore = activeScore;
     await codex.getByRole('button', { name: label, exact: true }).click();
-    await expect.poll(score, { timeout: 1800, message: label }).toBeGreaterThan(previousScore);
+    await expect.poll(() => page.evaluate(previous => {
+      const current = window.musicStarts.at(-1);
+      return current?.score > previous ? current.recording?.duration ?? 0 : 0;
+    }, previousScore), { timeout: 3500, message: label }).toBeCloseTo(expectedDurations[label], 1);
     activeScore = await score();
     await expect.poll(() => page.evaluate(id => window.disconnectedScores.includes(id), previousScore)).toBe(true);
-    const notes = await page.evaluate(id => window.musicNotes.filter(note => note.score === id), activeScore);
-    expect(Math.max(...notes.map(note => note.when)) - Math.min(...notes.map(note => note.when)), label).toBeGreaterThan(1.55);
   };
   await playDestination('Travel to Act I');
   await playDestination('Revisit Babylon');
@@ -421,6 +441,7 @@ test('destination music continues after arrival and through play offline', async
   await expect.poll(score).toBe(babylonScore);
   await page.keyboard.press('Escape');
   await expect.poll(score).toBeGreaterThan(babylonScore);
+  expect(await recording()).toBeNull();
   activeScore = await score();
 
   for (const station of ['Revisit Egypt', 'Set the Occhio for Athens']) {
@@ -428,21 +449,43 @@ test('destination music continues after arrival and through play offline', async
     await playDestination('Travel to Act I');
     await playDestination(station);
     await page.keyboard.press('Escape');
+    await expect.poll(recording).toBeNull();
+    activeScore = await score();
   }
   await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
   await playDestination('Travel to Act II');
   await playDestination('Set the Occhio for Rome');
 
-  const scoreEnd = id => page.evaluate(current => Math.max(...window.musicNotes.filter(note => note.score === current).map(note => note.when)), id);
-  const openingEnd = await scoreEnd(activeScore);
-  await expect.poll(() => scoreEnd(activeScore), { timeout: 4500 }).toBeGreaterThan(openingEnd + 1.55);
+  const romeTrack = await recording();
+  await expect.poll(() => page.evaluate(() => window.scoreClock.currentTime)).toBeGreaterThan(romeTrack.startedAt + 1.55);
+  expect(await score()).toBe(activeScore);
 
-  const pitches = id => page.evaluate(current => window.musicNotes.filter(note => note.score === current).slice(0, 8).map(note => note.pitch), id);
-  const romeOpening = await pitches(activeScore);
   await codex.getByRole('button', { name: 'Mute music' }).click();
   await expect(codex.getByRole('button', { name: 'Play music' })).toBeVisible();
   await playDestination('Play music');
-  expect(await pitches(activeScore)).toEqual(romeOpening);
+  expect((await recording()).fingerprint).toEqual(romeTrack.fingerprint);
+});
+
+test('acoustic ensemble tracks are bundled offline and start on entry', async ({ page, context }) => {
+  await page.addInitScript(() => {
+    window.ensembleTracks = [];
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if (this.loop) window.ensembleTracks.push(this.buffer?.duration ?? 0);
+      return start.apply(this, args);
+    };
+  });
+  await openWorkshop(page);
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  const installed = await page.evaluate(async () => {
+    const shell = await caches.open('maestros-secret-shell-v30');
+    return (await shell.keys()).map(request => new URL(request.url).pathname).filter(path => path.startsWith('/assets/audio/codex/'));
+  });
+  expect(installed.sort()).toEqual(['act-one', 'act-two', 'athens', 'babylon', 'egypt', 'rome'].map(id => `/assets/audio/codex/${id}.mp3`));
+  await context.setOffline(true);
+  await resumeWorkshop(page);
+  await travelToAct(page, 'I');
+  await expect.poll(() => page.evaluate(() => window.ensembleTracks.at(-1) ?? 0), { timeout: 2500 }).toBeGreaterThan(36);
 });
 
 test('the Codex music control is reachable on a phone and shares the soundtrack state', async ({ page }) => {

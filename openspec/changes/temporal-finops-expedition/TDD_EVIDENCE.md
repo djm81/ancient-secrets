@@ -238,6 +238,11 @@ Recurring destination scores, 4 December 2026. Before implementation, `npm run t
 - Red at 23:29 CET. After traveling to Act I offline, the first numbered soundtrack signal was still the only one. The browser test requires a new score that schedules notes beyond the arrival cue.
 - Green at 23:33 CET. The 72-test browser suite passed. The offline test observed a new soundtrack route at each destination and verified that its predecessor disconnected. Babylon’s score continued into the withdrawal debrief, and Rome’s scheduler added another measure. Toggling music in Rome replayed Rome’s opening phrase. A separate WebKit render produced six measures per destination with signal in the last measure. All 76 unit tests passed.
 
+Acoustic ensemble follow-up. Before implementation, `npm run test:browser -- tests/browser/rome.spec.js --grep 'acoustic ensemble tracks' --workers=1` should fail because the installed shell has no full-length recorded loop for Act I.
+
+- Red on 4 December 2026. Act I played its procedural score, and the audio probe found zero looping recordings when it expected one over 36 seconds.
+- Green on 4 December 2026. The 73-test Chromium suite verified that all six chosen recordings were cached, decoded to the expected durations offline, and kept playing in their destinations. The Rome recording persisted beyond the arrival cue and restarted correctly after toggling music. WebKit separately decoded and started the actual Act II and Rome loops. All 77 unit tests passed.
+
 Spec-first contract: EE-008, EC-003 v7 migration, TH-002 threshold, MD-002 Rome debrief. Before engine changes, run `node --test tests/rome-expedition.test.js`. Expected red: missing Rome trial, transition, hints, registry entry, and SAVE_VERSION 7. Browser tests will cover the normal workshop route, wrong decisions and charges, withdrawal, reload/offline, quiz locking, and cart reveal at desktop and narrow widths. Physical-device and installed-mobile checks are outside this run and stay open.
 
 Red captured 4 December 2026: `node --test tests/rome-expedition.test.js` exits 1 with all six scenarios failing before engine implementation: missing `canEnterRome` / `createRomeTrial`, Rome absent from ERAS, and SAVE_VERSION is 6 rather than 7. A first import-level red was replaced by namespace access so each behavior could fail independently.

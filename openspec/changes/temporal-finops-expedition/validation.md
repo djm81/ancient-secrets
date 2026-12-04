@@ -186,3 +186,9 @@ The v26 shell places the standard 10 px expedition gap above Rome’s historical
 ### Codex travel cues and music control, 4 December 2026
 
 The v27 Chromium run exercised both act destinations and all four stations offline with the background soundtrack muted. Web Audio scheduled six distinct sets of effect tones. At 390 × 844, the 44 px control stayed above the scrollable Rome case and in the upper-right. Keyboard activation muted the soundtrack, navigation retained that state, and re-enabling it was reflected in the Florence control. Both the historic touch-audio regressions and the new checks passed in the full 70-test run. Physical-device listening remains outside these checks. A rollback can revert the audio cues and toolbar in a fresh shell revision and preserve v7 progress.
+
+### Historical notes and travel sound clarity, 4 December 2026
+
+The v28 shell includes sourced historical disclosures in Act I, Act II, Babylon, Egypt, Athens, and Rome. In-app Browser opened Act I, Babylon, and Act II in an isolated chronicle. Chromium opened all six notes offline at 390 × 844 and verified the source link markup. The Egypt keyboard regression confirmed the closed disclosure is in the focus order and its hidden links are skipped.
+
+The browser exercised six travel destinations offline with music muted, and a separate entry with music enabled showed the soundtrack level dropping and returning to normal. Rendering the actual cues in Chromium Web Audio confirmed six distinct signals. Each had peaks above 0.10 of full scale after 600 ms and an overall peak below 0.90 of full scale. The 71 browser tests and 76 unit tests passed. Physical-device playback and listening remain open. Roll back by restoring the prior note and cue wiring in a fresh shell revision while retaining v7 progress.

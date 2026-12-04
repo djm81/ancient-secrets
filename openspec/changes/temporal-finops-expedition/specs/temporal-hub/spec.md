@@ -94,7 +94,15 @@ Every hub interaction (era selection, alcove inspection, Ledger of Mastery, clos
 - **GIVEN** a player is using the Occhio timeline or an act's station page
 - **WHEN** they travel to an unlocked act or enter a station
 - **THEN** a short, distinct cue plays for that destination if browser audio is available, including offline
+- **AND THEN** the cues differ in timbre and rhythm, and the soundtrack briefly drops in level while a cue plays
 - **AND THEN** the visible destination and its controls work independently of audio
+
+#### Scenario: History stays available beside play
+
+- **GIVEN** a player opens an act or one of its stations
+- **WHEN** they expand its historical note
+- **THEN** a short, destination-specific account explains what surviving evidence shows and where the game uses a fictional case, with source links
+- **AND THEN** the note itself is available offline and collapsed on entry
 
 #### Scenario: Music control stays available in the Codex
 

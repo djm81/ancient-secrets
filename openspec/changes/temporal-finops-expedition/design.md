@@ -147,7 +147,7 @@ Each question accepts one choice per round. After a miss, the feedback explains 
 
 The workshop opens on a compact Occhio timeline. An open act has a dedicated station page, an act-wide browser cache action, and a route back to the timeline. Act I contains Babylon, Egypt, and Athens. Act II contains Rome after two Act I folios.
 
-Play a short synthesized travel cue on explicit entry into each act or station. The six cues use the existing Web Audio context and need no audio downloads. The Codex keeps its music control above the scrollable content and shares the existing soundtrack state with Florence.
+Play a short synthesized travel cue on explicit entry into each act or station. Each cue has its own rhythm and timbre and briefly lowers the soundtrack. The cues use the existing Web Audio context and need no audio downloads. The Codex keeps its music control above the scrollable content and shares the existing soundtrack state with Florence. Each act and station offers a collapsed historical note about a surviving object or text, with source links and a distinction between the artifact and the authored case.
 
 Reuse ERAS, FINOPS_DOMAINS, and the seeded discriminated attempt state. Rome transitions strictly investigate → contract → audit → correction → evaluated. All three clues are required. Only offered choices can be submitted. Wrong choices remain at the same stage and persist a stage-specific failure explanation. No direct completion API bypasses evaluation.
 

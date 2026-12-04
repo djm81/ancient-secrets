@@ -256,6 +256,7 @@ test('each act caches its complete illustration set in this browser', async ({ p
 test('both acts and all four stations have distinct travel cues offline', async ({ page, context }) => {
   await page.addInitScript(() => {
     window.travelTones = [];
+    window.musicRamps = [];
     const outputs = new WeakMap();
     const connect = AudioNode.prototype.connect;
     AudioNode.prototype.connect = function (destination, ...args) {
@@ -264,16 +265,28 @@ test('both acts and all four stations have distinct travel cues offline', async 
     };
     const start = OscillatorNode.prototype.start;
     OscillatorNode.prototype.start = function (...args) {
-      if (outputs.get(outputs.get(this)) === this.context.destination) {
+      let output = outputs.get(this);
+      while (output instanceof GainNode) output = outputs.get(output);
+      if (output === this.context.destination) {
         window.travelTones.push([this.type, this.frequency.value]);
       }
       return start.apply(this, args);
+    };
+    const ramp = AudioParam.prototype.linearRampToValueAtTime;
+    AudioParam.prototype.linearRampToValueAtTime = function (value, time) {
+      window.musicRamps.push([value, time]);
+      return ramp.call(this, value, time);
     };
   });
   await openWorkshop(page);
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
   await context.setOffline(true);
   await resumeWorkshop(page);
+  await travelToAct(page, 'I');
+  const musicRamps = await page.evaluate(() => window.musicRamps);
+  expect(musicRamps.some(([level]) => level > 0.1 && level < 0.4)).toBe(true);
+  expect(musicRamps.at(-1)?.[0]).toBe(1);
+  await page.getByRole('button', { name: 'Back to the timeline' }).click();
   const codex = page.getByRole('dialog', { name: 'The Codex Rationum' });
   await codex.getByRole('button', { name: 'Mute music' }).click();
   await expect(codex.getByRole('button', { name: 'Play music' })).toBeVisible();
@@ -294,6 +307,59 @@ test('both acts and all four stations have distinct travel cues offline', async 
   await hear('Travel to Act II');
   await hear('Set the Occhio for Rome');
   expect(signatures.size).toBe(6);
+
+  const signals = await page.evaluate(async () => {
+    const { CODEX_CUE_SECONDS, scheduleCodexCue } = await import('/js/codex-audio.js?rev=v28');
+    const sampleRate = 24000;
+    const destinations = ['act-one', 'act-two', 'babylon', 'egypt', 'athens', 'rome'];
+    const rendered = await Promise.all(destinations.map(async destination => {
+      const context = new OfflineAudioContext(1, Math.ceil(CODEX_CUE_SECONDS * sampleRate), sampleRate);
+      scheduleCodexCue(context, context.destination, destination);
+      return (await context.startRendering()).getChannelData(0);
+    }));
+    const energy = samples => samples.reduce((sum, value) => sum + value * value, 0);
+    const peaks = rendered.map(samples => samples.reduce((max, value) => Math.max(max, Math.abs(value)), 0));
+    const latePeaks = rendered.map(samples => samples.subarray(.6 * sampleRate)
+      .reduce((max, value) => Math.max(max, Math.abs(value)), 0));
+    const similarities = rendered.flatMap((first, index) => rendered.slice(index + 1).map(second =>
+      Math.abs(first.reduce((sum, value, sample) => sum + value * second[sample], 0)) / Math.sqrt(energy(first) * energy(second))));
+    return { peaks, latePeaks, highestSimilarity: Math.max(...similarities) };
+  });
+  expect(signals.peaks.every(peak => peak > .20 && peak < .90)).toBe(true);
+  expect(signals.latePeaks.every(peak => peak > .10)).toBe(true);
+  expect(signals.highestSimilarity).toBeLessThan(.70);
+});
+
+test('historical notes across both acts and all four stations work offline', async ({ page, context }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openWorkshop(page);
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  await context.setOffline(true);
+  await resumeWorkshop(page);
+  const checkNote = async (heading, source) => {
+    const disclosure = page.getByText('Historical note and sources', { exact: true });
+    await expect(page.getByRole('heading', { name: heading })).toHaveCount(0);
+    await disclosure.press('Enter');
+    await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+    await expect(page.getByRole('link', { name: source })).toHaveAttribute('href', /^https:\/\//);
+  };
+  await travelToAct(page, 'I');
+  await checkNote('What survives of an ancient ledger', /Barley tablet/);
+  for (const [index, [station, heading, source]] of [
+    ['Revisit Babylon', 'A rule set in stone', /Hammurabi/],
+    ['Revisit Egypt', 'Measuring fields on the Nile', /Wilbour Papyrus/],
+    ['Set the Occhio for Athens', 'One sixtieth for Athena', /Athenian Tribute List/]
+  ].entries()) {
+    if (index) await travelToAct(page, 'I');
+    await page.getByRole('button', { name: station }).click();
+    await checkNote(heading, source);
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+  }
+  await travelToAct(page, 'II');
+  await checkNote('A hill made from shipping jars', /Monte Testaccio/);
+  await page.getByRole('button', { name: 'Set the Occhio for Rome' }).click();
+  await checkNote('A port charge you could challenge', /Tacitus/);
 });
 
 test('the Codex music control is reachable on a phone and shares the soundtrack state', async ({ page }) => {

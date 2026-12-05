@@ -30,15 +30,21 @@ The hub SHALL present era selection exclusively through authored fixed-choice di
 
 #### Scenario: Player selects an era
 
-- **GIVEN** the player activates the Occhio del Tempo during Act I
-- **WHEN** they choose Babylon from the era dialogue
+- **GIVEN** the player opens the Occhio del Tempo timeline and travels to Act I
+- **WHEN** they choose Babylon from the Act I station page
 - **THEN** the Babylon era scene loads and the hub state records Babylon as in progress
+
+#### Scenario: Chronological act pages
+
+- **GIVEN** the player enters the Codex Rationum after the Florence finale
+- **WHEN** they use the timeline to travel to an open act
+- **THEN** they reach a dedicated act page with destination status and actions for that act's stations. Act I contains Babylon, Egypt, and Athens. Act II currently contains Rome.
 
 #### Scenario: Era statuses are visible
 
 - **GIVEN** the player has completed Babylon and Egypt, unlocked Act II, and withdrawn from Rome
-- **WHEN** the era dialogue is opened
-- **THEN** Babylon is marked complete, Rome is marked withdrawn with a retry option, and the remaining eras are marked unattempted
+- **WHEN** the player opens each act's station page
+- **THEN** Act I marks Babylon complete and Act II marks Rome withdrawn with a retry option. Unvisited playable eras are marked unattempted.
 
 ### Requirement: TH-005 The Codex provides a three-act mystery and value-aware resolution
 
@@ -82,3 +88,100 @@ Every hub interaction (era selection, alcove inspection, Ledger of Mastery, clos
 - **WHEN** the controls appear at desktop or phone width
 - **THEN** each group has even button spacing and aligned edges, and button padding and minimum target height are consistent
 - **AND THEN** buttons stack within the available width on a phone without clipping labels or changing tab order
+
+#### Scenario: Audio marks deliberate time travel
+
+- **GIVEN** a player is using the Occhio timeline or an act's station page
+- **WHEN** they travel to an unlocked act or enter a station
+- **THEN** a short, distinct cue plays for that destination if browser audio is available, including offline
+- **AND THEN** the cues differ in timbre and rhythm, and the soundtrack briefly drops in level while a cue plays
+- **AND THEN** the visible destination and its controls work independently of audio
+
+#### Scenario: Destination music continues throughout the visit
+
+- **GIVEN** the soundtrack is on and the player travels to an unlocked act or station
+- **WHEN** the arrival cue ends and the player stays in that destination, including a station trial or debrief
+- **THEN** the destination’s own recurring theme continues with its instrument palette and rhythm
+- **AND THEN** another destination replaces it, and returning to the workshop restores Florence’s music
+
+#### Scenario: An acoustic ensemble sets the scene
+
+- **GIVEN** a player enters an act or station with music enabled
+- **WHEN** its locally bundled soundtrack is available
+- **THEN** a full-length, seamlessly looping ensemble arrangement starts on entry and remains available offline
+- **AND THEN** the four station arrangements use distinct timbres, tonal movement, and rhythms informed by surviving evidence
+
+#### Scenario: History stays available beside play
+
+- **GIVEN** a player opens an act or one of its stations
+- **WHEN** they expand its historical note
+- **THEN** a short, destination-specific account explains what surviving evidence shows and where the game uses a fictional case, with source links
+- **AND THEN** the note itself is available offline and collapsed on entry
+
+#### Scenario: Music control stays available in the Codex
+
+- **GIVEN** the player is anywhere in the Codex, including a long investigation or debrief
+- **WHEN** they use its upper-right music control
+- **THEN** it toggles background music with the same on/off state as the Florence control and resumes the current destination’s theme when enabled
+- **AND THEN** muting music leaves the separate travel cues available
+
+#### Scenario: Florence and Leonardo’s workshop share a theme
+
+- **GIVEN** the player has enabled music and the recording is available
+- **WHEN** they explore Florence or open the Codex workshop, Ledger of Mastery, or an invention alcove
+- **THEN** the same Renaissance ensemble theme supports those scenes without restarting between them
+- **AND THEN** traveling to an act changes the score, and returning to the workshop restores the Renaissance theme, including offline
+
+#### Scenario: Rome opens at the Act I threshold
+
+- **GIVEN** fewer than two Act I folios
+- **THEN** the timeline explains the two-folio threshold and Act II remains locked
+- **WHEN** any two of Babylon, Egypt, and Athens are recovered
+- **THEN** Rome becomes playable, every Act I era stays playable, and Champagne Fairs, Florence, and The Age to Come stay future content
+
+### Requirement: TH-006 Rome offers an optional arrival film and an earned debrief film
+
+The Rome investigation SHALL offer a captioned arrival film. Only the earned self-propelled cart alcove SHALL offer the debrief film. Both films SHALL use explicit playback controls, provide a readable transcript, and work as optional extras to the existing game path.
+
+#### Scenario: The arrival is on demand
+
+- **GIVEN** a player enters Rome from the unlocked Act II page
+- **WHEN** the investigation opens
+- **THEN** the clues are immediately usable, the film stays collapsed without a video request, and the earned film is unavailable
+- **WHEN** the player opens the film, plays it, and closes it
+- **THEN** inline playback works, closing pauses playback, and the player can reopen and replay it
+
+#### Scenario: The debrief film follows the existing reward rule
+
+- **GIVEN** a player completes Rome and records Leonardo's debrief
+- **WHEN** the player inspects the earned cart
+- **THEN** the debrief film and its transcript are available and remain available after resuming the chronicle
+
+#### Scenario: Film failure leaves the station playable
+
+- **GIVEN** the player opens either film while its video is unavailable, including offline
+- **WHEN** the video fails to load
+- **THEN** the disclosure offers its still and equivalent transcript and the station and reward remain usable
+- **AND THEN** the films never enlarge the core shell or the Act II illustration pack
+
+### Requirement: TH-007 The Florence prologue establishes the mystery before play
+
+The new-game opening SHALL use a fictional summons, a Florentine cloth merchant's account, and a missing Leonardo to frame the adventure. It SHALL present the contrast between the cost of making cloth and the value of the result in period language, conclude with a backwards-written note, and leave the whereabouts and solution for the player to discover.
+
+#### Scenario: New players can watch or immediately enter the workshop
+
+- **GIVEN** a player begins their first adventure
+- **WHEN** the orientation opens
+- **THEN** the captioned prologue can play, the player can enter the workshop immediately, the interaction guide remains available, and film playback stops on entry
+
+#### Scenario: Reduced motion and unavailable media preserve orientation
+
+- **GIVEN** the player requests reduced motion or the movie is unavailable
+- **WHEN** they open the prologue
+- **THEN** reduced motion prevents automatic playback, unavailable media exposes a cached still and the equivalent transcript, and the introductory interaction remains reachable without a movie
+
+#### Scenario: Returning players can choose when to see the prologue
+
+- **GIVEN** the title has a saved chronicle
+- **WHEN** the player watches the opening from the title or chooses Continue Chronicle
+- **THEN** title replay returns to its launch control without modifying the save, and Continue resumes the saved scene directly without requesting the movie

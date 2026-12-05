@@ -8,6 +8,7 @@ This is the mandatory, lightweight governance surface for work in **The Maestroâ
 2. Inspect repository root, active branch, and worktree status before editing.
 3. For a behavior, public-interface, or deployment change, identify an active OpenSpec change under `openspec/changes/` and read its proposal, design, tasks, relevant specs, and validation matrix.
 4. State any material assumption before changing code. If the change is ambiguous, ask one focused question instead of expanding scope.
+5. For every new or revised Codex Rationum act or station, use `$maestro-level` and read [its project instructions](.agents/skills/maestro-level/SKILL.md) before scoping the work.
 
 ## Precedence
 

@@ -71,3 +71,9 @@ Each debrief answer SHALL contribute a defined, authored mastery delta to the Fi
 - **GIVEN** two sessions with identical trial outcomes and identical debrief answers across three eras
 - **WHEN** mastery is computed
 - **THEN** both sessions produce identical per-domain scores and identical rank
+
+#### Scenario: Rome explains the decision and the audit
+- **GIVEN** a passed or withdrawn Rome attempt
+- **WHEN** Leonardo debriefs the player
+- **THEN** three fixed-choice questions explain commitment versus flexibility, common-period net comparison, and evidence-backed charge correction
+- **AND** only one answer per question can be committed, each answer has specific feedback, repeated rounds keep best mastery, and a passed recorded round reveals the self-propelled cart

@@ -17,8 +17,9 @@ async function openEgypt(page, { download = false } = {}) {
   await page.getByRole('button', { name: 'Continue Chronicle' }).click();
   await expect(page.locator('#titlescreen')).toHaveCSS('opacity', '0');
   await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+  await page.getByRole('button', { name: 'Travel to Act I', exact: true }).click();
   if(download){
-    await expect(page.locator('#egypt-pack-status')).toContainText('Illustrations available online');
+    await expect(page.locator('#act-pack-status')).toContainText('Illustrations are available online');
     await page.evaluate(async () => { await navigator.serviceWorker.ready; });
     const cachedPaths = await page.evaluate(async () => {
       const entries = await Promise.all((await caches.keys()).map(async key => (await caches.open(key)).keys()));
@@ -26,8 +27,8 @@ async function openEgypt(page, { download = false } = {}) {
     });
     expect(cachedPaths).not.toContain('/assets/era-packs/egypt/nile-granaries.webp');
     expect(cachedPaths.some(path => path.startsWith('/assets/era-packs/egypt/'))).toBe(false);
-    await page.getByRole('button', { name: 'Save Egypt illustrations offline' }).click();
-    await expect(page.locator('#egypt-pack-status')).toHaveText('Egypt illustrations saved for offline play.');
+    await page.getByRole('button', { name: 'Cache Act I illustrations in this browser' }).click();
+    await expect(page.locator('#act-pack-status')).toHaveText('Act I illustrations are cached in this browser for offline play.');
   }
   await page.getByRole('button', { name: 'Set the Occhio for Egypt' }).click();
 }
@@ -37,7 +38,7 @@ async function prepare(page) {
 }
 async function trial(page) {
   return page.evaluate(async key => {
-    const { createEgyptTrial } = await import('/js/expedition-core.js?rev=v21');
+    const { createEgyptTrial } = await import('/js/expedition-core.js?rev=v25');
     return createEgyptTrial(JSON.parse(localStorage.getItem(key)).expedition.eras.egypt.attempt.seed);
   }, SAVE_KEY);
 }
@@ -48,7 +49,7 @@ async function choose(page, stage, value) {
 async function finishDebrief(page) {
   for (let n = 0; n < 3; n++) {
     const answer = await page.evaluate(async index => {
-      const { EGYPT_CONTENT } = await import('/js/era-content.js?rev=v21');
+      const { EGYPT_CONTENT } = await import('/js/era-content.js?rev=v25');
       return EGYPT_CONTENT.debrief[index].options.find(option => option.correct).text;
     }, n);
     await page.getByRole('button', { name: answer, exact: true }).click();
@@ -102,9 +103,14 @@ test('@a11y Egypt: narrow keyboard, local focus, and saved-stage resume', async 
   await page.getByRole('button', { name: 'Continue Chronicle' }).click();
   await expect(page.locator('#titlescreen')).toHaveCSS('opacity', '0');
   await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+  await page.getByRole('button', { name: 'Travel to Act I', exact: true }).click();
   await page.getByRole('button', { name: 'Resume Egypt' }).click();
   await expect(page.locator('#expedition')).toHaveCSS('opacity', '1');
   await expect(page.getByRole('heading', { name: 'Assess the harvest' })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.locator('#codexmusicbtn')).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.getByText('Historical note and sources', { exact: true })).toBeFocused();
   await page.keyboard.press('Shift+Tab');
   await expect(page.getByRole('button', { name: 'Reveal Next Step' })).toBeFocused();
   await page.keyboard.press('Tab');
@@ -128,10 +134,11 @@ test('Egypt: optional illustrations and saved assessment complete after an offli
   await page.getByRole('button', { name: 'Continue Chronicle' }).click();
   await expect(page.locator('#titlescreen')).toHaveCSS('opacity', '0');
   await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+  await page.getByRole('button', { name: 'Travel to Act I', exact: true }).click();
   await page.getByRole('button', { name: 'Resume Egypt' }).click();
   await expect(page.locator('#expedition')).toHaveCSS('opacity', '1');
   const mediaTypes = await page.evaluate(async () => {
-    const { EGYPT_CONTENT } = await import('/js/era-content.js?rev=v21');
+    const { EGYPT_CONTENT } = await import('/js/era-content.js?rev=v25');
     const { backdrop, mentor, tableau } = EGYPT_CONTENT.art;
     return Promise.all([backdrop, mentor, tableau].map(async url => {
       const response = await fetch(url, { cache: 'no-store' });
@@ -156,6 +163,7 @@ test('Egypt: a pending withdrawn debrief survives refresh before a clue-preservi
   await page.getByRole('button', { name: 'Continue Chronicle' }).click();
   await expect(page.locator('#titlescreen')).toHaveCSS('opacity', '0');
   await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+  await page.getByRole('button', { name: 'Travel to Act I', exact: true }).click();
   await page.getByRole('button', { name: 'Resume Egypt' }).click();
   await expect(page.locator('#expedition')).toHaveCSS('opacity', '1');
   await expect(page.locator('.debrief-options button')).toHaveCount(3);
@@ -179,6 +187,7 @@ test('Egypt: an older tab writing or removing its legacy save cannot erase the n
   await page.reload();
   await page.getByRole('button', { name: 'Continue Chronicle' }).click();
   await page.getByRole('button', { name: 'Enter the Codex Rationum' }).click();
+  await page.getByRole('button', { name: 'Travel to Act I', exact: true }).click();
   await page.getByRole('button', { name: 'Resume Egypt' }).click();
   await expect(page.getByRole('heading', { name: 'Read the river' })).toBeVisible();
 });

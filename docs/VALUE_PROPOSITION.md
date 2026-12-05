@@ -6,7 +6,7 @@ The Maestro's Secret is a short point-and-click game and an engineering case stu
 
 - **Authored progression.** Puzzle rules and trial outcomes come from the game code. The optional AI guide can reword the next hint. The Worker independently validates the request against the allowed action, and a failure returns the game to authored hints. [Game rules](../js/game-core.js) · [Worker implementation](../workers/maestro-guide.js)
 - **Local play and recovery.** The save stays in the player's browser. The offline shell uses a versioned cache and waits for an explicit restart before switching versions. The game exposes export and import for chronicle recovery. [Offline validation](../openspec/changes/installable-offline-web-app/validation.md)
-- **Historical FinOps puzzles.** Babylon teaches ledger reconciliation, Egypt teaches forecasting and reserves, and Athens teaches cost allocation and cost per ship. The project credits the FinOps Foundation. [The Codex Rationum](../README.md#the-codex-rationum) · [FinOps Framework](https://www.finops.org/framework/)
+- **Historical FinOps puzzles.** Babylon teaches ledger reconciliation, Egypt teaches forecasting and reserves, and Athens teaches cost allocation and cost per ship, and Rome teaches commitment tradeoffs and evidence-backed charge correction. The project credits the FinOps Foundation. [The Codex Rationum](../README.md#the-codex-rationum) · [FinOps Framework](https://www.finops.org/framework/)
 - **Evidence beside the code.** The OpenSpec changes link intended behavior to unit, browser, and manual checks. [Implementation order](../openspec/IMPLEMENTATION_ORDER.md) · [Expedition validation](../openspec/changes/temporal-finops-expedition/validation.md)
 
 ## Implementation status
@@ -16,7 +16,7 @@ The Maestro's Secret is a short point-and-click game and an engineering case stu
 | Florence mystery, responsive Casebook, local save and recovery | Implemented |
 | Optional bounded AI guide with authored fallback | Implemented. Authored guidance is the default configuration. |
 | Installable browser shell | Implemented. Installed mobile and screen-reader certification remains open. |
-| Codex Act I | Babylon, Egypt, and Athens are implemented. The validation record tracks release evidence. |
+| Codex Acts I–II | Babylon, Egypt, and Athens are implemented; Rome opens after any two Act I folios. The validation record tracks release evidence. |
 | Codex Acts II and III | Planned in the [expedition proposal](../openspec/changes/temporal-finops-expedition/proposal.md). |
 | Additional AI features | Proposed. See the roadmap below. |
 

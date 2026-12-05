@@ -50,3 +50,7 @@ This closes the native Chrome desktop offline, update, and recovery cases for th
 - Playwright WebKit 26.5 also resumed from the worker cache and the native audio clock advanced after the local origin was stopped. WebKit's Playwright offline-emulation mode returned an internal error on reload, so this check used a real origin shutdown.
 - The iPhone fetched v22. The maintainer reported that the music button toggled in Florence and that turning off iPhone Silent Mode restored audible sound. They also confirmed sound worked offline with Silent Mode off.
 - Physical cold-launch and save-recovery details remain open. For that check, keep Silent Mode off, close the Home Screen app in the app switcher, disable the network, reopen from the icon, and verify saved progress after **Continue Chronicle**.
+
+## Browser cache actions by act, 2026-12-04
+
+Chromium verified the revision 25 worker loaded the game offline and served all 12 explicitly cached images across both acts. The check deleted Babylon images from the active shell before the offline reload, proving that the Act I pack serves them on its own. The full browser suite also verified that a Rome chronicle with no art pack can resume and complete offline. [Expedition validation](../temporal-finops-expedition/validation.md)

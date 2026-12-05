@@ -148,3 +148,75 @@ The maintainer deferred physical Android play, installed-app, and TalkBack check
 On 2 December 2026, remote Safari Web Inspector confirmed that a physical iPhone loaded the promotion candidate over HTTPS. The game document and web app manifest returned HTTP 200. The game selected phone portrait layout and offered **Continue Chronicle** for the synthetic test save.
 
 The maintainer tested all three Athens clues by touch with VoiceOver and reported that VoiceOver read them well. Spoken trial and quiz feedback remain open. The maintainer confirmed offline gameplay from the Home Screen with the updated icon and audible sound in Florence after turning off iPhone Silent Mode, including while offline. The v22 touch-audio fix passed the browser regression. The exact network-disabled cold-launch and save-recovery steps remain open. [Offline validation](../installable-offline-web-app/validation.md)
+
+## Wave B3 Rome — 4 December 2026 (Europe/Berlin)
+
+| Scenario | Evidence | Status |
+| --- | --- | --- |
+| EE-008 deterministic, uniquely solvable contract and tariff audit; ordered transitions | Eight Rome Node scenarios exercise all 48 seeds, both contract answers, three disputed cargo rows, exact arithmetic, offered-choice checks, ordered transitions, malformed saves, and fresh-seed retries. | Pass |
+| Withdrawal every stage; evidence-retaining retry and completed revisit | Node checks withdraw at investigate/contract/audit/correction and repeat completed revisits. Chromium rejects a contract choice, resumes the pending withdrawal debrief, retries with all clues and a changed case, then withdraws from a completed revisit while retaining folio/cart/mastery. | Pass |
+| v4/v5/v6 continuity, v7 isolated writes, offline stage resume | Node preserves older supported progress and an active Athens attempt. Chromium starts each old key, verifies the immediate v7 copy, removes all old keys, and still resumes the Babylon folio. A separate narrow Rome route completes after offline reload with no art pack. Existing Continue already persists via applyWorldState → goScene; no speculative resume change was needed. | Pass |
+| Any two Act I folios unlock Rome; later destinations remain future | Node tests all three pairs and rejects early entry. Chromium verifies one-folio lock, two-folio normal entry, retained Act I buttons, and the explicit later-destination text. | Pass |
+| Desktop/narrow controls, wrong feedback, one-answer quiz, final cart | Chromium at 1280 × 720 and 390 × 844: wrong contract/row/correction keep the current stage and focused submit control; saved stage and seed survive reload; correct correction posts refund before debrief. One-answer lock, selected/correct explanations, quiz scoring, reward persistence and inspectable cart schematic pass. Zero axe violations in the narrow Rome trial with default and high-contrast settings; reduced motion enabled. Screenshots inspected. | Pass in tested contexts |
+| Optional art pack: explicit consent and offline decode | No Rome art request before entry; no Rome art cached by ordinary entry. Explicit workshop action caches all three WebPs; each decodes offline. 376,330 bytes total, each below 200,000 bytes. Art absent/offline never blocks the casebook. Desktop investigation capture waits for both Aulus and portico decode. | Pass |
+| Physical iOS/Android, installed mobile, actual screen-reader announcement | Existing release matrix. Browser emulation and axe do not certify these. No future-act or physical release task is marked complete. | Open |
+
+Final gates: `npm run check`; `npm test` (76); `npx playwright test --workers=1` (67, including six @a11y tests); `git diff --check`; strict OpenSpec validation of temporal-finops-expedition, responsive-investigative-surface, and installable-offline-web-app. All pass. The first full run found one test-only stale `?rev=v21` import in Egypt's offline fixture; aligning it to the v24 graph restored that route. No baseline behavior failure remains in the full suite.
+
+Four independent Interrogate reviewers exercised the Rome rules, save continuity, browser interaction, and offline installation at `e045b66`. No findings were verified. The rules probe derived solutions from the posted evidence and exercised all 48 seeds. Separate runs verified v4 through v6 save isolation, keyboard and accessibility checks at 320 and 390 CSS pixels, and all three Rome illustrations after explicit offline download. An interrupted illustration download left no partial pack. These browser runs used a synthetic two-folio save.
+
+In a Chromium upgrade rehearsal under `/ancient-secrets/`, the v23 game saved the Hand Mirror before the origin switched to v24. The worker waited for **Restart with new version**. With the network disabled, v24 loaded its current HTML and restored the mirror, including after an older tab wrote to the v6 key. In a separate in-app Browser playthrough, the displayed docket recorded a claimed toll of 24 sesterces, a corrected charge of 12, and a refund of 12. Leonardo locked the answers after the first choice, and recording the debrief opened the cart alcove.
+
+Playwright produces `rome-investigation-desktop.png`, `rome-cart-desktop.png`, `rome-contract-mobile.png`, and `rome-contract-mobile-contrast.png` under its Rome test-result folders. The inspected copies are retained in `/private/tmp/ancient-secrets-rome/evidence/` for the local handoff.
+
+Limits and rollback: figures, rates, decision policy, and contract are fictional; Tacitus supplies the published-rule/complaint frame and Polybius earlier Republican context. The optional pack can fail for quota or network reasons; authored text remains usable. Physical and installed mobile evidence stays open. A forward rollback hides Rome but retains the v7 parser, key, and earned progress, then increments the shell revision.
+
+### Codex timeline and act illustration caches, 4 December 2026
+
+The v25 workshop has a neutral title and two timeline destinations. Chromium confirmed that one folio leaves Act II locked, two open it, and Act I stays available. At 1280 × 720, timeline and Act I station buttons share their respective top edges. At 390 × 844, keyboard entry focuses the Act II heading and Rome is the only listed station. Both act screens passed the axe check.
+
+Chromium used one explicit cache action per act, found nine files in Act I and three in Act II, removed Babylon's lazy shell copies, then reloaded offline and decoded all 12 images. The separate offline gameplay route still completed with no Rome pack. No save schema changed. To roll back, revert the act layout and cache action in a new shell revision while keeping v7 progress and previously cached artwork readable.
+
+In the in-app Browser, **Restart with new version** reopened the same preview chronicle with two folios. The existing save could travel to either act, and each cache action displayed its offline confirmation. The preview was left on the timeline. The standalone Chromium accessibility run passed all seven tests.
+
+### Rome historical note spacing, 4 December 2026
+
+The v26 shell places the standard 10 px expedition gap above Rome’s historical note disclosure. Chromium measured the gap on the consequence screen at 1280 px and 390 px, opened the note to expose its links, and continued to the debrief. The full browser suite, including offline shell and Rome resume, passed 68 tests. A rollback can remove the scoped margin and advance the shell revision again.
+
+### Codex travel cues and music control, 4 December 2026
+
+The v27 Chromium run exercised both act destinations and all four stations offline with the background soundtrack muted. Web Audio scheduled six distinct sets of effect tones. At 390 × 844, the 44 px control stayed above the scrollable Rome case and in the upper-right. Keyboard activation muted the soundtrack, navigation retained that state, and re-enabling it was reflected in the Florence control. Both the historic touch-audio regressions and the new checks passed in the full 70-test run. Physical-device listening remains outside these checks. A rollback can revert the audio cues and toolbar in a fresh shell revision and preserve v7 progress.
+
+### Historical notes and travel sound clarity, 4 December 2026
+
+The v28 shell includes sourced historical disclosures in Act I, Act II, Babylon, Egypt, Athens, and Rome. In-app Browser opened Act I, Babylon, and Act II in an isolated chronicle. Chromium opened all six notes offline at 390 × 844 and verified the source link markup. The Egypt keyboard regression confirmed the closed disclosure is in the focus order and its hidden links are skipped.
+
+The browser exercised six travel destinations offline with music muted, and a separate entry with music enabled showed the soundtrack level dropping and returning to normal. Rendering the actual cues in Chromium Web Audio confirmed six distinct signals. Each had peaks above 0.10 of full scale after 600 ms and an overall peak below 0.90 of full scale. The 71 browser tests and 76 unit tests passed. Physical-device playback and listening remain open. Roll back by restoring the prior note and cue wiring in a fresh shell revision while retaining v7 progress.
+
+### Continuing act and station scores, 4 December 2026
+
+The v29 offline browser test observed six soundtrack changes in the act and station routes and verified that each previous score disconnected. It carried Babylon’s theme across the trial and withdrawal debrief, checked that Rome scheduled a later measure after its arrival cue, and verified that toggling music in Rome replayed the same opening phrase. WebKit rendered six measures for every destination, spanning 11–18 seconds, with a signal in each final measure. The 72 browser tests and 76 unit tests passed. Physical-device listening remains open. To roll back, restore the previous score routing and advance the shell revision while keeping v7 progress.
+
+### Research-informed ensemble recordings, 4 December 2026
+
+The v30 shell precached all six selected Suno recordings, totaling 2,495,053 bytes. The browser decoded and started the corresponding loop in each destination with the network disabled. Babylon retained its recording through the trial and debrief. Rome retained its loop beyond the arrival cue and restarted the same recording after muting and unmuting. WebKit started the 50.93-second Act II loop and 53.17-second Rome loop.
+
+The mastered recordings span 48.88–55.25 seconds and measure around −21.44 LUFS after encoding. The source phrases, research, and edit command are in [the soundtrack credits](../../../assets/audio/codex/CREDITS.md). All 73 browser tests and 77 unit tests passed. Physical-device listening remains open. Roll back by restoring the prior procedural score routing in a fresh shell revision and retaining v7 progress.
+
+### Florence and Leonardo’s workshop theme, 5 December 2026
+
+The v31 shell adds **Lanterns of Florence**, a 54.95-second loop mastered from the maintainer’s preferred Suno take. Desktop Chromium played it from a new chronicle and retained it when traveling to the piazza. At 390 px with the network disabled, it stayed on while the player entered the Codex and opened the ledger, switched to Act I when traveling, and returned to Florence’s theme on the timeline. WebKit observed the same continuity into the workshop and decoded the sequence Florence, Act II, Florence at 54.95, 50.93, and 54.95 seconds. All 74 browser tests and 77 unit tests passed. Physical-device listening remains open. To roll back, restore the procedural Florence theme in a fresh shell revision and retain v7 progress.
+
+### Rome cinematic pilot · TH-006, 5 December 2026
+
+- Chromium exercised Rome through the unlocked Act II route. The collapsed arrival made no film requests. Enter opened the disclosure and the player stayed paused until playback was requested. Browser playback advanced, closing paused it, and reopening allowed replay. The visible player, captions, and transcript were inspected at 1280 × 720 and 390 × 844. Axe passed with the film and transcript open. The debrief film appeared only in the earned cart alcove after recording the debrief, and still played after resuming the chronicle.
+- Offline in a fresh film context, both videos failed gracefully. The cached workshop still decoded, each transcript opened, and the normal Rome trial, debrief, and cart completion all worked. The two H.264 files decode at 1280 × 720 and 14.2 seconds each. Their total is 2,395,604 bytes. Neither belongs to the shell precache or illustration pack.
+- At the same `/ancient-secrets/` origin, Playwright CLI served the prior shell (`8d75441`, v31) and then v32 with `Cache-Control: no-store`. Chrome kept the update waiting until **Restart with new version** was pressed. With the network off after activation, the same saved Rome clue and attempt reopened and the unavailable film showed its decoded still and transcript. The separate offline browser regression disables the regular HTTP cache and verified Florence resume and authored guidance using only the service worker cache.
+- These are local browser observations. Physical iPhone Home Screen and VoiceOver playback remain unverified for the pilot. Rollback ships a new shell without the optional film controls and keeps the existing chronicle parser and save key.
+
+### Florence opening film · TH-007, 5 December 2026
+
+- The 24.68-second, 2,381,363-byte prologue is H.264 with AAC audio and an English sound-caption track. All four cuts were inspected, and the final sound mix decoded with a peak of −8.1 dBFS. The opening uses the game’s lute theme, a distant bell, and historically informed Florence art. [Artwork, historical sources, and sound credits](../../../assets/cinematics/florence/CREDITS.md)
+- Chromium verified no film request on the title without an action, first-run playback, the visible **Begin Exploring** action at desktop and 390 × 844, and the transcript and keyboard focus handoff to the mirror. The background-music output stayed silent while the opening played and returned on entry to the workshop. Axe reported no violations in the opened orientation. A replay under reduced motion began paused, closed back to its launch button, and left the legacy chronicle unchanged. Continue skipped the film and entered the saved Piazza.
+- On a controlled Chromium page, a first offline launch showed the decoded cached poster and opening transcript when the film failed. WebKit verified playing, skipping, reduced motion, replay focus, normal resume, and the same media fallback with an isolated failed MP4 request. Playwright’s headless WebKit returned an internal navigation error when attempting a cold offline reload. Physical iPhone Home Screen and VoiceOver playback still need device confirmation.
+- Rollback uses a new shell revision with the prior orientation UI and without the prologue launch controls. The orientation preference and existing chronicle key continue to work under the previous UI.

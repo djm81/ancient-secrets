@@ -29,7 +29,11 @@ Ordering follows the repository discipline: spec → tests → failing evidence 
 - [ ] B1b. Clear outstanding Wave A physical-device and installed-app release gates before promoting Egypt to the public site.
 - [x] B2. Integrate Athens tribute allocation, trierarchy, cost per readied trireme, debrief, ornithopter, and version 6 save migration. Record the trial, replay, and migration evidence.
 - [x] B2a. Produce and review the Athens illustration pack. Verify the opt-in download and offline decode. Record shared Codex button alignment evidence.
-- [ ] B3. Author Rome content (farmed-contract commitment choice, publicani audit) + tests → implement → evidence.
+- [x] B3. Author Rome content (farmed-contract commitment choice, publicani audit) + tests → implement → evidence.
+- [x] B3a. Extend proposal/design/scenarios for the bounded Rome slice and v7 continuity.
+- [x] B3b. Record red tests before engine changes, implement seeded contract/audit, withdrawal/retry, mastery, cart, and v7 migration.
+- [x] B3c. Verify normal browser entry, wrong decisions/audit, desktop/narrow/offline resume, one-answer debrief and final cart; run required gates and record evidence.
+- [x] B3d. Integrate and verify optional Rome art pack; keep art outside core shell and retain physical-device gates as open.
 - [ ] B4. Write art briefs and generate/curate/optimize the image sets for Egypt, Athens, and Rome with alt text; keep the payload-budget check green (EE-006).
 - [ ] B5. Verify Act I → Act II unlocks and domain tagging for eras 1–4 match the design mapping table (TH-002, FM-001); update Ledger data; run gates and record manual era walkthrough evidence.
 
@@ -50,3 +54,11 @@ Ordering follows the repository discipline: spec → tests → failing evidence 
 - [ ] D3b. Final EE-006 pass: payload budget across all seven eras, alt-text completeness, dialogue contrast over imagery in default and high-contrast modes, reduced-motion backdrop behavior, unchanged base-game initial payload; record evidence.
 - [ ] D4. Update README: expedition overview, era table, FinOps Foundation attribution, education-not-certification statement, updated manual QA checklist; amend `openspec/project.md` scene-constraint wording per the proposal's Impact section.
 - [ ] D5. Full validation matrix pass: every requirement in the five specs mapped to automated or recorded manual evidence in validation.md; run all gates.
+
+## Rome cinematic pilot
+
+- [x] Scope, test, and integrate the optional arrival film and earned cart debrief film. Verify keyboard and narrow playback, transcripts, offline failure, save continuity, and the media payload budget.
+
+## Florence opening film
+
+- [x] Author the prologue and verify the first-run handoff, replay, reduced motion, offline fallback, and fresh and resumed chronicle behavior.

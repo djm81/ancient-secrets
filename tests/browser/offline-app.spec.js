@@ -28,13 +28,17 @@ test('OGS-001/002: the registered shell contains the core assets and emits no co
 
   expect(pwaState.controller).toBe(true);
   expect(pwaState.active).toBe('activated');
-  expect(pwaState.cacheNames).toContain('maestros-secret-shell-v23');
+  expect(pwaState.cacheNames).toContain('maestros-secret-shell-v34');
   expect(pwaState.entries.flat()).toContain('/maestros-secret.html');
+  expect(pwaState.entries.flat()).toContain('/assets/landing/florence-workshop.webp');
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);
 });
 
 test('OGS-001: a cached chronicle resumes and authored guidance remains available offline', async ({ page, context }) => {
+  const session = await context.newCDPSession(page);
+  await session.send('Network.enable');
+  await session.send('Network.setCacheDisabled', { cacheDisabled: true });
   await page.goto('/maestros-secret.html');
   await page.getByRole('button', { name: 'Begin the Adventure' }).click();
   await page.getByRole('button', { name: 'Begin Exploring' }).click();

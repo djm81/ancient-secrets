@@ -22,8 +22,8 @@ export function transitionEraPackState(state, event) {
   return next ? { ...state, status: next } : state;
 }
 
-function packFiles({ art }) {
-  return [art.backdrop, art.mentor, art.tableau].map(path => new URL('../' + path, import.meta.url).href);
+function packFiles({ art, files }) {
+  return (files ?? [art.backdrop, art.mentor, art.tableau]).map(path => new URL('../' + path, import.meta.url).href);
 }
 
 function packCacheName(content) {

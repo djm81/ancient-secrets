@@ -1,6 +1,7 @@
 export const BABYLON_ID = 'babylon';
 export const EGYPT_ID = 'egypt';
 export const ATHENS_ID = 'athens';
+export const ROME_ID = 'rome';
 
 export const FINOPS_DOMAINS = Object.freeze({
   understand: 'Understand Usage & Cost',
@@ -14,6 +15,7 @@ export const BABYLON_CONTENT = Object.freeze({
   title: 'Babylon, c. 1750 BCE',
   mentor: 'Nabu-etir, temple scribe of Esagila',
   invention: 'anemometer',
+  pack: Object.freeze({ id: BABYLON_ID, title: 'Babylon illustrations', bytes: 401857 }),
   art: Object.freeze({
     backdrop: 'assets/eras/babylon/temple-ledger.jpg?rev=v8',
     mentor: 'assets/eras/babylon/temple-scribe.jpg?rev=v8',
@@ -205,8 +207,86 @@ export const ATHENS_CONTENT = Object.freeze({
   ])
 });
 
+export const ROME_CONTENT = Object.freeze({
+  id: ROME_ID,
+  title: 'Rome, c. 58 CE',
+  mentor: 'Aulus, customs clerk',
+  invention: 'self-propelled-cart',
+  pack: Object.freeze({ id: ROME_ID, title: 'Rome illustrations', bytes: 376330 }),
+  art: Object.freeze({
+    backdrop: 'assets/era-packs/rome/portico.webp?rev=v24',
+    mentor: 'assets/era-packs/rome/clerk.webp?rev=v24',
+    tableau: 'assets/era-packs/rome/toll-table.webp?rev=v24',
+    alt: Object.freeze({
+      backdrop: 'A Roman customs portico beside the Tiber, with cargo amphorae and a moored river boat in warm morning light.',
+      mentor: 'Aulus, a fictional Roman customs clerk in a plain tunic and mantle, sits beside an open wax tablet under a portico.',
+      tableau: 'A Roman customs worktable holds wax tablets, a rolled cargo docket, a stylus, and a sealed amphora beside a posted tariff.'
+    })
+  }),
+  clues: Object.freeze([
+    Object.freeze({ id: 'five-year-offer', title: 'The five-year promise', text: 'A contractor offers the treasury the same payment each year for five years, less the treasury’s annual oversight cost. The agreement binds all five years: the treasury cannot switch each year. Direct collection keeps that yearly choice, but receipts are estimates and collection has an annual cost. Compare net receipts over the same five years.' }),
+    Object.freeze({ id: 'treasury-rule', title: 'The treasury’s rule', text: 'First subtract each plan’s annual cost. Direct collection is eligible only if every annual net estimate meets the posted treasury floor. Among eligible plans choose the larger five-year net total; on a tie, take the committed guarantee. An estimate is not a guarantee. Aulus points to the figures below: “Read the weak year as well as the sum.”' }),
+    Object.freeze({ id: 'tariff-docket', title: 'The tariff and original dockets', text: 'The posted teaching tariff charges 2 sesterces per oil amphora, 3 per wool bale, and 1 per grain sack. Each numbered cargo docket describes one arrival, charged once. Match its quantity to the claim. A repeated docket is no second cargo; a clerk’s higher rate cannot replace the posted rate. The corrected charge is quantity × posted rate, and the refund is claimed charge minus corrected charge.' })
+  ]),
+  trial: Object.freeze({
+    cases: Object.freeze([
+      Object.freeze({ guarantee: 110, oversightCost: 10, directCost: 20, floor: 90, receipts: Object.freeze([130, 140, 135, 145, 150]), disputed: 0, duplicate: true }),
+      Object.freeze({ guarantee: 115, oversightCost: 10, directCost: 20, floor: 90, receipts: Object.freeze([100, 150, 155, 160, 165]), disputed: 1, duplicate: false }),
+      Object.freeze({ guarantee: 120, oversightCost: 10, directCost: 15, floor: 90, receipts: Object.freeze([110, 115, 120, 115, 125]), disputed: 2, duplicate: true }),
+      Object.freeze({ guarantee: 105, oversightCost: 10, directCost: 15, floor: 85, receipts: Object.freeze([120, 115, 130, 125, 135]), disputed: 1, duplicate: true })
+    ])
+  }),
+  hints: Object.freeze({
+    investigate: Object.freeze({ nudge: 'Aulus has three records: an offer, a treasury rule, and the evidence behind the tolls.', hint: 'Study all three clues and compare their figures before preparing the customs account.', reveal: 'Record all three clues, then choose Prepare the customs account.' }),
+    contract: Object.freeze({ nudge: 'A large total can hide a weak year. Both plans also have costs.', hint: 'Subtract annual costs, check every direct net estimate against the floor, then compare the eligible five-year net totals.' }),
+    audit: Object.freeze({ nudge: 'A posted rule can be checked against an original cargo docket.', hint: 'Multiply each docket’s quantity by its posted rate. A duplicate docket records the same arrival twice; an inflated rate also breaks the tariff.' }),
+    correction: Object.freeze({ nudge: 'Correct the charge for the actual cargo, rather than copying the claimed amount.', hint: 'Use only the original docket’s quantity times its posted rate. Subtract that result from the claimed amount to find the refund.' })
+  }),
+  failure: Object.freeze({
+    'incomplete-plan': 'Aulus needs the five-year offer, the treasury’s rule, and the original cargo evidence before he can post an answerable account.',
+    'contract-mismatch': 'The treasury’s rule checks each direct annual net estimate against the floor before comparing five-year net totals. Subtract both annual costs; a larger gross sum or a single strong year is insufficient.',
+    'audit-mismatch': 'That row agrees with its original docket and the posted tariff. Find the row whose claimed charge exceeds quantity × posted rate; repeated marks do not prove a second arrival.',
+    'correction-mismatch': 'The correction must charge the original cargo once at the posted tariff. Multiply the docket quantity by its rate; the excess belongs back with the merchant.',
+    'unfinished-contract': 'You found the terms. Next compare five annual net estimates with the floor and compare both five-year net totals before accepting a commitment.',
+    'unfinished-audit': 'You chose the plan from its terms. Next check each claimed toll against its original docket and the posted rate.',
+    'unfinished-correction': 'You located the doubtful row. Next charge the original cargo once at its posted rate and return the excess.'
+  }),
+  debrief: Object.freeze([
+    Object.freeze({ prompt: 'What did the five-year committed guarantee trade away?', options: Object.freeze([
+      Object.freeze({ text: 'Yearly flexibility in exchange for predictable net receipts under the stated terms.', correct: true, feedback: 'Yes. The commitment fixes the treasury’s receipts and oversight cost for five years. Direct collection keeps yearly choice but leaves receipts uncertain. Neither plan is best in every case.' }),
+      Object.freeze({ text: 'Every collection cost, without giving up any choice.', correct: false, feedback: 'The guarantee still has an oversight cost, and it binds five years. Cost certainty has terms and a loss of flexibility; it does not make administration free.' }),
+      Object.freeze({ text: 'The right to inspect merchants’ charges.', correct: false, feedback: 'The treasury still audits the public tariff under either plan. A commitment does not excuse a duplicated docket or inflated charge.' })
+    ]) }),
+    Object.freeze({ prompt: 'Why compare both plans over five years after subtracting their costs?', options: Object.freeze([
+      Object.freeze({ text: 'To compare net value on the same horizon while checking the annual floor.', correct: true, feedback: 'Exactly. Common periods and full costs make the alternatives comparable. The annual floor also exposes a weak year that a strong total can conceal.' }),
+      Object.freeze({ text: 'Because the highest single year always pays for all future years.', correct: false, feedback: 'One strong year does not establish a five-year result or satisfy every year’s floor. Read every annual estimate and include costs.' }),
+      Object.freeze({ text: 'Because a forecast becomes guaranteed when five numbers are added.', correct: false, feedback: 'Adding estimates does not remove uncertainty. The total is an expected result, while the guarantee depends on the contract’s stated terms.' })
+    ]) }),
+    Object.freeze({ prompt: 'What made the merchant’s correction defensible?', options: Object.freeze([
+      Object.freeze({ text: 'The original docket’s quantity multiplied by the published tariff, counted once.', correct: true, feedback: 'Yes. Audit evidence connects actual cargo to an inspectable rate. The difference between the claim and that supported charge is the refund, regardless of the collection plan.' }),
+      Object.freeze({ text: 'The contractor’s need to recover a larger profit.', correct: false, feedback: 'A contractor’s target cannot change the posted tariff. Actual cargo and the public rule determine this charge.' }),
+      Object.freeze({ text: 'A second mark on the same docket proving a second cargo.', correct: false, feedback: 'A copied mark is not another arrival. Reconcile the original numbered docket before accepting a repeated charge.' })
+    ]) })
+  ])
+});
+
 export const ERAS = Object.freeze({
   [BABYLON_ID]: BABYLON_CONTENT,
   [EGYPT_ID]: EGYPT_CONTENT,
-  [ATHENS_ID]: ATHENS_CONTENT
+  [ATHENS_ID]: ATHENS_CONTENT,
+  [ROME_ID]: ROME_CONTENT
+});
+
+function codexAct(id, label, title, eras) {
+  const contents = eras.map(era => ERAS[era]);
+  return Object.freeze({
+    id, label, title, eras: Object.freeze(eras),
+    pack: Object.freeze({ id, bytes: contents.reduce((total, { pack }) => total + pack.bytes, 0) }),
+    files: Object.freeze(contents.flatMap(({ art }) => [art.backdrop, art.mentor, art.tableau]))
+  });
+}
+
+export const CODEX_ACTS = Object.freeze({
+  'act-one': codexAct('act-one', 'Act I', 'Seeing the ledger', [BABYLON_ID, EGYPT_ID, ATHENS_ID]),
+  'act-two': codexAct('act-two', 'Act II', 'Bearing the cost', [ROME_ID])
 });

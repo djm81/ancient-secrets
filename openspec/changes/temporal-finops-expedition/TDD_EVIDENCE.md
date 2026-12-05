@@ -209,3 +209,69 @@ Status: **Wave A in progress** — Babylon is the first vertical slice. Assumpti
 - Started 2 December 2026, Europe/Berlin. The Playwright CLI quiz probe checks disabled choices, answer explanations, green and red rules, the final score, a fresh quiz round, and unchanged recorded mastery until the player records a result. Expected red result before implementation: choices remain enabled after an answer.
 - Red runs. Playwright reproduced that a submitted Babylon choice could be replaced. The Node debrief check also reproduced a missing-answer array being counted as complete.
 - Green runs finished 2 December 2026 at 09:50 CET. The Node test rejects an incomplete answers array. The Playwright CLI quiz probe passed in Babylon, Egypt, and Athens. Each withdrawal debrief locked the first choice, explained a miss in red and a correct choice in green, graded 2 of 3, then graded a fresh round at 3 of 3. No quiz credit was stored before recording. The Browser plugin confirmed both feedback states and the retry on the Athens phone viewport.
+
+## Wave B3 Rome — 4 December 2026 (Europe/Berlin)
+
+Workshop feedback follow-up, 4 December 2026. The first Chromium run failed the navigation grouping and shared offline control checks. The final scope adds dedicated act pages and one browser cache action per act. The revised checks cover the neutral workshop title, Act II's unlock threshold, station placement, and offline decoding of both acts' full illustration packs.
+
+- Red at 22:21 CET. `npm run test:browser -- tests/browser/rome.spec.js --grep 'timeline opens|each act caches' --workers=1` exited 1. Both checks failed as expected because the named Occhio timeline and **Travel to Act I** were absent.
+- The first single-worker integration run also surfaced unequal desktop station button heights when a longer label wrapped. The final layout reserves the same two-line height when stations share a row and stacks station cards at narrower widths.
+- Green at 22:30 CET. `npm run test:browser -- --workers=1` passed 68 tests, including the two new cases. Chromium verified Act II locked with one folio, keyboard focus on the act heading after entry with two, aligned desktop buttons, the 390 px layout, and offline decoding of all 12 illustrations after removing Babylon's lazy shell copies. `npm run check`, `npm test` (76), and strict OpenSpec validation also passed.
+
+Rome historical note spacing, 4 December 2026 at 22:44 CET. TH-004 already calls for even spacing. The in-app Browser measured zero pixels between **Return to Leonardo for a debrief** and **Historical note and sources** at 612 px. Before the CSS change, `npm run test:browser -- tests/browser/rome.spec.js --grep 'rejects wrong decisions' --workers=1` should fail the expected 10 px gap at desktop and phone widths.
+
+- Red on 4 December at 22:45 CET. The targeted Playwright assertion measured 0 px at 1280 px and stopped at that first failure.
+- Green on 4 December at 22:46 CET. `npm run test:browser -- --workers=1` passed 68 tests, including 10 px spacing at 1280 px and 390 px and opening the historical note. `npm run check`, 76 unit tests, strict OpenSpec validation, and `git diff --check` also passed.
+
+Codex audio, 4 December 2026 at 22:50 CET. The act and station cues use the existing local Web Audio engine. The shared soundtrack toggle stays available in the Codex above the scrolling content. Before implementation, `npm run test:browser -- tests/browser/rome.spec.js --grep 'distinct travel cues|Codex music control' --workers=1` should report no destination oscillators and no in-Codex music button.
+
+- Red at 22:50 CET. The offline Act I travel action produced no oscillator starts, and the Codex dialog had no **Mute music** control.
+- Green at 22:53 CET. `npm run test:browser -- --workers=1` passed 70 tests. Native Chromium Web Audio scheduled six distinct destination cues offline with the soundtrack off. The phone test scrolled Rome to its historical note while the 44 px music control remained in the upper-right, then restored playback and verified that Florence reflected the same setting. All 76 unit tests passed.
+
+Historical notes and cue clarity follow-up on 4 December 2026. `npm run test:browser -- tests/browser/rome.spec.js --grep 'distinct travel cues|historical notes across' --workers=1` should fail before implementation because Act I has no historical disclosure and Act I travel does not lower the background soundtrack.
+
+- Red at 23:02 CET. The act travel check recorded no drop in the soundtrack level, and the Act I historical disclosure was absent. The subsequent green pass also checks actual PCM rendered by Web Audio, rather than counting oscillator calls alone.
+- Green at 23:07 CET. All 71 browser tests and 76 unit tests passed. The browser opened all six notes offline, rendered all six cues to PCM, and observed the soundtrack volume ramp back to normal after travel. It also checked that keyboard navigation reaches each collapsed note and skips the source links while the note is closed.
+
+Recurring destination scores, 4 December 2026. Before implementation, `npm run test:browser -- tests/browser/rome.spec.js --grep 'destination music continues' --workers=1` should fail when Act I reuses Florence’s existing soundtrack after its arrival cue.
+
+- Red at 23:29 CET. After traveling to Act I offline, the first numbered soundtrack signal was still the only one. The browser test requires a new score that schedules notes beyond the arrival cue.
+- Green at 23:33 CET. The 72-test browser suite passed. The offline test observed a new soundtrack route at each destination and verified that its predecessor disconnected. Babylon’s score continued into the withdrawal debrief, and Rome’s scheduler added another measure. Toggling music in Rome replayed Rome’s opening phrase. A separate WebKit render produced six measures per destination with signal in the last measure. All 76 unit tests passed.
+
+Acoustic ensemble follow-up. Before implementation, `npm run test:browser -- tests/browser/rome.spec.js --grep 'acoustic ensemble tracks' --workers=1` should fail because the installed shell has no full-length recorded loop for Act I.
+
+- Red on 4 December 2026. Act I played its procedural score, and the audio probe found zero looping recordings when it expected one over 36 seconds.
+- Green on 4 December 2026. The 73-test Chromium suite verified that all six chosen recordings were cached, decoded to the expected durations offline, and kept playing in their destinations. The Rome recording persisted beyond the arrival cue and restarted correctly after toggling music. WebKit separately decoded and started the actual Act II and Rome loops. All 77 unit tests passed.
+
+Maestro ensemble follow-up. Before implementation, `npm run test:browser -- tests/browser/rome.spec.js --grep 'Florence and the Codex workshop share' --workers=1` should fail because Florence plays the procedural lute and never starts a recorded loop.
+
+- Red across 4–5 December 2026 in Berlin. The game started Florence normally, and the playback probe received an empty list of recorded loops where it expected one.
+- Green on 5 December 2026. All 74 Chromium tests passed. The new offline scenario observed the 54.95-second recording, continuity into the piazza and through the Codex workshop and ledger, and its return after Act I. WebKit observed Florence, Act II, and Florence again without restarting the theme on entry to the Codex workshop. All 77 unit tests passed.
+
+Spec-first contract: EE-008, EC-003 v7 migration, TH-002 threshold, MD-002 Rome debrief. Before engine changes, run `node --test tests/rome-expedition.test.js`. Expected red: missing Rome trial, transition, hints, registry entry, and SAVE_VERSION 7. Browser tests will cover the normal workshop route, wrong decisions and charges, withdrawal, reload/offline, quiz locking, and cart reveal at desktop and narrow widths. Physical-device and installed-mobile checks are outside this run and stay open.
+
+Red captured 4 December 2026: `node --test tests/rome-expedition.test.js` exits 1 with all six scenarios failing before engine implementation: missing `canEnterRome` / `createRomeTrial`, Rome absent from ERAS, and SAVE_VERSION is 6 rather than 7. A first import-level red was replaced by namespace access so each behavior could fail independently.
+
+Migration-window follow-up, 4 December 2026: before changing `resumeChronicle`, add `Continue immediately isolates v4, v5, and v6 migration from every older save writer`. Run `npx playwright test tests/browser/rome.spec.js --grep "Continue immediately" --workers=1`. Expected red: v7 key absent immediately after Continue and workshop entry. The fix will write the migrated copy on successful resume before the next player action.
+
+The migration-window probe was already green (1/1). Inspection shows `resumeChronicle` calls `applyWorldState` → `goScene`, which already persists the current-schema copy. No speculative resume change was made; the regression now protects that existing safety across v4/v5/v6 keys.
+
+Green, 4 December 2026: `node --test tests/rome-expedition.test.js` now has eight passing scenarios; `npm test` passes 76; `npm run check` and `git diff --check` pass. The full Chromium run `npx playwright test --workers=1` passes 67, including desktop/narrow/offline Rome, wrong decisions and charges, withdrawal/retry, quiz locking, cart reveal/persistence, optional-art decode, and immediate old-key isolation. The existing Egypt offline test needed its dynamically imported content URL updated from v21 to the new v24 cached graph; the succeeding full run includes it. Strict OpenSpec validation passes for the expedition and both presentation/offline prerequisites. See validation.md for observed scenarios and open physical-device limits.
+
+### Rome cinematic pilot · TH-006
+
+5 December 2026, Europe/Berlin. Run `npm run test:browser -- tests/browser/rome.spec.js --grep "Rome films" --workers=1` before runtime and media edits. The arrival film disclosure and earned debrief film are expected to be missing. Run `node --test --test-name-pattern="Rome films" tests/offline-shell.test.js` for the expected missing media files and payload check.
+
+Red at 00:33 CET. The Node budget check returned `ENOENT` for the arrival asset. The Chromium cases reached Rome and failed waiting for the arrival disclosure (first while checking visibility and then while exercising the offline opening). Strict OpenSpec validation passed.
+
+Upgrade rehearsal red on 5 December 2026 at 00:39 CET. Playwright CLI served the prior commit and candidate in sequence under `/ancient-secrets/` with HTTP `Cache-Control: no-store`. The v31 chronicle saved a Rome clue and accepted the update. A cold offline reload could not resume because the cached guidance module still imported `game-core.js?rev=v21`, which the shell did not cache. Reproduce in the repository with `npm run test:browser -- tests/browser/offline-app.spec.js --grep "cached chronicle resumes" --workers=1`, hardened to disable the regular HTTP cache. Expected red is the missing Continue Chronicle control after offline reload.
+
+Green at 00:42 CET. The hardened cold-offline regression passed once the guidance client imported the same `v25` game-core URL as the shell. The prior-to-candidate no-store rehearsal also passed with the saved clue and attempt intact. `npm run test:browser -- --workers=2` passed all 76 scenarios, including eight accessibility-tagged cases. `npm run check`, all 78 unit tests, `git diff --check`, and strict validation of the expedition, responsive, and offline changes passed. See [validation](validation.md#rome-cinematic-pilot--th-006-5-december-2026) for the observed film behavior and physical-device limits.
+
+### Florence opening film · TH-007
+
+5 December 2026, Europe/Berlin. Before runtime edits, run `npm run test:browser -- tests/browser/game.spec.js --grep "Florence opening film" --workers=1`. Expected red: the first-time assistant has no film player, the saved-title replay does not exist, and opening offline provides no prologue transcript. The media budget check should likewise fail until the opening MP4 exists.
+
+Red at 00:50 CET. The three Chromium scenarios reached the title or first-time orientation and failed on the missing summons, replay launcher, and offline film status. The Node budget test failed on the missing MP4 and strict OpenSpec validation passed.
+
+Green at 01:02 CET. All 79 Chromium browser scenarios passed in the serial run, including the three Florence prologue checks. All 79 unit tests, `npm run check`, `git diff --check`, and strict validation of the expedition, responsive, and offline changes passed. WebKit passed playback and replay after closing the preview explicitly restored focus to its launcher. A separate WebKit smoke test confirmed the missing-MP4 fallback. See [validation](validation.md#florence-opening-film--th-007-5-december-2026) for the cold offline limitation and the save-safe rollback.

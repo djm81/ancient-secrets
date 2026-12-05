@@ -138,3 +138,50 @@ Every hub interaction (era selection, alcove inspection, Ledger of Mastery, clos
 - **THEN** the timeline explains the two-folio threshold and Act II remains locked
 - **WHEN** any two of Babylon, Egypt, and Athens are recovered
 - **THEN** Rome becomes playable, every Act I era stays playable, and Champagne Fairs, Florence, and The Age to Come stay future content
+
+### Requirement: TH-006 Rome offers an optional arrival film and an earned debrief film
+
+The Rome investigation SHALL offer a captioned arrival film. Only the earned self-propelled cart alcove SHALL offer the debrief film. Both films SHALL use explicit playback controls, provide a readable transcript, and work as optional extras to the existing game path.
+
+#### Scenario: The arrival is on demand
+
+- **GIVEN** a player enters Rome from the unlocked Act II page
+- **WHEN** the investigation opens
+- **THEN** the clues are immediately usable, the film stays collapsed without a video request, and the earned film is unavailable
+- **WHEN** the player opens the film, plays it, and closes it
+- **THEN** inline playback works, closing pauses playback, and the player can reopen and replay it
+
+#### Scenario: The debrief film follows the existing reward rule
+
+- **GIVEN** a player completes Rome and records Leonardo's debrief
+- **WHEN** the player inspects the earned cart
+- **THEN** the debrief film and its transcript are available and remain available after resuming the chronicle
+
+#### Scenario: Film failure leaves the station playable
+
+- **GIVEN** the player opens either film while its video is unavailable, including offline
+- **WHEN** the video fails to load
+- **THEN** the disclosure offers its still and equivalent transcript and the station and reward remain usable
+- **AND THEN** the films never enlarge the core shell or the Act II illustration pack
+
+### Requirement: TH-007 The Florence prologue establishes the mystery before play
+
+The new-game opening SHALL use a fictional summons, a Florentine cloth merchant's account, and a missing Leonardo to frame the adventure. It SHALL present the contrast between the cost of making cloth and the value of the result in period language, conclude with a backwards-written note, and leave the whereabouts and solution for the player to discover.
+
+#### Scenario: New players can watch or immediately enter the workshop
+
+- **GIVEN** a player begins their first adventure
+- **WHEN** the orientation opens
+- **THEN** the captioned prologue can play, the player can enter the workshop immediately, the interaction guide remains available, and film playback stops on entry
+
+#### Scenario: Reduced motion and unavailable media preserve orientation
+
+- **GIVEN** the player requests reduced motion or the movie is unavailable
+- **WHEN** they open the prologue
+- **THEN** reduced motion prevents automatic playback, unavailable media exposes a cached still and the equivalent transcript, and the introductory interaction remains reachable without a movie
+
+#### Scenario: Returning players can choose when to see the prologue
+
+- **GIVEN** the title has a saved chronicle
+- **WHEN** the player watches the opening from the title or chooses Continue Chronicle
+- **THEN** title replay returns to its launch control without modifying the save, and Continue resumes the saved scene directly without requesting the movie

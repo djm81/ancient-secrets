@@ -1,8 +1,8 @@
-const CACHE_VERSION = 'maestros-secret-shell-v31';
+const CACHE_VERSION = 'maestros-secret-shell-v34';
 const CORE_ASSETS = [
   './', './index.html', './maestros-secret.html', './manifest.webmanifest',
-  './js/game-core.js?rev=v25', './js/expedition-core.js?rev=v25', './js/era-content.js?rev=v25', './js/guidance-client.js?rev=v25', './js/browser-storage.js?rev=v14', './js/runtime-config.js?rev=v14',
-  './js/save-recovery.js?rev=v25', './js/pwa-lifecycle.js?rev=v31', './js/era-packs.js?rev=v25',
+  './js/game-core.js?rev=v25', './js/expedition-core.js?rev=v25', './js/era-content.js?rev=v25', './js/guidance-client.js?rev=v32', './js/browser-storage.js?rev=v14', './js/runtime-config.js?rev=v14',
+  './js/save-recovery.js?rev=v25', './js/pwa-lifecycle.js?rev=v34', './js/era-packs.js?rev=v25',
   './js/codex-history.js?rev=v28', './js/codex-audio.js?rev=v31',
   './assets/audio/maestro.mp3?rev=v31',
   './assets/audio/codex/act-one.mp3?rev=v30', './assets/audio/codex/act-two.mp3?rev=v30', './assets/audio/codex/babylon.mp3?rev=v30',
@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   './assets/fonts/fonts.css', './assets/fonts/cinzel-500.ttf', './assets/fonts/cinzel-600.ttf',
   './assets/fonts/cinzel-700.ttf', './assets/fonts/eb-garamond-400.ttf', './assets/fonts/eb-garamond-500.ttf',
   './assets/fonts/eb-garamond-italic-400.ttf', './assets/icons/app-192.png', './assets/icons/app-512.png',
+  './assets/landing/florence-workshop.webp',
   './assets/dialogue/baker-piazza.webp', './assets/dialogue/baker-piazza-compact.webp',
   './assets/dialogue/brother-matteo-scriptorium.webp', './assets/dialogue/brother-matteo-scriptorium-compact.webp',
   './assets/dialogue/maestro-secret-study.webp', './assets/dialogue/maestro-secret-study-compact.webp'

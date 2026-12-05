@@ -7,7 +7,12 @@ const gamePage = await readFile(new URL('../maestros-secret.html', import.meta.u
 
 test('PE-001: the root page introduces the experience before play', () => {
   assert.match(rootPage, /Play \(6–8 min\)/);
+  assert.match(rootPage, /time estimate covers the Florence mystery/);
+  assert.match(rootPage, /A Summons to Florence/);
+  assert.match(rootPage, /Babylon, Egypt, and Athens/);
+  assert.match(rootPage, /Any two Act I folios open Rome/i);
   assert.match(rootPage, /Engineering notes/i);
+  assert.match(rootPage, /openspec\/changes\/temporal-finops-expedition\/validation\.md/);
   assert.doesNotMatch(rootPage, /http-equiv="refresh"/i);
 });
 

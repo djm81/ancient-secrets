@@ -75,6 +75,92 @@ async function finishDebrief(page, { wrongFirst = false } = {}) {
   }
 }
 
+test('@a11y Rome films play on demand and the debrief persists as a reward', async ({ page }, testInfo) => {
+  const mediaRequests = [];
+  page.on('request', request => {
+    if (request.url().includes('/cinematics/rome/')) mediaRequests.push(request.url());
+  });
+  await openRome(page);
+  const arrival = page.getByText('Watch Rome’s arrival film', { exact: true });
+  const debrief = page.getByText('Watch the earned debrief film', { exact: true });
+  const film = page.locator('.rome-film video');
+  await expect(arrival).toBeVisible();
+  await expect(film).toBeHidden();
+  await expect(film).not.toHaveAttribute('src', /.+/);
+  await expect(debrief).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^Study this clue:/ }).first()).toBeVisible();
+  expect(mediaRequests).toHaveLength(0);
+
+  await arrival.press('Enter');
+  await expect(film).toBeVisible();
+  await expect(film).toHaveAttribute('src', /\/arrival\.mp4$/);
+  expect(await film.evaluate(video => video.paused)).toBe(true);
+  await film.evaluate(video => video.play());
+  await expect.poll(() => film.evaluate(video => video.currentTime)).toBeGreaterThan(0.1);
+  await expect(film).toBeInViewport({ ratio: 0.9 });
+  await page.screenshot({ animations: 'disabled', path: testInfo.outputPath('rome-arrival-film-desktop.png') });
+  await arrival.press('Enter');
+  await expect(film).toBeHidden();
+  await expect.poll(() => film.evaluate(video => video.paused)).toBe(true);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await arrival.press('Enter');
+  expect(await film.evaluate(video => video.paused)).toBe(true);
+  await film.evaluate(video => {
+    video.currentTime = 0;
+    return video.play();
+  });
+  await expect.poll(() => film.evaluate(video => video.currentTime)).toBeGreaterThan(0.1);
+  await expect(film).toBeInViewport({ ratio: 0.9 });
+  await page.getByText('Read the film transcript', { exact: true }).click();
+  await expect(page.getByText(/a merchant disputes a toll/)).toBeVisible();
+  await page.screenshot({ animations: 'disabled', path: testInfo.outputPath('rome-arrival-film-phone.png') });
+  expect((await new AxeBuilder({ page }).include('#expedition').analyze()).violations).toEqual([]);
+  await prepare(page);
+  const t = await trial(page);
+  for (const stage of ['contract', 'audit', 'correction']) await choose(page, t, stage, t.solution[stage]);
+  await expect(debrief).toHaveCount(0);
+  await page.getByRole('button', { name: 'Return to Leonardo for a debrief' }).click();
+  await finishDebrief(page);
+  await resumeWorkshop(page);
+  await travelToAct(page, 'II');
+  await page.getByRole('button', { name: 'Inspect the self-propelled cart' }).click();
+  await debrief.click();
+  await expect(film).toHaveAttribute('src', /\/debrief\.mp4$/);
+  await film.evaluate(video => video.play());
+  await expect.poll(() => film.evaluate(video => video.currentTime)).toBeGreaterThan(0.1);
+  await page.getByText('Read the film transcript', { exact: true }).click();
+  await expect(page.getByText(/Compare net value/)).toBeVisible();
+  await expect(page.getByRole('img', { name: /A schematic cart study/ })).toBeVisible();
+  expect(mediaRequests.some(url => url.endsWith('/debrief.mp4'))).toBe(true);
+});
+
+test('Rome films fall back to the still and transcript offline', async ({ page, context }) => {
+  await openRome(page);
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  await context.setOffline(true);
+  const watchOffline = async name => {
+    await page.getByText(name, { exact: true }).click();
+    const film = page.locator('.rome-film video');
+    await expect(film).toHaveAttribute('src', /\.mp4$/);
+    await film.evaluate(video => video.play().catch(() => undefined));
+    await expect(page.getByRole('status', { name: 'Film availability' })).toContainText('unavailable');
+    const still = page.locator('.rome-film img');
+    await expect(still).toBeVisible();
+    await expect.poll(() => still.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+    await expect(page.locator('.rome-film details[open]')).toBeVisible();
+  };
+  await watchOffline('Watch Rome’s arrival film');
+  await prepare(page);
+  const t = await trial(page);
+  for (const stage of ['contract', 'audit', 'correction']) await choose(page, t, stage, t.solution[stage]);
+  await page.getByRole('button', { name: 'Return to Leonardo for a debrief' }).click();
+  await finishDebrief(page);
+  await page.getByRole('button', { name: 'Inspect the self-propelled cart' }).click();
+  await watchOffline('Watch the earned debrief film');
+  await expect(page.getByRole('button', { name: 'Back to the workshop' })).toBeVisible();
+});
+
 test('Rome enters after two folios, rejects wrong decisions and charges, persists, and reveals the cart', async ({ page }, testInfo) => {
   await openRome(page);
   await expect(page.getByRole('heading', { name: 'The Price of a Promise' })).toBeVisible();
@@ -480,7 +566,7 @@ test('acoustic ensemble tracks are bundled offline and start on entry', async ({
   await openWorkshop(page);
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
   const installed = await page.evaluate(async () => {
-    const shell = await caches.open('maestros-secret-shell-v31');
+    const shell = await caches.open('maestros-secret-shell-v34');
     return (await shell.keys()).map(request => new URL(request.url).pathname).filter(path => path.startsWith('/assets/audio/codex/'));
   });
   expect(installed.sort()).toEqual(['act-one', 'act-two', 'athens', 'babylon', 'egypt', 'rome'].map(id => `/assets/audio/codex/${id}.mp3`));

@@ -218,7 +218,8 @@ test('ID-001: Brother Matteo keeps the monk cipher route after a dialogue choice
 test('@a11y landing page and game title screen have no automated accessibility violations', async ({ page }) => {
   await page.goto('/');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await page.goto('/maestros-secret.html');
+  await page.getByRole('link', { name: 'Play (6–8 min)' }).click();
+  await expect(page.getByRole('button', { name: 'Begin the Adventure' })).toBeVisible();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.getByRole('button', { name: 'Begin the Adventure' }).click();
   await page.getByRole('button', { name: 'Begin Exploring' }).click();
@@ -231,7 +232,13 @@ test.describe('mobile title screen', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test('PE-001: the title heading remains within the narrow viewport', async ({ page }) => {
-    await page.goto('/maestros-secret.html');
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Act II · Bearing the cost' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await page.getByRole('link', { name: 'Engineering notes' }).click();
+    await expect(page).toHaveURL(/#engineering-notes$/);
+    await expect(page.getByRole('link', { name: 'Expedition validation' })).toBeVisible();
+    await page.getByRole('link', { name: 'Play (6–8 min)' }).click();
     expect(await page.locator('#titlescreen h1').evaluate(element => {
       const { left, right } = element.getBoundingClientRect();
       return left >= 0 && right <= window.innerWidth;
@@ -629,11 +636,96 @@ test('@a11y RI-002, RI-004 and RI-005: declared viewport accessibility matrix pr
   }
 });
 
+test('@a11y Florence opening film sets the premise and a new player can skip into the workshop', async ({ page }, testInfo) => {
+  await page.addInitScript(() => {
+    window.__gameAudioOutput = null;
+    const connect = AudioNode.prototype.connect;
+    AudioNode.prototype.connect = function (destination, ...options) {
+      if (this instanceof GainNode && destination === this.context.destination) window.__gameAudioOutput = this;
+      return connect.call(this, destination, ...options);
+    };
+  });
+  const requests = [];
+  page.on('request', request => {
+    if (request.url().endsWith('/cinematics/florence/opening.mp4')) requests.push(request);
+  });
+  await page.goto('/maestros-secret.html');
+  expect(requests).toHaveLength(0);
+  await expect(page.getByText(/Leonardo has sent for you/)).toBeVisible();
+  await page.getByRole('button', { name: 'Begin the Adventure' }).click();
+  const orientation = page.getByRole('dialog', { name: 'A Summons to Florence' });
+  const film = orientation.locator('video');
+  await expect(film).toBeVisible();
+  await expect.poll(() => film.evaluate(video => video.currentTime)).toBeGreaterThan(0.1);
+  expect(await page.evaluate(() => window.__gameAudioOutput.gain.value)).toBe(0);
+  await expect(page.getByRole('button', { name: 'Begin Exploring' })).toBeVisible();
+  await page.screenshot({ animations: 'disabled', path: testInfo.outputPath('florence-opening-desktop.png') });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(film).toBeInViewport({ ratio: 0.9 });
+  await orientation.getByText('Read the opening transcript', { exact: true }).click();
+  await expect(orientation.getByText(/wool, dye, and labor/)).toBeVisible();
+  await expect(orientation.getByText(/Where has Leonardo gone/)).toBeVisible();
+  await page.screenshot({ animations: 'disabled', path: testInfo.outputPath('florence-opening-phone.png') });
+  expect((await new AxeBuilder({ page }).include('#firststeps').analyze()).violations).toEqual([]);
+  await page.getByRole('button', { name: 'Begin Exploring' }).click();
+  await expect(orientation).not.toBeVisible();
+  const stopped = await page.locator('#firststeps video').evaluate(video => video.paused);
+  expect(stopped).toBe(true);
+  expect(await page.evaluate(() => window.__gameAudioOutput.gain.value)).toBe(1);
+  await expect(page.locator('[data-hs="mirror"]')).toBeFocused();
+});
+
+test('Florence opening film replay honors reduced motion and leaves a returning player’s save intact', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await setChronicle(page, { scene: 'piazza', inv: ['bread'], selected: 'bread', flags: { ...baseFlags, breadTaken: true }, secrets });
+  const saveBefore = await page.evaluate(key => localStorage.getItem(key), LEGACY_SAVE_KEY);
+  const replay = page.getByRole('button', { name: 'Watch Opening Film' });
+  await replay.click();
+  const opening = page.getByRole('dialog', { name: 'A Summons to Florence' });
+  await expect(opening).toBeVisible();
+  const film = opening.locator('video');
+  await expect(film).toBeVisible();
+  await expect(film).toHaveAttribute('src', /opening\.mp4$/);
+  expect(await film.evaluate(video => [video.paused, video.currentTime])).toEqual([true, 0]);
+  await film.evaluate(video => video.play());
+  await expect.poll(() => film.evaluate(video => video.currentTime)).toBeGreaterThan(0.1);
+  await page.keyboard.press('Escape');
+  await expect(replay).toBeFocused();
+  await expect(opening).not.toBeVisible();
+  expect(await page.evaluate(key => localStorage.getItem(key), LEGACY_SAVE_KEY)).toBe(saveBefore);
+  expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBeNull();
+  await page.reload();
+  const pendingMovie = [];
+  page.on('request', request => {
+    if (request.url().endsWith('/cinematics/florence/opening.mp4')) pendingMovie.push(request);
+  });
+  await continueChronicle(page);
+  await expect(page.locator('#scenename')).toContainText('Piazza');
+  await expect(page.getByRole('dialog', { name: 'A Summons to Florence' })).toHaveCount(0);
+  expect(pendingMovie).toHaveLength(0);
+});
+
+test('Florence opening film falls back to the transcript during a first offline launch', async ({ page, context }) => {
+  await page.goto('/maestros-secret.html');
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  await page.reload();
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByRole('button', { name: 'Begin the Adventure' }).click();
+  const orientation = page.getByRole('dialog', { name: 'A Summons to Florence' });
+  await expect(orientation.getByRole('status', { name: 'Film availability' })).toContainText('unavailable');
+  await expect.poll(() => orientation.locator('img').evaluate(still => still.naturalWidth)).toBeGreaterThan(0);
+  await expect(orientation.getByText(/Where has Leonardo gone/)).toBeVisible();
+  await page.getByRole('button', { name: 'Begin Exploring' }).click();
+  await expect(page.locator('[data-hs="mirror"]')).toBeFocused();
+});
+
 test('FTA-001: a new chronicle gets a skippable first-time interaction assistant', async ({ page }) => {
   await page.goto('/maestros-secret.html');
   await page.getByRole('button', { name: 'Begin the Adventure' }).click();
 
-  const assistant = page.getByRole('dialog', { name: 'Your First Steps' });
+  const assistant = page.getByRole('dialog', { name: 'A Summons to Florence' });
   await expect(assistant).toBeVisible();
   await expect(assistant).toContainText('Inspect the scene');
   await expect(assistant).toContainText('satchel');
@@ -651,7 +743,7 @@ test('FTA-001: a new chronicle gets a skippable first-time interaction assistant
 test('FTA-001: Escape completes the first-time assistant and returns focus to the opening interaction', async ({ page }) => {
   await page.goto('/maestros-secret.html');
   await page.getByRole('button', { name: 'Begin the Adventure' }).click();
-  const assistant = page.getByRole('dialog', { name: 'Your First Steps' });
+  const assistant = page.getByRole('dialog', { name: 'A Summons to Florence' });
   await expect(assistant).toBeVisible();
 
   await page.keyboard.press('Escape');

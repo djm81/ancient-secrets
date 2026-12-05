@@ -27,3 +27,9 @@ npm run test:a11y
 ```
 
 The production WAF response and remote CI run remain merge evidence to collect after deployment.
+
+### Landing page refresh · PE-001, 5 December 2026
+
+The preview at `127.0.0.1:4257` now serves the current checkout. The root names the opening film, the three Act I stations, and Rome, and explains that the displayed playtime covers Florence. The browser opened the current game through the play link. The in-app preview showed the refreshed engineering notes, and the maintainer guide and expedition evidence links returned HTTP 200 on the same origin.
+
+Chromium screenshots at 1280 × 800 and 390 × 844 showed a decoded workshop still, visible play and engineering links, and no horizontal overflow. A separate Chromium session first opened the game online, confirmed service-worker control, went offline, then loaded the new landing page and decoded its workshop still from shell v34. The static preview remains on the original origin, so the browser uses its existing local chronicle. The rollback is an earlier landing page shipped with a new shell revision and the same save key.

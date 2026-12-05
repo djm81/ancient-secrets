@@ -2,13 +2,15 @@
 
 **Leonardo is missing. His workshop is full of clues.**
 
-Florence, 1503. You are Leonardo da Vinci's apprentice, and the note he left behind is written backwards. Search the workshop, test the objects in your satchel, and follow the trail through Florence.
+Florence, 1503. Leonardo da Vinci sends for you to help with a study that spans centuries. You arrive to find an empty workshop and a note written backwards. Search the room, test the objects in your satchel, and find out what he was looking for.
 
 **[Play in your browser](https://djm81.github.io/ancient-secrets/maestros-secret.html)** · **[Run locally](#run-locally)** · [See the expeditions](#the-codex-rationum)
 
 [![The baker offers a loaf in Florence, with the Duomo behind her and dialogue choices beside her](docs/screenshots/florence-baker.webp)](https://djm81.github.io/ancient-secrets/maestros-secret.html)
 
 ## A mystery in Florence
+
+The opening film introduces Leonardo’s summons through a cloth merchant’s question about cost and value. Watch it on your first adventure or replay it from the title. **Begin Exploring** lets you go straight to the workshop, and the transcript is available offline.
 
 Examine hotspots, collect useful objects, and decipher the clues they leave behind. Your route can change when you begin another chronicle. Optional curiosities are tucked into the city, and the conversations you have along the way shape the finale.
 
@@ -34,6 +36,8 @@ Each act and station has its own arrival sound and a [research-informed ensemble
 Each recovered folio opens one of Leonardo's inventions. In the debrief, choose one answer per question and see what makes the answer work. You can retry the quiz and keep your best recorded mastery. After any two Act I folios, Rome opens in Act II. The Price of a Promise compares a five-year commitment with annual direct collection, then audits a merchant’s toll against its original docket and posted tariff. Recover its folio to uncover the self-propelled cart. The other Act II destinations and final act remain planned. [Implementation status](openspec/IMPLEMENTATION_ORDER.md)
 
 Each act has one **Cache Act illustrations in this browser** control. Use it while connected to keep that act's illustrations available offline in the same browser.
+
+In Rome, you can watch a short arrival film before studying the clues. Recover Rome’s folio to watch Leonardo’s film in the cart alcove. Both films stream on demand and have transcripts you can read offline.
 
 The expeditions use historical settings to teach ideas from the [FinOps Foundation's FinOps Framework](https://www.finops.org/framework/). The cases use fictional scenarios and amounts. [Babylon art notes](assets/eras/babylon/ART_MANIFEST.md) · [Egypt art notes](assets/era-packs/egypt/ART_MANIFEST.md) · [Athens art notes](assets/era-packs/athens/ART_MANIFEST.md) · [Rome art notes](assets/era-packs/rome/ART_MANIFEST.md)
 

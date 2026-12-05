@@ -59,8 +59,8 @@ test('OGS-001/003: install rejects when the core precache batch fails', async ()
 test('OGS-001 and OGS-002: the service worker precaches the local shell and excludes unsafe traffic', () => {
   for (const asset of [
     './maestros-secret.html', './index.html', './js/game-core.js?rev=v25', './js/expedition-core.js?rev=v25',
-    './js/era-content.js?rev=v25', './js/guidance-client.js?rev=v25', './js/browser-storage.js?rev=v14',
-    './js/runtime-config.js?rev=v14', './js/era-packs.js?rev=v25', './js/pwa-lifecycle.js?rev=v31',
+    './js/era-content.js?rev=v25', './js/guidance-client.js?rev=v32', './js/browser-storage.js?rev=v14',
+    './js/runtime-config.js?rev=v14', './js/era-packs.js?rev=v25', './js/pwa-lifecycle.js?rev=v34',
     './js/codex-history.js?rev=v28', './js/codex-audio.js?rev=v31', './assets/fonts/fonts.css',
     './assets/icons/app-192.png', './assets/icons/app-512.png', './assets/audio/maestro.mp3?rev=v31'
   ]) assert.match(worker, new RegExp(asset.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
@@ -90,9 +90,25 @@ test('OGS-001: the six Codex recordings fit the offline shell soundtrack budget'
   assert.ok(size.reduce((total, bytes) => total + bytes, 0) <= 2_600_000);
 });
 
+test('Rome films stay outside the shell and illustration pack and fit their own size limit', async () => {
+  assert.doesNotMatch(worker, /assets\/cinematics\//);
+  assert.doesNotMatch(eraContent, /assets\/cinematics\//);
+  const files = ['arrival', 'debrief'];
+  const sizes = await Promise.all(files.map(async file =>
+    (await stat(new URL(`../assets/cinematics/rome/${file}.mp4`, import.meta.url))).size
+  ));
+  assert.ok(sizes.every(size => size > 0) && sizes.reduce((sum, size) => sum + size, 0) <= 4_000_000);
+});
+
+test('Florence opening film does not add to the offline shell and fits its own size limit', async () => {
+  assert.doesNotMatch(worker, /assets\/cinematics\/florence\//);
+  const { size } = await stat(new URL('../assets/cinematics/florence/opening.mp4', import.meta.url));
+  assert.ok(size > 0 && size <= 4_000_000);
+});
+
 test('OGS-003 and PWA-002: the game registers a waiting worker and only exposes install UI when it is actionable', () => {
   assert.match(gamePage, /startOfflineAppLifecycle\(\)/);
-  assert.match(lifecycle, /register\(['"]\.\/service-worker\.js\?rev=v31['"]/);
+  assert.match(lifecycle, /register\(['"]\.\/service-worker\.js\?rev=v34['"]/);
   assert.match(lifecycle, /beforeinstallprompt/);
   assert.match(lifecycle, /SKIP_WAITING/);
   assert.match(gamePage, /id="installbtn"/);
@@ -103,8 +119,8 @@ test('OGS-003 and PWA-002: the game registers a waiting worker and only exposes 
 test('OGS-001 and OGS-003: a refreshed release uses matching revisioned local assets', () => {
   assert.match(gamePage, /\.\/js\/game-core\.js\?rev=v25/);
   assert.match(gamePage, /\.\/js\/era-content\.js\?rev=v25/);
-  assert.match(gamePage, /\.\/js\/pwa-lifecycle\.js\?rev=v31/);
-  assert.match(lifecycle, /\.\/service-worker\.js\?rev=v31/);
+  assert.match(gamePage, /\.\/js\/pwa-lifecycle\.js\?rev=v34/);
+  assert.match(lifecycle, /\.\/service-worker\.js\?rev=v34/);
   assert.match(gameCore, /\.\/expedition-core\.js\?rev=v25/);
   assert.match(expeditionCore, /\.\/era-content\.js\?rev=v25/);
   assert.match(eraContent, /grain-tablets\.jpg\?rev=v8/);
@@ -119,7 +135,7 @@ test('OGS-001: offline navigation fallback uses only the active release cache', 
     URL,
     caches: {
       open: async name => {
-        assert.equal(name, 'maestros-secret-shell-v31');
+        assert.equal(name, 'maestros-secret-shell-v34');
         return { match: async (request, options) => {
           matches.push({ request: String(request), options });
           return request === 'https://example.test/ancient-secrets/maestros-secret.html'
@@ -138,7 +154,7 @@ test('OGS-001: offline navigation fallback uses only the active release cache', 
   });
 
   handlers.get('fetch')({
-    request: { method: 'GET', mode: 'navigate', url: 'https://example.test/ancient-secrets/maestros-secret.html?release=v31' },
+    request: { method: 'GET', mode: 'navigate', url: 'https://example.test/ancient-secrets/maestros-secret.html?release=v34' },
     respondWith: work => { responseWork = work; }
   });
   const response = await responseWork;
@@ -157,7 +173,7 @@ test('OGS-001: Babylon artwork enters only the active release cache after its fi
     URL,
     caches: {
       open: async name => {
-        assert.equal(name, 'maestros-secret-shell-v31');
+        assert.equal(name, 'maestros-secret-shell-v34');
         return {
           match: async () => undefined,
           put: async (request, response) => { cached.push({ request: String(request), text: await response.text() }); }

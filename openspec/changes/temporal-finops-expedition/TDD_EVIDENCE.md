@@ -257,3 +257,21 @@ Migration-window follow-up, 4 December 2026: before changing `resumeChronicle`, 
 The migration-window probe was already green (1/1). Inspection shows `resumeChronicle` calls `applyWorldState` → `goScene`, which already persists the current-schema copy. No speculative resume change was made; the regression now protects that existing safety across v4/v5/v6 keys.
 
 Green, 4 December 2026: `node --test tests/rome-expedition.test.js` now has eight passing scenarios; `npm test` passes 76; `npm run check` and `git diff --check` pass. The full Chromium run `npx playwright test --workers=1` passes 67, including desktop/narrow/offline Rome, wrong decisions and charges, withdrawal/retry, quiz locking, cart reveal/persistence, optional-art decode, and immediate old-key isolation. The existing Egypt offline test needed its dynamically imported content URL updated from v21 to the new v24 cached graph; the succeeding full run includes it. Strict OpenSpec validation passes for the expedition and both presentation/offline prerequisites. See validation.md for observed scenarios and open physical-device limits.
+
+### Rome cinematic pilot · TH-006
+
+5 December 2026, Europe/Berlin. Run `npm run test:browser -- tests/browser/rome.spec.js --grep "Rome films" --workers=1` before runtime and media edits. The arrival film disclosure and earned debrief film are expected to be missing. Run `node --test --test-name-pattern="Rome films" tests/offline-shell.test.js` for the expected missing media files and payload check.
+
+Red at 00:33 CET. The Node budget check returned `ENOENT` for the arrival asset. The Chromium cases reached Rome and failed waiting for the arrival disclosure (first while checking visibility and then while exercising the offline opening). Strict OpenSpec validation passed.
+
+Upgrade rehearsal red on 5 December 2026 at 00:39 CET. Playwright CLI served the prior commit and candidate in sequence under `/ancient-secrets/` with HTTP `Cache-Control: no-store`. The v31 chronicle saved a Rome clue and accepted the update. A cold offline reload could not resume because the cached guidance module still imported `game-core.js?rev=v21`, which the shell did not cache. Reproduce in the repository with `npm run test:browser -- tests/browser/offline-app.spec.js --grep "cached chronicle resumes" --workers=1`, hardened to disable the regular HTTP cache. Expected red is the missing Continue Chronicle control after offline reload.
+
+Green at 00:42 CET. The hardened cold-offline regression passed once the guidance client imported the same `v25` game-core URL as the shell. The prior-to-candidate no-store rehearsal also passed with the saved clue and attempt intact. `npm run test:browser -- --workers=2` passed all 76 scenarios, including eight accessibility-tagged cases. `npm run check`, all 78 unit tests, `git diff --check`, and strict validation of the expedition, responsive, and offline changes passed. See [validation](validation.md#rome-cinematic-pilot--th-006-5-december-2026) for the observed film behavior and physical-device limits.
+
+### Florence opening film · TH-007
+
+5 December 2026, Europe/Berlin. Before runtime edits, run `npm run test:browser -- tests/browser/game.spec.js --grep "Florence opening film" --workers=1`. Expected red: the first-time assistant has no film player, the saved-title replay does not exist, and opening offline provides no prologue transcript. The media budget check should likewise fail until the opening MP4 exists.
+
+Red at 00:50 CET. The three Chromium scenarios reached the title or first-time orientation and failed on the missing summons, replay launcher, and offline film status. The Node budget test failed on the missing MP4 and strict OpenSpec validation passed.
+
+Green at 01:02 CET. All 79 Chromium browser scenarios passed in the serial run, including the three Florence prologue checks. All 79 unit tests, `npm run check`, `git diff --check`, and strict validation of the expedition, responsive, and offline changes passed. WebKit passed playback and replay after closing the preview explicitly restored focus to its launcher. A separate WebKit smoke test confirmed the missing-MP4 fallback. See [validation](validation.md#florence-opening-film--th-007-5-december-2026) for the cold offline limitation and the save-safe rollback.

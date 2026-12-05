@@ -74,3 +74,11 @@ Wave B2 implements Athens. The Piraeus trial asks players to balance three publi
 Implement **The Price of a Promise**, Rome c. 58 CE. Aulus is a fictional customs clerk who reads the posted rules. The player compares a five-year committed guarantee with annual direct collection, then identifies a disputed customs row and posts the correct charge from a cargo docket and tariff. The treasury's explicit rule first checks each direct annual net estimate against its floor, then chooses the greater five-year net return among eligible plans (ties favor the guarantee). Cases vary the correct plan and disputed row by seed. The contract, rates, cargoes, treasury rule, and amounts are fictional teaching material.
 
 Rome alone opens after any two Act I folios. Other Act II destinations remain future content. Version 7 adds Rome while retaining v4/v5/v6 progression and isolating writes from older clients. Shell v24 includes all static trial logic; three optional WebP illustrations use the existing explicit-download pack policy. The self-propelled cart, Optimize Usage & Cost mastery, evidence-preserving retry, and fixed three-question debrief complete this bounded slice. Physical-device and future-act gates stay open.
+
+## Rome cinematic pilot
+
+Add an optional arrival film to the Rome investigation and an earned film to its existing self-propelled cart alcove. The arrival film poses the question the player will investigate. The earned film shows what the correction changed and connects the decision to FinOps. Both use existing Rome and workshop art and the soundtrack selected by the game. The two same-origin films are fetched on demand and remain outside the offline shell and the Act II illustration pack. Supply a still and transcript when video is unavailable. The trial, quiz, reward rule, and save schema retain their existing behavior.
+
+## Florence opening film
+
+Introduce the base adventure with an optional prologue set in Florence in 1503. Leonardo's fictional summons gives his apprentice a reason to travel. A cloth merchant's account introduces the difference between what work costs and what it is worth, and hints at a study that spans cities and centuries. The backwards-written note and the question of Leonardo's whereabouts lead into the existing first puzzle. The prologue gives away neither its solution nor the post-victory reveal.

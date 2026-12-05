@@ -164,3 +164,15 @@ Rome begins only after any two Act I inventions. Existing Act I eras remain play
 Art: assets/era-packs/rome/{portico,clerk,toll-table}.webp, authored accessible descriptions, opt-in cache pack, excluded from CORE_ASSETS. Missing art must not block any interaction. No new service, secret, personal data, or network requirement. Forward rollback hides Rome while retaining the v7 parser/key and publishes a new shell revision.
 
 Historical boundary: [Tacitus, Annals 13.50–51](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Tacitus/Annals/13b%2A.html), accessed 4 December 2026, describes complaints, published regulations, and recourse under Nero. [Polybius, Histories 6.17](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/6%2A.html), accessed 4 December 2026, supplies Republican contracting context only, not a uniform Imperial model. All trial numbers and contract terms are invented.
+
+## Rome cinematic pilot
+
+A collapsed film disclosure appears before the Rome investigation clues. A second disclosure sits below the cart study in the existing earned alcove. Each shows a poster and a native inline player on opening. Playback requires an explicit player action and remains replayable using native controls. The films use captioned motion over paintings, with the current game soundtrack supplying audio. Each film also has an authored on-page transcript equivalent to its visual and written beats.
+
+Defer the same-origin MP4 source until its disclosure opens and use no media preload. Pause the film when the disclosure or Codex closes. On failure, show the poster and transcript and let the next opening retry. The film files total at most 4 MB (4,000,000 bytes) and stay outside precached or user-cached packs. Bump the offline shell revision for the changed HTML. Roll forward with a new shell omitting the film disclosures to roll back the pilot while retaining the current chronicle parser and save key.
+
+## Florence opening film
+
+Play the short prologue in the existing first-time orientation when a new player deliberately begins. Keep Begin Exploring reachable before playback ends, retain the interaction guide, and use the existing saved orientation flag. A player using reduced motion gets a ready-to-play still instead of automatic playback. The title offers a replay that does not read or write chronicle progress. Continue Chronicle bypasses the opening.
+
+The film mixes the current Florence theme with a distant bell and uses native volume controls. Silence the game’s background score while the opening is displayed and restore it on entry to the workshop. The captioned same-origin MP4 is at most 4 MB (4,000,000 bytes) and remains outside all application precaches. Use a cached Florence still and an equivalent on-page transcript if the film fails. Closing the film pauses it and restores focus to either the title launcher or the first workshop interaction. Roll back by publishing a new shell without the opening controls and preserve the save schema and existing orientation flag.

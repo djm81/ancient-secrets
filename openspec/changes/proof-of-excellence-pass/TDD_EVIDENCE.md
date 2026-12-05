@@ -59,3 +59,11 @@ The original pass and the review-remediation follow-up have local evidence recor
 - **Implementation:** `js/game-core.js`, `js/browser-storage.js`, `maestros-secret.html`, `workers/maestro-guide.js`, `wrangler.toml`, Playwright/axe tests, and the Pages workflow.
 - **Passing evidence:** `2026-07-13T23:33:22+0200`, `npm run check`, `npm test -- --test-reporter=dot`, `npm run test:browser`, and `npm run test:a11y` — syntax checks passed; 20/20 Node tests, 6/6 browser scenarios, and the standalone axe scan passed. `openspec validate proof-of-excellence-pass --strict`, `git diff --check`, and the client-secret scan also passed.
 - **Manual evidence:** desktop and 390 × 844 local screenshots were inspected on 2026-07-13 (Europe/Berlin); the title screen is readable at both sizes and no visual regression was observed.
+
+### Landing page refresh · PE-001, 5 December 2026
+
+Before editing the page, run `node --test tests/portfolio-and-game-contract.test.js`. The root is expected to lack the opening film, Codex station summary, and engineering evidence link. Use the existing Playwright landing accessibility and narrow-viewport scenarios to exercise the play and engineering links after the refresh.
+
+Red at 01:06 CET. The portfolio contract failed because the old CTA did not distinguish the original Florence playtime from the expeditions. The other three assertions in the focused test file passed.
+
+Green at 01:13 CET. `npm run check`, all 79 unit tests, `git diff --check`, and strict validation for the portfolio and offline changes passed. Four focused Playwright scenarios passed, including the actual play link, phone-width engineering anchor, axe scans, shell asset precache, and saved-chronicle offline resume.

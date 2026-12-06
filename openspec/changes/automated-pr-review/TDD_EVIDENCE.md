@@ -2,6 +2,12 @@
 
 Discipline: spec → tests → **failing evidence** → implementation → **passing evidence**. This configuration-only change uses a local YAML parse-and-contract check; CodeRabbit itself is an optional external GitHub App and is not required to run the check.
 
+## Optional CLI review policy
+
+- Test command: `node --test tests/coderabbit-config.test.js`.
+- Expected failing result on 6 December 2026: the checker accepts `reviews.auto_review.enabled: true`. The revised regression failed with `Missing expected rejection`.
+- Passing evidence: 6 December 2026. All three policy tests passed after disabling automatic review. The checker rejected enabled automatic review, altered guidance, and malformed YAML. The Ruby command, `npm run check`, all 67 unit tests, strict validation of `automated-pr-review`, and `git diff --check` passed.
+
 ## Review follow-up — complete CodeRabbit policy-contract coverage
 
 - Spec refs: automated-pr-review requirements 1–3.

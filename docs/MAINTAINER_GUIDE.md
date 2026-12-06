@@ -22,7 +22,7 @@ ruby scripts/check-coderabbit-config.rb
 
 Use the recorded scenarios for [Florence controls and viewport coverage](../openspec/changes/responsive-investigative-surface/validation.md), [offline launch and save recovery](../openspec/changes/installable-offline-web-app/validation.md), and [expedition validation](../openspec/changes/temporal-finops-expedition/validation.md). The [implementation order](../openspec/IMPLEMENTATION_ORDER.md) links each release prerequisite to its evidence.
 
-The [CodeRabbit policy](../.coderabbit.yaml) applies to ready-for-review pull requests into `dev` and `main` when the GitHub App is installed. GitHub CI and the recorded manual checks are separate gates.
+CodeRabbit review is optional. See the [README](../README.md#optional-coderabbit-review) for the local CLI command.
 
 ### Check the playable levels
 

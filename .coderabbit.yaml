@@ -1,8 +1,6 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 #
-# CodeRabbit supplements (and never replaces) AGENTS.md, OpenSpec evidence, and
-# local quality gates. `base_branches` explicitly includes `dev`, the active
-# integration branch. See https://docs.coderabbit.ai/reference/configuration.
+# Repository guidance for optional CodeRabbit CLI reviews.
 
 language: "en-US"
 early_access: false
@@ -34,14 +32,7 @@ reviews:
     - OpenSpec change ID and requirement/evidence alignment.
     - Tests and manual validation run, including known limits or follow-up device checks.
   auto_review:
-    enabled: true
-    drafts: false
-    auto_incremental_review: true
-    auto_pause_after_reviewed_commits: 0
-    # Review the integration branch as well as the GitHub Pages source branch.
-    base_branches:
-      - "^dev$"
-      - "^main$"
+    enabled: false
   path_instructions:
     - path: "js/**/*.js"
       instructions: |

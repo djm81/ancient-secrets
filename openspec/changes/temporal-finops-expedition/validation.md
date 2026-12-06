@@ -240,3 +240,9 @@ The v31 shell adds **Lanterns of Florence**, a 54.95-second loop mastered from t
 - Chromium and WebKit kept the current film playing with the still and failure status hidden after a delayed request failed on the retired player. The offline checks independently confirmed that failure on the current player still exposes its still and transcript.
 - On the v37 HTTPS preview, desktop WebKit played a muted, captioned replay. After initial activation expired, Escape entered the workshop with no audio context and showed Play music. Enter on the mirror created a running context and changed the control to Mute music.
 - The desktop and 390 CSS pixel screenshots both showed playback controls, Begin Exploring, and the transcript disclosure. The maintainer confirmed the v37 preview works on the affected iPhone. If a rollback is needed, ship the prior player behavior as a new shell revision while retaining the save key and network bypass.
+
+### Playable level documentation, 6 December 2026
+
+- [PR #28](https://github.com/djm81/ancient-secrets/pull/28) updates the [player level guide](../../../README.md#the-codex-rationum), [maintainer checklist](../../../docs/MAINTAINER_GUIDE.md#check-the-playable-levels), [project status](../../../docs/VALUE_PROPOSITION.md#implementation-status), and [implementation order](../../IMPLEMENTATION_ORDER.md).
+- Compared the playable routes, station names, and art pack sizes with `CODEX_ACTS` and `ERAS`. Verified that any two Act I folios unlock Rome and one folio leaves it locked.
+- Checked 57 local links and anchors. All 80 unit tests and seven targeted browser tests passed. The browser run covered the Florence opening, Babylon and Egypt trials, Rome's unlock and film reward, and the act illustration controls.

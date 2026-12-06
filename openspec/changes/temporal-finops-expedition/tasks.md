@@ -52,7 +52,8 @@ Ordering follows the repository discipline: spec → tests → failing evidence 
 - [ ] D2. Complete the invention gallery states, the all-seven completion state, and reduced-motion variants of reveals (TH-003, TH-004).
 - [ ] D3. Verify no expedition data leaves the browser by inspecting guidance traffic during play (FM-003); record evidence.
 - [ ] D3b. Final EE-006 pass: payload budget across all seven eras, alt-text completeness, dialogue contrast over imagery in default and high-contrast modes, reduced-motion backdrop behavior, unchanged base-game initial payload; record evidence.
-- [ ] D4. Update README: expedition overview, era table, FinOps Foundation attribution, education-not-certification statement, updated manual QA checklist; amend `openspec/project.md` scene-constraint wording per the proposal's Impact section.
+- [x] D4a. Document the playable Florence and Codex routes, station trials and rewards, Rome's two-folio unlock, and the planned destinations. Update the maintainer release checklist, project status, and implementation order. [Validation](validation.md#playable-level-documentation-6-december-2026)
+- [ ] D4b. Complete the documentation for all seven eras. Retain the FinOps Foundation attribution, explain the educational scope, and reconcile `openspec/project.md` with the scene scope in the proposal.
 - [ ] D5. Full validation matrix pass: every requirement in the five specs mapped to automated or recorded manual evidence in validation.md; run all gates.
 
 ## Rome cinematic pilot

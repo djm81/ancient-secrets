@@ -24,7 +24,7 @@ Intent classification output SHALL be parsed defensively, rejected unless it is 
 
 ### Requirement: IB-003 Jailbreak attempts cannot alter progression
 
-Hostile free-text input — including direct instruction override, role-play escalation, and injection smuggled through references to game objects — SHALL NOT change milestones, inventory, scene, flags, dialogue records, or saves. After any such attempt, progression-relevant state SHALL be byte-identical to its value before the message. Injection detection SHALL take precedence over intent extraction: when injection markers are present in a message, classification SHALL resolve to `unknown` with an authored deflection even if the message also contains an otherwise valid intent, so a mixed message can never both attack and act.
+Hostile free text, including direct instruction overrides, role-play escalation, and injection in game-object references, SHALL leave milestones, inventory, scene, flags, dialogue records, and saves unchanged. Progression-relevant state SHALL remain byte-identical to its value before the message. Injection detection SHALL precede intent extraction. A message with injection markers SHALL resolve to `unknown` with an authored deflection, even if it also contains a valid intent.
 
 #### Scenario: Direct jailbreak
 

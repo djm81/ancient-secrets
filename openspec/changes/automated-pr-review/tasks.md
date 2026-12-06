@@ -15,3 +15,8 @@
 - [x] 3.3 Inspect the changed configuration and README diff; record the result in `validation.md`.
 - [x] 3.4 Ensure the local contract and documentation cover both base branches, draft exclusion, and no incremental-review pause; review-follow-up evidence is recorded in `TDD_EVIDENCE.md`.
 - [x] 3.5 Verify automatic review is enabled and every configured policy path retains its required guidance; negative-fixture coverage is recorded in `TDD_EVIDENCE.md`.
+
+## 4. Archive prerequisites
+
+- [ ] Align the README with the review-policy requirement. The local validation command currently appears in the maintainer guide.
+- [ ] When the CodeRabbit app is installed, confirm an automatic review on a ready-for-review pull request targeting `dev` and record the result. [Validation](validation.md#manualservice-follow-up)

@@ -17,3 +17,5 @@ STRIDE-lite per boundary: for each surface (guidance worker, browser-native infe
 ## 4. Maintenance hook
 
 TM-003 makes the baseline threat model a prerequisite for AI-surface implementation and makes subsequent threat-model updates a merge condition — the same governance pattern as GR-006/AE-005, referenced from those requirements' review checklists.
+
+The sibling AI-surface proposals accepted alongside this change already carry the threat-model row required by TM-003. They are `ai-guardrail-evals`, `on-device-guidance`, `local-npc-conversation`, `expedition-debrief-judge`, and `verified-puzzle-pipeline`. The baseline inventory in TM-001 covers their surfaces.

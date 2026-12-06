@@ -220,3 +220,29 @@ The v31 shell adds **Lanterns of Florence**, a 54.95-second loop mastered from t
 - Chromium verified no film request on the title without an action, first-run playback, the visible **Begin Exploring** action at desktop and 390 × 844, and the transcript and keyboard focus handoff to the mirror. The background-music output stayed silent while the opening played and returned on entry to the workshop. Axe reported no violations in the opened orientation. A replay under reduced motion began paused, closed back to its launch button, and left the legacy chronicle unchanged. Continue skipped the film and entered the saved Piazza.
 - On a controlled Chromium page, a first offline launch showed the decoded cached poster and opening transcript when the film failed. WebKit verified playing, skipping, reduced motion, replay focus, normal resume, and the same media fallback with an isolated failed MP4 request. Playwright’s headless WebKit returned an internal navigation error when attempting a cold offline reload. Physical iPhone Home Screen and VoiceOver playback still need device confirmation.
 - Rollback uses a new shell revision with the prior orientation UI and without the prologue launch controls. The orientation preference and existing chronicle key continue to work under the previous UI.
+
+### Cinematic request bypass · TH-006 and TH-007, 6 December 2026
+
+- The v35 routing test verified that the three MP4s and Florence captions bypass the fetch handler at both the origin root and a project path. The Florence still and a similar URL outside the cinematic directory still use the cache handler.
+- Chromium advanced playback in the Florence opening and replay, and in the Rome arrival and earned debrief. The Florence replay ran under an active worker and preserved the returning chronicle. The cold Florence offline check and both Rome offline checks exposed their stills and transcripts and left the workshop, trial, and earned cart usable.
+- Inspected the Florence and Rome arrival players at desktop and 390 CSS pixels. Both showed the player and transcript controls. The 79 browser tests and the nine standalone accessibility checks passed.
+- On the affected iPhone, the v35 game requested the MP4 directly and received valid `206` responses but still switched to the transcript. The standalone player and the temporary in-game diagnostic with a fresh video element both played on that phone. The audio-isolated diagnostic with the original element still failed. To roll back the fetch change, remove the exception in a fresh shell revision and preserve the save key.
+
+### Fresh Florence player · TH-007, 6 December 2026
+
+- Under the v36 worker on the HTTPS preview, desktop WebKit advanced the fresh Florence player and loaded both English cues from the existing caption file. Chromium verified that the workshop score starts on Begin Exploring, reduced-motion replay constructs a new paused player, chronicle data is preserved, and a cold offline launch shows the still and transcript.
+- Inspected the playing Florence dialog at desktop and 390 CSS pixels. Its playback and workshop entry controls remained visible. The maintainer confirmed that the v36 game plays on the affected iPhone. Seeking, caption display, and offline fallback are separate device checks.
+- A rollback can restore the prior opening player and soundtrack trigger in a new shell revision while retaining the save key and network bypass.
+
+### Florence replay and audio review follow-up · TH-007, 6 December 2026
+
+- The v37 replay regression verifies mute, volume, and English captions survive reopening, including an intermediate replay closed before playback. The fresh-player startup sequence remains in use.
+- Chromium and WebKit kept the current film playing with the still and failure status hidden after a delayed request failed on the retired player. The offline checks independently confirmed that failure on the current player still exposes its still and transcript.
+- On the v37 HTTPS preview, desktop WebKit played a muted, captioned replay. After initial activation expired, Escape entered the workshop with no audio context and showed Play music. Enter on the mirror created a running context and changed the control to Mute music.
+- The desktop and 390 CSS pixel screenshots both showed playback controls, Begin Exploring, and the transcript disclosure. The maintainer confirmed the v37 preview works on the affected iPhone. If a rollback is needed, ship the prior player behavior as a new shell revision while retaining the save key and network bypass.
+
+### Playable level documentation, 6 December 2026
+
+- [PR #28](https://github.com/djm81/ancient-secrets/pull/28) updates the [player level guide](../../../README.md#the-codex-rationum), [maintainer checklist](../../../docs/MAINTAINER_GUIDE.md#check-the-playable-levels), [project status](../../../docs/VALUE_PROPOSITION.md#implementation-status), and [implementation order](../../IMPLEMENTATION_ORDER.md).
+- Compared the playable routes, station names, and art pack sizes with `CODEX_ACTS` and `ERAS`. Verified that any two Act I folios unlock Rome and one folio leaves it locked.
+- Checked 57 local links and anchors. All 80 unit tests and seven targeted browser tests passed. The browser run covered the Florence opening, Babylon and Egypt trials, Rome's unlock and film reward, and the act illustration controls.

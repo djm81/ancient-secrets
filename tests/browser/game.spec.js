@@ -651,13 +651,19 @@ test('@a11y Florence opening film sets the premise and a new player can skip int
   });
   await page.goto('/maestros-secret.html');
   expect(requests).toHaveLength(0);
+  await expect(page.locator('#opening-film video')).toHaveCount(0);
   await expect(page.getByText(/Leonardo has sent for you/)).toBeVisible();
   await page.getByRole('button', { name: 'Begin the Adventure' }).click();
   const orientation = page.getByRole('dialog', { name: 'A Summons to Florence' });
   const film = orientation.locator('video');
   await expect(film).toBeVisible();
   await expect.poll(() => film.evaluate(video => video.currentTime)).toBeGreaterThan(0.1);
-  expect(await page.evaluate(() => window.__gameAudioOutput.gain.value)).toBe(0);
+  expect(await page.evaluate(() => window.__gameAudioOutput)).toBeNull();
+  const captions = film.locator('track[kind="captions"][srclang="en"]');
+  await expect(captions).toHaveAttribute('src', /opening\.vtt$/);
+  await captions.evaluate(track => { track.track.mode = 'hidden'; });
+  await expect.poll(() => captions.evaluate(track => Array.from(track.track.cues ?? [], cue => cue.text)))
+    .toContain('[A distant bell tolls. Lute music begins.]');
   await expect(page.getByRole('button', { name: 'Begin Exploring' })).toBeVisible();
   await page.screenshot({ animations: 'disabled', path: testInfo.outputPath('florence-opening-desktop.png') });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -671,13 +677,16 @@ test('@a11y Florence opening film sets the premise and a new player can skip int
   await expect(orientation).not.toBeVisible();
   const stopped = await page.locator('#firststeps video').evaluate(video => video.paused);
   expect(stopped).toBe(true);
-  expect(await page.evaluate(() => window.__gameAudioOutput.gain.value)).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.__gameAudioOutput?.gain.value)).toBe(1);
   await expect(page.locator('[data-hs="mirror"]')).toBeFocused();
 });
 
 test('Florence opening film replay honors reduced motion and leaves a returning player’s save intact', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await setChronicle(page, { scene: 'piazza', inv: ['bread'], selected: 'bread', flags: { ...baseFlags, breadTaken: true }, secrets });
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  await page.reload();
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
   const saveBefore = await page.evaluate(key => localStorage.getItem(key), LEGACY_SAVE_KEY);
   const replay = page.getByRole('button', { name: 'Watch Opening Film' });
   await replay.click();
@@ -687,11 +696,20 @@ test('Florence opening film replay honors reduced motion and leaves a returning 
   await expect(film).toBeVisible();
   await expect(film).toHaveAttribute('src', /opening\.mp4$/);
   expect(await film.evaluate(video => [video.paused, video.currentTime])).toEqual([true, 0]);
-  await film.evaluate(video => video.play());
+  await expect(film.locator('track')).toHaveCount(0);
+  await film.evaluate(video => {
+    video.dataset.previousPlayer = 'true';
+    return video.play();
+  });
   await expect.poll(() => film.evaluate(video => video.currentTime)).toBeGreaterThan(0.1);
   await page.keyboard.press('Escape');
   await expect(replay).toBeFocused();
   await expect(opening).not.toBeVisible();
+  await replay.click();
+  await expect(film).not.toHaveAttribute('data-previous-player', 'true');
+  await expect(film.locator('track')).toHaveCount(0);
+  expect(await film.evaluate(video => [video.paused, video.currentTime])).toEqual([true, 0]);
+  await page.keyboard.press('Escape');
   expect(await page.evaluate(key => localStorage.getItem(key), LEGACY_SAVE_KEY)).toBe(saveBefore);
   expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBeNull();
   await page.reload();
@@ -703,6 +721,86 @@ test('Florence opening film replay honors reduced motion and leaves a returning 
   await expect(page.locator('#scenename')).toContainText('Piazza');
   await expect(page.getByRole('dialog', { name: 'A Summons to Florence' })).toHaveCount(0);
   expect(pendingMovie).toHaveLength(0);
+});
+
+test('Florence review: replay keeps mute, volume and captions even after an unplayed replay', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/maestros-secret.html');
+  const replay = page.getByRole('button', { name: 'Watch Opening Film' });
+  const back = page.getByRole('button', { name: 'Back to Title' });
+  const film = page.locator('#opening-film video');
+  const captions = film.locator('track[kind="captions"]');
+
+  await replay.click();
+  await film.evaluate(video => video.play());
+  await expect(captions).toHaveCount(1);
+  await film.evaluate(video => {
+    video.muted = true;
+    video.volume = 0.25;
+    video.textTracks[0].mode = 'showing';
+  });
+  await back.click();
+
+  await replay.click();
+  await expect(film.locator('track')).toHaveCount(0);
+  await back.click();
+  await replay.click();
+  expect.soft(await film.evaluate(video => ({ muted: video.muted, volume: video.volume })))
+    .toEqual({ muted: true, volume: 0.25 });
+  await film.evaluate(video => video.play());
+  await expect(captions).toHaveCount(1);
+  expect(await captions.evaluate(track => track.track.mode)).toBe('showing');
+});
+
+test('Florence review: a retired film request cannot show the current player’s fallback', async ({ page }) => {
+  let retiredRequest;
+  await page.route('**/assets/cinematics/florence/opening.mp4', route => {
+    if (retiredRequest) return route.continue();
+    retiredRequest = route;
+  });
+  await page.goto('/maestros-secret.html');
+  const replay = page.getByRole('button', { name: 'Watch Opening Film' });
+  const film = page.locator('#opening-film video');
+  await replay.click();
+  await expect.poll(() => Boolean(retiredRequest)).toBe(true);
+  const retiredPlayer = await film.elementHandle();
+  await retiredPlayer.evaluate(video => {
+    video.addEventListener('error', () => { video.dataset.failed = 'true'; }, { once: true });
+  });
+
+  await page.getByRole('button', { name: 'Back to Title' }).click();
+  await replay.click();
+  await expect.poll(() => film.evaluate(video => video.currentTime)).toBeGreaterThan(0.1);
+  await retiredRequest.abort('failed');
+  await expect.poll(() => retiredPlayer.evaluate(video => video.dataset.failed)).toBe('true');
+
+  await expect(page.locator('#opening-film [role="status"]')).toBeHidden();
+  await expect(page.locator('#opening-film img')).toBeHidden();
+  await expect(page.locator('#opening-film .film-transcript')).not.toHaveAttribute('open', '');
+});
+
+test('Florence review: Escape defers first-run music to the next activating key', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__openingAudioContexts = 0;
+    const NativeAudioContext = window.AudioContext || window.webkitAudioContext;
+    window.AudioContext = class extends NativeAudioContext {
+      constructor(...args) {
+        super(...args);
+        window.__openingAudioContexts += 1;
+      }
+    };
+  });
+  await page.goto('/maestros-secret.html');
+  await page.getByRole('button', { name: 'Begin the Adventure' }).click();
+  await expect(page.getByRole('dialog', { name: 'A Summons to Florence' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-hs="mirror"]')).toBeFocused();
+  expect(await page.evaluate(() => window.__openingAudioContexts)).toBe(0);
+  await expect(page.getByRole('button', { name: 'Play music' })).toBeVisible();
+
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Mute music' })).toBeVisible();
+  expect(await page.evaluate(() => window.__openingAudioContexts)).toBe(1);
 });
 
 test('Florence opening film falls back to the transcript during a first offline launch', async ({ page, context }) => {
@@ -921,6 +1019,8 @@ test('MA-001: direct-tap music sources are scheduled before an iOS resume promis
   });
   await page.goto('/maestros-secret.html');
   await page.getByRole('button', { name: 'Begin the Adventure' }).click();
+  expect(await page.evaluate(() => window.__directTapAudio.resumes)).toBe(0);
+  await page.getByRole('button', { name: 'Begin Exploring' }).click();
 
   await expect.poll(() => page.evaluate(() => window.__directTapAudio.resumes)).toBeGreaterThan(0);
   await expect.poll(() => page.evaluate(() => window.__directTapAudio.oscillatorStarts)).toBeGreaterThan(0);
@@ -951,6 +1051,7 @@ test('MA-001: a suspended context keeps one scheduler chain when its resume comp
   });
   await page.goto('/maestros-secret.html');
   await page.getByRole('button', { name: 'Begin the Adventure' }).click();
+  await page.getByRole('button', { name: 'Begin Exploring' }).click();
   await expect.poll(() => page.evaluate(() => window.__schedulerProbe.schedulerTimeouts)).toBe(1);
 
   await page.evaluate(() => window.__schedulerProbe.completeResume());

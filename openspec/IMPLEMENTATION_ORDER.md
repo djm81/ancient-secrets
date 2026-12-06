@@ -1,6 +1,6 @@
 # Planned implementation order
 
-Status as of 2 December 2026. The responsive layout and offline shell are implemented. The prior main release includes Babylon. Egypt and Athens are merged to `dev` and included in the promotion candidate. Four later eras remain planned. Follow the [expedition release evidence](changes/temporal-finops-expedition/validation.md), [offline validation](changes/installable-offline-web-app/validation.md), and [responsive validation](changes/responsive-investigative-surface/validation.md) before approving public promotion.
+Status as of 6 December 2026. The repository includes the Florence mystery, all three Act I stations, and Rome in Act II. The responsive layout and offline shell are implemented. Before promoting a release, check the [expedition release evidence](changes/temporal-finops-expedition/validation.md), [offline validation](changes/installable-offline-web-app/validation.md), and [responsive validation](changes/responsive-investigative-surface/validation.md). The [playable level guide](../README.md#the-codex-rationum) describes each station.
 
 ## 1. Playability foundations
 
@@ -10,7 +10,7 @@ Status as of 2 December 2026. The responsive layout and offline shell are implem
 ## 2. Story and game vertical slice
 
 3. `temporal-finops-expedition`, Wave A. Babylon establishes the investigation, debrief, save, and invention loop. The Wave A physical-device checks remain open.
-4. `temporal-finops-expedition`, Waves B–D. Egypt and Athens complete the authored Act I roster. Rome is the Wave B3 slice and opens after any two Act I folios. Champagne Fairs, Florence 1494, and The Age to Come remain planned.
+4. `temporal-finops-expedition`, Waves B to D. Egypt and Athens complete Act I. Rome is implemented in Wave B3 and opens after any two Act I folios. Champagne Fairs and Florence in 1494 remain planned for Act II. The Age to Come remains planned for Act III.
 
 ## 3. Optional AI and authoring enhancements
 

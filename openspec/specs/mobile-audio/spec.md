@@ -1,7 +1,9 @@
 # mobile-audio Specification
 
 ## Purpose
-TBD - created by archiving change mobile-audio-hardening. Update Purpose after archive.
+
+Player input activates Web Audio. The music control reports whether playback is starting, running, or muted. The game remains playable when the browser refuses audio.
+
 ## Requirements
 ### Requirement: MA-001 Web Audio is resumed from player activation before playback
 

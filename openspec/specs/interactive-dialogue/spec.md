@@ -1,7 +1,9 @@
 # interactive-dialogue Specification
 
 ## Purpose
-TBD - created by archiving change interactive-dialogue-branches. Update Purpose after archive.
+
+Authored choices in Brother Matteo's and the baker's dialogues determine which endings Leonardo offers. Chronicle migration preserves access to the dialogue choices and keeps the puzzles playable.
+
 ## Requirements
 ### Requirement: ID-001 Dialogue choices are deterministic and earned
 

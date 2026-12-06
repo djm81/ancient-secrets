@@ -1,7 +1,9 @@
 # dialogue-scene-art Specification
 
 ## Purpose
-TBD - created by archiving change interactive-dialogue-branches. Update Purpose after archive.
+
+Original, local illustrations accompany the dialogues with Brother Matteo, the baker, and Leonardo. Alternative text describes each scene. The foreground copy and choices remain readable and reachable on narrow displays.
+
 ## Requirements
 ### Requirement: DA-001 Dialogue art is original, local, and accessible
 

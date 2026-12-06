@@ -9,3 +9,5 @@
 ## Manual/service follow-up
 
 After CodeRabbit is installed for the GitHub repository, open or update a non-draft pull request targeting `dev` and confirm its review/check appears. PR #24 had green GitHub CI and an independent browser review on 2 December 2026. A hosted CodeRabbit review remained unverified. [Independent review evidence](https://github.com/djm81/ancient-secrets/pull/24#issuecomment-7343219617)
+
+On 6 December 2026, the latest merged pull requests targeting `dev` were [PR #23](https://github.com/djm81/ancient-secrets/pull/23) and [PR #24](https://github.com/djm81/ancient-secrets/pull/24). Their checks and discussion contain GitHub CI and maintainer evidence. Hosted CodeRabbit review remains unverified. The current [maintainer guide](../../../docs/MAINTAINER_GUIDE.md#verify-the-game) documents the local command. The spec's README requirement is still open.

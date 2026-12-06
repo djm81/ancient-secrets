@@ -9,6 +9,7 @@ const lifecycle = await readFile(new URL('../js/pwa-lifecycle.js', import.meta.u
 const eraContent = await readFile(new URL('../js/era-content.js', import.meta.url), 'utf8');
 const gameCore = await readFile(new URL('../js/game-core.js', import.meta.url), 'utf8');
 const expeditionCore = await readFile(new URL('../js/expedition-core.js', import.meta.url), 'utf8');
+const coreAssets = worker.match(/const CORE_ASSETS = \[([\s\S]*?)\];/)[1];
 
 function installWorker(addAll) {
   const handlers = new Map();
@@ -60,12 +61,11 @@ test('OGS-001 and OGS-002: the service worker precaches the local shell and excl
   for (const asset of [
     './maestros-secret.html', './index.html', './js/game-core.js?rev=v25', './js/expedition-core.js?rev=v25',
     './js/era-content.js?rev=v25', './js/guidance-client.js?rev=v32', './js/browser-storage.js?rev=v14',
-    './js/runtime-config.js?rev=v14', './js/era-packs.js?rev=v25', './js/pwa-lifecycle.js?rev=v34',
+    './js/runtime-config.js?rev=v14', './js/era-packs.js?rev=v25', './js/pwa-lifecycle.js?rev=v37',
     './js/codex-history.js?rev=v28', './js/codex-audio.js?rev=v31', './assets/fonts/fonts.css',
     './assets/icons/app-192.png', './assets/icons/app-512.png', './assets/audio/maestro.mp3?rev=v31'
   ]) assert.match(worker, new RegExp(asset.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 
-  const coreAssets = worker.match(/const CORE_ASSETS = \[([\s\S]*?)\];/)[1];
   assert.doesNotMatch(coreAssets, /assets\/(?:eras|era-packs)\//);
   assert.match(worker, /url\.pathname\.startsWith\(babylonArtPath\(\)\)/);
   assert.match(worker, /cache\.put\(request,response\.clone\(\)\)/);
@@ -80,7 +80,6 @@ test('OGS-001 and OGS-002: the service worker precaches the local shell and excl
 });
 
 test('OGS-001: the six Codex recordings fit the offline shell soundtrack budget', async () => {
-  const coreAssets = worker.match(/const CORE_ASSETS = \[([\s\S]*?)\];/)[1];
   const destinations = ['act-one', 'act-two', 'babylon', 'egypt', 'athens', 'rome'];
   const size = await Promise.all(destinations.map(async destination => {
     const path = `assets/audio/codex/${destination}.mp3`;
@@ -90,8 +89,43 @@ test('OGS-001: the six Codex recordings fit the offline shell soundtrack budget'
   assert.ok(size.reduce((total, bytes) => total + bytes, 0) <= 2_600_000);
 });
 
+test('TH-006 and TH-007: cinematic fetches bypass the service worker in both hosting scopes', async () => {
+  const paths = [
+    'assets/cinematics/florence/opening.mp4',
+    'assets/cinematics/florence/opening.vtt',
+    'assets/cinematics/rome/arrival.mp4',
+    'assets/cinematics/rome/debrief.mp4'
+  ];
+  for (const scope of ['https://example.test/', 'https://example.test/ancient-secrets/']) {
+    const handlers = new Map();
+    const cached = new Response('cached still');
+    vm.runInNewContext(worker, {
+      URL,
+      caches: { match: async () => cached },
+      self: {
+        registration: { scope },
+        location: { origin: 'https://example.test' },
+        addEventListener: (type, handler) => handlers.set(type, handler)
+      }
+    });
+    const checkFetch = path => {
+      let response;
+      handlers.get('fetch')({
+        request: new Request(new URL(path, scope), { headers: { Range: 'bytes=0-1' } }),
+        respondWith: work => { response = work; }
+      });
+      return response;
+    };
+    for (const path of paths) {
+      assert.equal(checkFetch(path), undefined, `browser must fetch ${new URL(path, scope)} directly`);
+    }
+    assert.equal(await checkFetch('assets/dialogue/baker-piazza.webp'), cached);
+    assert.equal(await checkFetch('archive/assets/cinematics/florence/opening.mp4'), cached);
+  }
+});
+
 test('Rome films stay outside the shell and illustration pack and fit their own size limit', async () => {
-  assert.doesNotMatch(worker, /assets\/cinematics\//);
+  assert.doesNotMatch(coreAssets, /assets\/cinematics\//);
   assert.doesNotMatch(eraContent, /assets\/cinematics\//);
   const files = ['arrival', 'debrief'];
   const sizes = await Promise.all(files.map(async file =>
@@ -101,14 +135,14 @@ test('Rome films stay outside the shell and illustration pack and fit their own 
 });
 
 test('Florence opening film does not add to the offline shell and fits its own size limit', async () => {
-  assert.doesNotMatch(worker, /assets\/cinematics\/florence\//);
+  assert.doesNotMatch(coreAssets, /assets\/cinematics\/florence\//);
   const { size } = await stat(new URL('../assets/cinematics/florence/opening.mp4', import.meta.url));
   assert.ok(size > 0 && size <= 4_000_000);
 });
 
 test('OGS-003 and PWA-002: the game registers a waiting worker and only exposes install UI when it is actionable', () => {
   assert.match(gamePage, /startOfflineAppLifecycle\(\)/);
-  assert.match(lifecycle, /register\(['"]\.\/service-worker\.js\?rev=v34['"]/);
+  assert.match(lifecycle, /register\(['"]\.\/service-worker\.js\?rev=v37['"]/);
   assert.match(lifecycle, /beforeinstallprompt/);
   assert.match(lifecycle, /SKIP_WAITING/);
   assert.match(gamePage, /id="installbtn"/);
@@ -119,8 +153,8 @@ test('OGS-003 and PWA-002: the game registers a waiting worker and only exposes 
 test('OGS-001 and OGS-003: a refreshed release uses matching revisioned local assets', () => {
   assert.match(gamePage, /\.\/js\/game-core\.js\?rev=v25/);
   assert.match(gamePage, /\.\/js\/era-content\.js\?rev=v25/);
-  assert.match(gamePage, /\.\/js\/pwa-lifecycle\.js\?rev=v34/);
-  assert.match(lifecycle, /\.\/service-worker\.js\?rev=v34/);
+  assert.match(gamePage, /\.\/js\/pwa-lifecycle\.js\?rev=v37/);
+  assert.match(lifecycle, /\.\/service-worker\.js\?rev=v37/);
   assert.match(gameCore, /\.\/expedition-core\.js\?rev=v25/);
   assert.match(expeditionCore, /\.\/era-content\.js\?rev=v25/);
   assert.match(eraContent, /grain-tablets\.jpg\?rev=v8/);
@@ -135,7 +169,7 @@ test('OGS-001: offline navigation fallback uses only the active release cache', 
     URL,
     caches: {
       open: async name => {
-        assert.equal(name, 'maestros-secret-shell-v34');
+        assert.equal(name, 'maestros-secret-shell-v37');
         return { match: async (request, options) => {
           matches.push({ request: String(request), options });
           return request === 'https://example.test/ancient-secrets/maestros-secret.html'
@@ -154,7 +188,7 @@ test('OGS-001: offline navigation fallback uses only the active release cache', 
   });
 
   handlers.get('fetch')({
-    request: { method: 'GET', mode: 'navigate', url: 'https://example.test/ancient-secrets/maestros-secret.html?release=v34' },
+    request: { method: 'GET', mode: 'navigate', url: 'https://example.test/ancient-secrets/maestros-secret.html?release=v37' },
     respondWith: work => { responseWork = work; }
   });
   const response = await responseWork;
@@ -173,7 +207,7 @@ test('OGS-001: Babylon artwork enters only the active release cache after its fi
     URL,
     caches: {
       open: async name => {
-        assert.equal(name, 'maestros-secret-shell-v34');
+        assert.equal(name, 'maestros-secret-shell-v37');
         return {
           match: async () => undefined,
           put: async (request, response) => { cached.push({ request: String(request), text: await response.text() }); }

@@ -185,3 +185,28 @@ The new-game opening SHALL use a fictional summons, a Florentine cloth merchant'
 - **GIVEN** the title has a saved chronicle
 - **WHEN** the player watches the opening from the title or chooses Continue Chronicle
 - **THEN** title replay returns to its launch control without modifying the save, and Continue resumes the saved scene directly without requesting the movie
+
+#### Scenario: An active offline shell allows native cinematic streaming
+
+- **GIVEN** the game is controlled by its service worker at the origin root or at a project path
+- **WHEN** the browser requests a Florence or Rome cinematic file or its caption track
+- **THEN** the service worker SHALL leave the request to the browser so the server can satisfy media byte ranges
+- **AND THEN** the cached still and transcript SHALL remain available if playback fails
+
+#### Scenario: Florence starts playback with a fresh native player
+
+- **GIVEN** a player opens the Florence prologue or replays it from the title
+- **WHEN** the dialog opens
+- **THEN** the game SHALL create a fresh inline player and defer starting game audio while the film opens
+- **AND THEN** the English captions SHALL be available during playback, and reduced motion SHALL leave playback under the player's control
+
+#### Scenario: Florence replay keeps player preferences and isolates retired requests
+
+- **GIVEN** a player adjusts mute, volume, or English captions and reopens the Florence film
+- **THEN** the fresh player SHALL retain those choices within the current page
+- **AND THEN** a failure from the retired player SHALL leave the current player and its playback status alone
+
+#### Scenario: Escape leaves the workshop ready for the next audio activation
+
+- **GIVEN** a player dismisses the first-run film with Escape
+- **THEN** the game SHALL let the player enter the workshop and start the score on the next activating interaction

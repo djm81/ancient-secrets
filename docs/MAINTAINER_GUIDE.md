@@ -55,4 +55,6 @@ The v33 shell adds the Florence opening film to first-run orientation. Serve its
 
 The v34 shell refreshes the root entry page and caches its workshop still. Check the play link, engineering links, and displayed station roster at desktop and phone widths. Keep the listed stations aligned with the current Codex menu. A rollback can restore the earlier landing content with a new shell revision while retaining the same save key.
 
+The v35 shell lets the browser request cinematics and captions directly from Pages, including when a service worker controls the game. Use **Restart with new version** if prompted, then reload once so v35 controls the page. On iPhone Safari, use **Watch Opening Film**, confirm playback and seeking, and check the English captions. On a fresh visit after the shell has cached, turn off the network before opening the film and verify the still and transcript. To roll back the bypass, remove the cinematic exception and publish a new shell revision with the same save key.
+
 Rome uses save version 7 with its own `maestros-secret:chronicle:v7` key; readers also accept v6, v5, and the original legacy key. After version 7 is published, use a forward fix to hide a problematic expedition while retaining the version 7 save reader and stored progress. Increment the app-shell revision so installed clients get the fix through the restart prompt.

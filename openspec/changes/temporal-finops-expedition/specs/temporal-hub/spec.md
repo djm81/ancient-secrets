@@ -185,3 +185,10 @@ The new-game opening SHALL use a fictional summons, a Florentine cloth merchant'
 - **GIVEN** the title has a saved chronicle
 - **WHEN** the player watches the opening from the title or chooses Continue Chronicle
 - **THEN** title replay returns to its launch control without modifying the save, and Continue resumes the saved scene directly without requesting the movie
+
+#### Scenario: An active offline shell allows native cinematic streaming
+
+- **GIVEN** the game is controlled by its service worker at the origin root or at a project path
+- **WHEN** the browser requests a Florence or Rome cinematic file or its caption track
+- **THEN** the service worker SHALL leave the request to the browser so the server can satisfy media byte ranges
+- **AND THEN** the cached still and transcript SHALL remain available if playback fails

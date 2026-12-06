@@ -62,3 +62,8 @@ Ordering follows the repository discipline: spec → tests → failing evidence 
 ## Florence opening film
 
 - [x] Author the prologue and verify the first-run handoff, replay, reduced motion, offline fallback, and fresh and resumed chronicle behavior.
+
+## Cinematic delivery on Safari
+
+- [x] Bypass the service worker for films and captions, bump the shell, and verify playback and offline fallback for Florence and Rome.
+- [ ] Verify opening playback, seeking, and offline fallback on a physical iPhone after shell v35 controls the page.

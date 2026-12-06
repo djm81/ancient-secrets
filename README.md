@@ -10,7 +10,7 @@ Florence, 1503. Leonardo da Vinci sends for you to help with a study that spans 
 
 ## A mystery in Florence
 
-The opening film introduces Leonardo’s summons through a cloth merchant’s question about cost and value. Watch it on your first adventure or replay it from the title. **Begin Exploring** lets you go straight to the workshop, and the transcript is available offline.
+The opening film introduces Leonardo’s summons through a cloth merchant’s question about cost and value. Watch it on your first adventure or replay it from the title. **Begin Exploring** lets you go straight to the workshop, and a still and transcript are available offline. The film streams on demand.
 
 Examine hotspots, collect useful objects, and decipher the clues they leave behind. Your route can change when you begin another chronicle. Optional curiosities are tucked into the city, and the conversations you have along the way shape the finale.
 

@@ -275,3 +275,11 @@ Green at 00:42 CET. The hardened cold-offline regression passed once the guidanc
 Red at 00:50 CET. The three Chromium scenarios reached the title or first-time orientation and failed on the missing summons, replay launcher, and offline film status. The Node budget test failed on the missing MP4 and strict OpenSpec validation passed.
 
 Green at 01:02 CET. All 79 Chromium browser scenarios passed in the serial run, including the three Florence prologue checks. All 79 unit tests, `npm run check`, `git diff --check`, and strict validation of the expedition, responsive, and offline changes passed. WebKit passed playback and replay after closing the preview explicitly restored focus to its launcher. A separate WebKit smoke test confirmed the missing-MP4 fallback. See [validation](validation.md#florence-opening-film--th-007-5-december-2026) for the cold offline limitation and the save-safe rollback.
+
+### Cinematic request bypass · TH-006 and TH-007
+
+6 December 2026, 20:40 CET. Before editing the service worker, run `node --test --test-name-pattern='cinematic fetches' tests/offline-shell.test.js`. The current worker is expected to call `respondWith` for a film in the GitHub Pages scope. The passing condition is that films and captions bypass the worker at both root and project scopes, while a non-cinematic asset still uses the cache handler.
+
+Red at 20:40 CET. The regression failed because `respondWith` received a pending promise for the Florence MP4 at the root scope.
+
+Green at 20:42 CET. The regression passed at both scopes with the early return in place. `npm run check`, `npm test` (80), `npm run test:browser -- --workers=1` (79), `npm run test:a11y -- --workers=1` (9), strict OpenSpec validation of this change, and `git diff --check` passed.

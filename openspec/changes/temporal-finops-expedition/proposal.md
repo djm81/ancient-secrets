@@ -82,3 +82,7 @@ Add an optional arrival film to the Rome investigation and an earned film to its
 ## Florence opening film
 
 Introduce the base adventure with an optional prologue set in Florence in 1503. Leonardo's fictional summons gives his apprentice a reason to travel. A cloth merchant's account introduces the difference between what work costs and what it is worth, and hints at a study that spans cities and centuries. The backwards-written note and the question of Leonardo's whereabouts lead into the existing first puzzle. The prologue gives away neither its solution nor the post-victory reveal.
+
+## Cinematic delivery on Safari
+
+The deployed opening film can play as a direct MP4 on the affected iPhone, while the embedded player reaches its transcript fallback. Let the browser request the existing same-origin cinematic files directly so it can negotiate byte ranges with GitHub Pages. Keep the offline stills and transcripts available.

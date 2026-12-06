@@ -678,6 +678,9 @@ test('@a11y Florence opening film sets the premise and a new player can skip int
 test('Florence opening film replay honors reduced motion and leaves a returning player’s save intact', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await setChronicle(page, { scene: 'piazza', inv: ['bread'], selected: 'bread', flags: { ...baseFlags, breadTaken: true }, secrets });
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  await page.reload();
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
   const saveBefore = await page.evaluate(key => localStorage.getItem(key), LEGACY_SAVE_KEY);
   const replay = page.getByRole('button', { name: 'Watch Opening Film' });
   await replay.click();

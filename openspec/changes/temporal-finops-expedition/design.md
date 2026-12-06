@@ -184,3 +184,5 @@ Return from the service worker fetch handler before calling `respondWith` for an
 ## Create the Florence player when the film opens
 
 Create a native inline video element on every opening and replay, after making the dialog visible. Leave game audio inactive on the launch gesture and defer the first-run score until Begin Exploring. Use the existing cached still as the player background and fallback. Attach the English captions once playback starts so the video can open with the same minimal settings that played on the affected iPhone. The Rome player and existing chronicle format stay unchanged.
+
+Keep the viewer's mute, volume, and caption selection when replacing the Florence player within the page. Only the current player can activate the still and transcript fallback. Begin Exploring can start the score immediately. Escape requests the score for the next activating game input so WebKit does not leave audio waiting on a non-activating key.

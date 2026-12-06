@@ -68,3 +68,6 @@ Ordering follows the repository discipline: spec → tests → failing evidence 
 - [x] Bypass the service worker for films and captions, bump the shell, and verify playback and offline fallback for Florence and Rome.
 - [x] Create a fresh Florence player per opening, defer game audio and caption attachment, and verify captions, replay, and offline fallback.
 - [ ] Verify the integrated Florence player, seeking, captions, and offline fallback on a physical iPhone after shell v36 controls the page.
+
+- [x] Preserve Florence replay preferences, isolate fallback to the current player, and defer Escape's audio handoff to the next activating gesture. Verify the three regressions and ship a new shell revision.
+- [ ] Verify the v37 follow-up on the affected iPhone.

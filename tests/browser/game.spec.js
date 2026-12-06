@@ -723,6 +723,86 @@ test('Florence opening film replay honors reduced motion and leaves a returning 
   expect(pendingMovie).toHaveLength(0);
 });
 
+test('Florence review: replay keeps mute, volume and captions even after an unplayed replay', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/maestros-secret.html');
+  const replay = page.getByRole('button', { name: 'Watch Opening Film' });
+  const back = page.getByRole('button', { name: 'Back to Title' });
+  const film = page.locator('#opening-film video');
+  const captions = film.locator('track[kind="captions"]');
+
+  await replay.click();
+  await film.evaluate(video => video.play());
+  await expect(captions).toHaveCount(1);
+  await film.evaluate(video => {
+    video.muted = true;
+    video.volume = 0.25;
+    video.textTracks[0].mode = 'showing';
+  });
+  await back.click();
+
+  await replay.click();
+  await expect(film.locator('track')).toHaveCount(0);
+  await back.click();
+  await replay.click();
+  expect.soft(await film.evaluate(video => ({ muted: video.muted, volume: video.volume })))
+    .toEqual({ muted: true, volume: 0.25 });
+  await film.evaluate(video => video.play());
+  await expect(captions).toHaveCount(1);
+  expect(await captions.evaluate(track => track.track.mode)).toBe('showing');
+});
+
+test('Florence review: a retired film request cannot show the current player’s fallback', async ({ page }) => {
+  let retiredRequest;
+  await page.route('**/assets/cinematics/florence/opening.mp4', route => {
+    if (retiredRequest) return route.continue();
+    retiredRequest = route;
+  });
+  await page.goto('/maestros-secret.html');
+  const replay = page.getByRole('button', { name: 'Watch Opening Film' });
+  const film = page.locator('#opening-film video');
+  await replay.click();
+  await expect.poll(() => Boolean(retiredRequest)).toBe(true);
+  const retiredPlayer = await film.elementHandle();
+  await retiredPlayer.evaluate(video => {
+    video.addEventListener('error', () => { video.dataset.failed = 'true'; }, { once: true });
+  });
+
+  await page.getByRole('button', { name: 'Back to Title' }).click();
+  await replay.click();
+  await expect.poll(() => film.evaluate(video => video.currentTime)).toBeGreaterThan(0.1);
+  await retiredRequest.abort('failed');
+  await expect.poll(() => retiredPlayer.evaluate(video => video.dataset.failed)).toBe('true');
+
+  await expect(page.locator('#opening-film [role="status"]')).toBeHidden();
+  await expect(page.locator('#opening-film img')).toBeHidden();
+  await expect(page.locator('#opening-film .film-transcript')).not.toHaveAttribute('open', '');
+});
+
+test('Florence review: Escape defers first-run music to the next activating key', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__openingAudioContexts = 0;
+    const NativeAudioContext = window.AudioContext || window.webkitAudioContext;
+    window.AudioContext = class extends NativeAudioContext {
+      constructor(...args) {
+        super(...args);
+        window.__openingAudioContexts += 1;
+      }
+    };
+  });
+  await page.goto('/maestros-secret.html');
+  await page.getByRole('button', { name: 'Begin the Adventure' }).click();
+  await expect(page.getByRole('dialog', { name: 'A Summons to Florence' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-hs="mirror"]')).toBeFocused();
+  expect(await page.evaluate(() => window.__openingAudioContexts)).toBe(0);
+  await expect(page.getByRole('button', { name: 'Play music' })).toBeVisible();
+
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Mute music' })).toBeVisible();
+  expect(await page.evaluate(() => window.__openingAudioContexts)).toBe(1);
+});
+
 test('Florence opening film falls back to the transcript during a first offline launch', async ({ page, context }) => {
   await page.goto('/maestros-secret.html');
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));

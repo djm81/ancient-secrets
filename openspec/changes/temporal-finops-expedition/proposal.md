@@ -85,4 +85,4 @@ Introduce the base adventure with an optional prologue set in Florence in 1503. 
 
 ## Cinematic delivery on Safari
 
-The deployed opening film can play as a direct MP4 on the affected iPhone, while the embedded player reaches its transcript fallback. Let the browser request the existing same-origin cinematic files directly so it can negotiate byte ranges with GitHub Pages. Create the Florence player when the dialog opens, using the same film and caption file. Keep the offline stills and transcripts available.
+The deployed opening film can play as a direct MP4 on the affected iPhone, while the embedded player reaches its transcript fallback. Let the browser request the existing same-origin cinematic files directly so it can negotiate byte ranges with GitHub Pages. Create the Florence player when the dialog opens, using the same film and caption file. Keep the offline stills and transcripts available. Preserve native per-page playback settings across replays and isolate the score handoff and fallback from the retired player.

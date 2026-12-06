@@ -293,3 +293,11 @@ Red at 21:03 CET. Two Chromium cases failed on premature creation of the video e
 The focused run passed all six checks. The first full run exposed two MA-001 tests that expected the score to start during the film. Both checks now exercise Begin Exploring, and the direct-tap check also verifies there is no earlier audio resume.
 
 Green at 21:07 CET. The final serial run passed all 79 browser tests and all nine standalone accessibility checks. The 80 unit tests, syntax checks, strict OpenSpec validation, and whitespace check passed. Desktop WebKit played the v36 HTTPS preview with both English captions available under the active worker.
+
+### Florence replay and audio review follow-up · TH-007
+
+6 December 2026, 21:22 CET. Run `npm run test:browser -- tests/browser/game.spec.js --grep 'Florence review' --workers=1` before editing the runtime. The current head should reset muted replay to full volume, show failure UI after the retired request fails, and initialize game audio on Escape.
+
+Red at 21:28 CET. All three cases failed. Replay returned `muted: false`, `volume: 1`, and captions `disabled`. A retired player caused the current failure status to become visible. Escape created one audio context where zero were expected.
+
+Green at 21:31 CET. The final focused run passed 15 scenarios, including all three regressions. The full run passed 82 browser tests and nine standalone accessibility checks. The 80 unit tests, syntax, strict OpenSpec, and whitespace checks passed. Desktop WebKit on the v37 preview preserved replay settings and started the score on Enter after Escape.

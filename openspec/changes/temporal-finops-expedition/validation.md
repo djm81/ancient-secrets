@@ -231,5 +231,12 @@ The v31 shell adds **Lanterns of Florence**, a 54.95-second loop mastered from t
 ### Fresh Florence player · TH-007, 6 December 2026
 
 - Under the v36 worker on the HTTPS preview, desktop WebKit advanced the fresh Florence player and loaded both English cues from the existing caption file. Chromium verified that the workshop score starts on Begin Exploring, reduced-motion replay constructs a new paused player, chronicle data is preserved, and a cold offline launch shows the still and transcript.
-- Inspected the playing Florence dialog at desktop and 390 CSS pixels. Its playback and workshop entry controls remained visible. The exact v36 build still needs an iPhone check for playback, seeking, captions, and offline fallback. The successful diagnostic already confirms the fresh-player startup path on the affected phone.
+- Inspected the playing Florence dialog at desktop and 390 CSS pixels. Its playback and workshop entry controls remained visible. The maintainer confirmed that the v36 game plays on the affected iPhone. Seeking, caption display, and offline fallback are separate device checks.
 - A rollback can restore the prior opening player and soundtrack trigger in a new shell revision while retaining the save key and network bypass.
+
+### Florence replay and audio review follow-up · TH-007, 6 December 2026
+
+- The v37 replay regression verifies mute, volume, and English captions survive reopening, including an intermediate replay closed before playback. The fresh-player startup sequence remains in use.
+- Chromium and WebKit kept the current film playing with the still and failure status hidden after a delayed request failed on the retired player. The offline checks independently confirmed that failure on the current player still exposes its still and transcript.
+- On the v37 HTTPS preview, desktop WebKit played a muted, captioned replay. After initial activation expired, Escape entered the workshop with no audio context and showed Play music. Enter on the mirror created a running context and changed the control to Mute music.
+- The desktop and 390 CSS pixel screenshots both showed playback controls, Begin Exploring, and the transcript disclosure. The v37 build is available for physical iPhone verification. If a rollback is needed, ship the prior player behavior as a new shell revision while retaining the save key and network bypass.

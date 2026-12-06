@@ -20,9 +20,21 @@ openspec validate installable-offline-web-app --strict
 ruby scripts/check-coderabbit-config.rb
 ```
 
-Use the recorded scenarios for [Florence controls and viewport coverage](../openspec/changes/responsive-investigative-surface/validation.md), [offline launch and save recovery](../openspec/changes/installable-offline-web-app/validation.md), and [Babylon, Egypt, Athens, and Rome](../openspec/changes/temporal-finops-expedition/validation.md). The [roadmap](../openspec/IMPLEMENTATION_ORDER.md) links each release prerequisite to its evidence.
+Use the recorded scenarios for [Florence controls and viewport coverage](../openspec/changes/responsive-investigative-surface/validation.md), [offline launch and save recovery](../openspec/changes/installable-offline-web-app/validation.md), and [expedition validation](../openspec/changes/temporal-finops-expedition/validation.md). The [implementation order](../openspec/IMPLEMENTATION_ORDER.md) links each release prerequisite to its evidence.
 
 The [CodeRabbit policy](../.coderabbit.yaml) applies to ready-for-review pull requests into `dev` and `main` when the GitHub App is installed. GitHub CI and the recorded manual checks are separate gates.
+
+### Check the playable levels
+
+| Level | Release check |
+| --- | --- |
+| Florence mystery | Open the film on a first run and replay it from the title. Enter the workshop with **Begin Exploring**. Finish the mystery and confirm **Enter the Codex Rationum** opens the timeline. |
+| Act I · Babylon | Reconcile the grain delivery and silver charge. Record Leonardo's debrief and confirm the anemometer appears. |
+| Act I · Egypt | Use the flood record to forecast the harvest and budget a reserve. Record the debrief and confirm the aerial screw appears. |
+| Act I · Athens | Allocate tribute, assign a citizen pledge, and calculate the cost per ship. Record the debrief and confirm the ornithopter appears. |
+| Act II · Rome | Confirm Act II stays locked with one Act I folio and opens with two. Finish the contract comparison and toll audit. Record Leonardo's debrief and confirm the cart alcove and earned film appear. |
+
+Check the roster on the Pages landing page against the Occhio del Tempo timeline. Keep Champagne Fairs, Florence in 1494, and The Age to Come in the planned roster. [Player-facing level guide](../README.md#the-codex-rationum)
 
 ## Optional AI guidance
 
@@ -41,7 +53,9 @@ GitHub Pages uses **Settings → Pages → Source → GitHub Actions**. The [Pag
 
 Before approving a promotion, check the [expedition release evidence](../openspec/changes/temporal-finops-expedition/validation.md) and the [offline release evidence](../openspec/changes/installable-offline-web-app/validation.md). After deployment, open the public [home page](https://djm81.github.io/ancient-secrets/) and launch the game in a fresh browser session. Check an existing chronicle and confirm that the update waits for **Restart with new version**.
 
-For an update rehearsal, load the previous release with cacheable HTML and save progress. Serve the candidate at the same origin. Accept **Restart with new version**, then reopen offline and confirm the candidate loads the save. The worker installs the landing and game pages with `cache: 'reload'` so it receives the latest HTML. Keep the shell cache, lifecycle import, and worker URL revisions in sync (act timeline v25). Each act page offers one browser cache action. Act I caches nine illustrations for Babylon, Egypt, and Athens (1,067,531 bytes). Act II caches three Rome illustrations (376,330 bytes). Keep optional artwork outside CORE_ASSETS. Verify a v6 saved Act I folio migrates without changing the old key, then finish Rome offline and reopen the saved cart.
+For an update rehearsal, load the previous release with cacheable HTML and save progress. Serve the candidate at the same origin. Accept **Restart with new version**, then reopen offline and confirm the candidate loads the save. The worker installs the landing and game pages with `cache: 'reload'` so it receives the latest HTML. Keep the shell cache, lifecycle import, and worker URL revisions in sync. Verify a v6 save with an Act I folio migrates while the original key is retained. Finish Rome offline and reopen the saved cart.
+
+**Cache Act I illustrations in this browser** caches nine illustrations for Babylon, Egypt, and Athens, totaling 1,067,531 bytes. **Cache Act II illustrations in this browser** caches three Rome illustrations, totaling 376,330 bytes. Keep optional artwork outside `CORE_ASSETS`.
 
 For the iPhone audio check, turn off Silent Mode and verify media volume in Control Center. Accept the update in the Home Screen app while connected. Close it in the app switcher, disable the network, reopen from its icon, and listen for the soundtrack after tapping **Continue Chronicle**. Record audible playback separately from saved progress and VoiceOver speech.
 
@@ -57,4 +71,4 @@ The v34 shell refreshes the root entry page and caches its workshop still. Check
 
 The v35 shell lets the browser request cinematics and captions directly from Pages, including when a service worker controls the game. The v36 shell creates a new Florence video player on each opening and adds English captions once playback starts. The v37 shell preserves playback preferences across replays and starts the workshop soundtrack on the next activating input after Escape. Use **Restart with new version** if prompted, then reload once so v37 controls the page. On iPhone Safari, use **Watch Opening Film**, confirm playback and seeking, and check the English captions. On a fresh visit after the shell has cached, turn off the network before opening the film and verify the still and transcript. To roll back the bypass, remove the cinematic exception and publish a new shell revision with the same save key.
 
-Rome uses save version 7 with its own `maestros-secret:chronicle:v7` key; readers also accept v6, v5, and the original legacy key. After version 7 is published, use a forward fix to hide a problematic expedition while retaining the version 7 save reader and stored progress. Increment the app-shell revision so installed clients get the fix through the restart prompt.
+Rome uses save version 7 with its own `maestros-secret:chronicle:v7` key; readers also accept v6, v5, and the original legacy key. If an expedition needs to be hidden, publish a forward fix that retains the version 7 save reader and stored progress. Increment the app-shell revision so installed clients get the fix through the restart prompt.

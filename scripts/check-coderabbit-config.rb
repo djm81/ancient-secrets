@@ -6,7 +6,6 @@ require 'yaml'
 config = YAML.load_file(ENV.fetch('CODERABBIT_CONFIG', '.coderabbit.yaml'))
 reviews = config.fetch('reviews')
 auto_review = reviews.fetch('auto_review')
-required_branches = ['^dev$', '^main$']
 required_path_instructions = {
   'js/**/*.js' => ['deterministic, static-first progression', 'browser-storage migration'],
   'maestros-secret.html' => ['semantic controls', 'keyboard operation', 'responsive interaction surfaces'],
@@ -18,11 +17,7 @@ required_path_instructions = {
   'README.md' => ['player-facing and engineering claims', 'static-first/privacy boundary', 'validation commands']
 }
 
-abort 'missing automatic review branch' unless required_branches.all? { |branch| auto_review.fetch('base_branches').include?(branch) }
-abort 'draft reviews enabled' unless auto_review.fetch('drafts') == false
-abort 'automatic review disabled' unless auto_review.fetch('enabled') == true
-abort 'incremental review disabled' unless auto_review.fetch('auto_incremental_review') == true
-abort 'incremental review pause enabled' unless auto_review.fetch('auto_pause_after_reviewed_commits') == 0
+abort 'automatic review must be disabled' unless auto_review.fetch('enabled') == false
 path_instructions = reviews.fetch('path_instructions').each_with_object({}) do |instruction, indexed|
   path = instruction.fetch('path')
   text = instruction.fetch('instructions')

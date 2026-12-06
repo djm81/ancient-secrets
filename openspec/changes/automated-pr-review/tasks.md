@@ -10,13 +10,13 @@
 
 ## 3. Verification
 
-- [x] 3.1 Record passing YAML/branch-policy contract evidence.
+- [x] 3.1 Record passing YAML and path-policy contract evidence.
 - [x] 3.2 Run `npm run check`, `npm test`, `git diff --check`, and the documented local contract check.
 - [x] 3.3 Inspect the changed configuration and README diff; record the result in `validation.md`.
-- [x] 3.4 Ensure the local contract and documentation cover both base branches, draft exclusion, and no incremental-review pause; review-follow-up evidence is recorded in `TDD_EVIDENCE.md`.
-- [x] 3.5 Verify automatic review is enabled and every configured policy path retains its required guidance; negative-fixture coverage is recorded in `TDD_EVIDENCE.md`.
 
-## 4. Archive prerequisites
+## 4. Optional CLI review
 
-- [x] Document the local validation command in the README's For contributors section.
-- [ ] When the CodeRabbit app is installed, confirm an automatic review on a ready-for-review pull request targeting `dev` and record the result. [Validation](validation.md#manualservice-follow-up)
+- [x] Replace the hosted review requirement with optional CLI review in the proposal, design, and specification.
+- [x] Verify the local checker rejects enabled automatic review and preserves required path guidance.
+- [x] Document CLI review, its sign-in and diff handling, and the credential-free configuration check.
+- [x] Record passing evidence and run strict OpenSpec validation.

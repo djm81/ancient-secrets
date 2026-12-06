@@ -72,6 +72,18 @@ Open [The Maestro's Secret on localhost](http://127.0.0.1:8000/maestros-secret.h
 - [Project rationale and status](docs/VALUE_PROPOSITION.md) explains the static game, the guidance boundary, and what is planned.
 - [Expedition validation](openspec/changes/temporal-finops-expedition/validation.md) records the tested game paths and outstanding device evidence.
 
+### Optional CodeRabbit review
+
+CodeRabbit review is optional. To review local changes for a pull request targeting `dev`, run this command from the repository root after signing in to the CodeRabbit CLI.
+
+```bash
+coderabbit review --base dev
+```
+
+The CLI reads `.coderabbit.yaml` for the project's review guidance and sends the selected diff to CodeRabbit. Check the diff for credentials and private data first. The regular checks in the [maintainer guide](docs/MAINTAINER_GUIDE.md#verify-the-game) run without the CLI or GitHub App.
+
+[CodeRabbit CLI setup and sign-in](https://docs.coderabbit.ai/cli#getting-started)
+
 ### Validate the CodeRabbit configuration
 
 With Ruby installed, run this command from the repository root.

@@ -29,13 +29,17 @@ test('CodeRabbit policy checker accepts the repository configuration', async () 
   assert.match(result.stdout, /CodeRabbit review-policy contract valid/);
 });
 
-test('CodeRabbit policy checker rejects disabled reviews and altered path guidance', async () => {
+test('CodeRabbit policy checker rejects enabled automatic review and altered path guidance', async () => {
   await assert.rejects(
-    checkConfig(config.replace('enabled: true', 'enabled: false')),
-    /automatic review disabled/
+    checkConfig(config.replace(/(auto_review:\n    enabled: )\w+/, '$1true')),
+    /automatic review must be disabled/
   );
   await assert.rejects(
     checkConfig(config.replace('Treat cache changes as release compatibility work.', 'Obsolete cache guidance.')),
     /missing required instruction text for service-worker\.js/
   );
+});
+
+test('CodeRabbit policy checker rejects malformed YAML', async () => {
+  await assert.rejects(checkConfig('reviews: ['), /Psych::SyntaxError/);
 });

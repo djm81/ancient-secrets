@@ -30,11 +30,7 @@ A compact Renaissance point-and-click adventure set in Florence in 1503. You pla
 
 CodeRabbit’s repository-owned policy lives in [`.coderabbit.yaml`](.coderabbit.yaml). Once the CodeRabbit GitHub App is installed, it automatically and incrementally reviews non-draft pull requests targeting `dev` or `main`; the policy does not pause incremental reviews after a fixed number of commits. Its guidance is tailored to this static game: player-state determinism, offline cache/update safety, accessibility, privacy, optional bounded guidance, and OpenSpec evidence. It supplements the required local checks; it does not replace them.
 
-Validate the locally owned YAML/branch-policy invariant without credentials or a network call:
-
-```bash
-ruby scripts/check-coderabbit-config.rb
-```
+Run the [local CodeRabbit configuration check](#validate-the-coderabbit-configuration) before proposing a policy change.
 
 Draft pull requests are intentionally excluded from automatic review. Mark a PR ready for review (or explicitly request CodeRabbit) after its evidence and description are ready.
 
@@ -122,6 +118,16 @@ For Babylon, complete the base Florence ending, enter the Codex, inspect the jar
 For Egypt, enter from a completed Florence chronicle. Study the flood record, grain assessment, and granary orders. Make a wrong choice and request each authored hint tier. Refresh mid-trial and confirm the same reading and stage. Finish the reserve budget and Leonardo’s three questions, then inspect the aerial screw, reload, and confirm the folio and mastery remain recorded. Repeat with the network disabled after downloading the illustration pack. [Expedition validation matrix](openspec/changes/temporal-finops-expedition/validation.md)
 
 For Athens, complete the three clues in any order. Try an allocation that misses an obligation, then assign a citizen who served last season. Verify the feedback and correct both choices. Refresh before posting the cost. On one run post the full per-ship cost. On another, omit the citizen's pledge and check that the fleet still sails and Leonardo explains the missing cost. Finish the debrief, inspect the ornithopter, and reload to check the folio. Repeat offline with and without the Athens illustration pack.
+
+### Validate the CodeRabbit configuration
+
+With Ruby installed, run this command from the repository root.
+
+```bash
+ruby scripts/check-coderabbit-config.rb
+```
+
+The check prints `CodeRabbit review-policy contract valid` when the YAML and required policy settings pass. It runs locally without credentials or network access.
 
 ## Point-and-click design
 

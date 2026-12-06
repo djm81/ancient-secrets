@@ -283,3 +283,13 @@ Green at 01:02 CET. All 79 Chromium browser scenarios passed in the serial run, 
 Red at 20:40 CET. The regression failed because `respondWith` received a pending promise for the Florence MP4 at the root scope.
 
 Green at 20:42 CET. The regression passed at both scopes with the early return in place. `npm run check`, `npm test` (80), `npm run test:browser -- --workers=1` (79), `npm run test:a11y -- --workers=1` (9), strict OpenSpec validation of this change, and `git diff --check` passed.
+
+### Fresh Florence player · TH-007
+
+6 December 2026, 21:03 CET. Run `npm run test:browser -- tests/browser/game.spec.js --grep 'Florence opening film' --workers=1` before changing the player. Expect the current page to have a persistent video before any launch, begin the first-run game audio graph before closing the film, and reuse its player on reopening. The regression checks fresh construction, English caption cues, replay, and the already-covered offline fallback.
+
+Red at 21:03 CET. Two Chromium cases failed on premature creation of the video element and its caption track. The existing offline fallback passed.
+
+The focused run passed all six checks. The first full run exposed two MA-001 tests that expected the score to start during the film. Both checks now exercise Begin Exploring, and the direct-tap check also verifies there is no earlier audio resume.
+
+Green at 21:07 CET. The final serial run passed all 79 browser tests and all nine standalone accessibility checks. The 80 unit tests, syntax checks, strict OpenSpec validation, and whitespace check passed. Desktop WebKit played the v36 HTTPS preview with both English captions available under the active worker.

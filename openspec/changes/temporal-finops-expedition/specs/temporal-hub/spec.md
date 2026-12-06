@@ -192,3 +192,10 @@ The new-game opening SHALL use a fictional summons, a Florentine cloth merchant'
 - **WHEN** the browser requests a Florence or Rome cinematic file or its caption track
 - **THEN** the service worker SHALL leave the request to the browser so the server can satisfy media byte ranges
 - **AND THEN** the cached still and transcript SHALL remain available if playback fails
+
+#### Scenario: Florence starts playback with a fresh native player
+
+- **GIVEN** a player opens the Florence prologue or replays it from the title
+- **WHEN** the dialog opens
+- **THEN** the game SHALL create a fresh inline player and defer starting game audio while the film opens
+- **AND THEN** the English captions SHALL be available during playback, and reduced motion SHALL leave playback under the player's control

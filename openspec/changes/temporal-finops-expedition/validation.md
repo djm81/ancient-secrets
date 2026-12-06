@@ -226,4 +226,10 @@ The v31 shell adds **Lanterns of Florence**, a 54.95-second loop mastered from t
 - The v35 routing test verified that the three MP4s and Florence captions bypass the fetch handler at both the origin root and a project path. The Florence still and a similar URL outside the cinematic directory still use the cache handler.
 - Chromium advanced playback in the Florence opening and replay, and in the Rome arrival and earned debrief. The Florence replay ran under an active worker and preserved the returning chronicle. The cold Florence offline check and both Rome offline checks exposed their stills and transcripts and left the workshop, trial, and earned cart usable.
 - Inspected the Florence and Rome arrival players at desktop and 390 CSS pixels. Both showed the player and transcript controls. The 79 browser tests and the nine standalone accessibility checks passed.
-- Physical iPhone Safari playback and seeking under v35 are pending. To roll back, remove the fetch exception in a fresh shell revision and preserve the save key.
+- On the affected iPhone, the v35 game requested the MP4 directly and received valid `206` responses but still switched to the transcript. The standalone player and the temporary in-game diagnostic with a fresh video element both played on that phone. The audio-isolated diagnostic with the original element still failed. To roll back the fetch change, remove the exception in a fresh shell revision and preserve the save key.
+
+### Fresh Florence player · TH-007, 6 December 2026
+
+- Under the v36 worker on the HTTPS preview, desktop WebKit advanced the fresh Florence player and loaded both English cues from the existing caption file. Chromium verified that the workshop score starts on Begin Exploring, reduced-motion replay constructs a new paused player, chronicle data is preserved, and a cold offline launch shows the still and transcript.
+- Inspected the playing Florence dialog at desktop and 390 CSS pixels. Its playback and workshop entry controls remained visible. The exact v36 build still needs an iPhone check for playback, seeking, captions, and offline fallback. The successful diagnostic already confirms the fresh-player startup path on the affected phone.
+- A rollback can restore the prior opening player and soundtrack trigger in a new shell revision while retaining the save key and network bypass.

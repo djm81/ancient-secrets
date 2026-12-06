@@ -180,3 +180,7 @@ The film mixes the current Florence theme with a distant bell and uses native vo
 ## Cinematic requests and the offline shell
 
 Return from the service worker fetch handler before calling `respondWith` for any URL under `assets/cinematics/` relative to the registration scope. This leaves native media byte-range requests and the caption track on the browser's network path. The game still handles an unavailable film with its cached still and in-page transcript. Version the worker and lifecycle module together with the shell cache. If needed, remove the bypass in a later shell revision and retain the chronicle key.
+
+## Create the Florence player when the film opens
+
+Create a native inline video element on every opening and replay, after making the dialog visible. Leave game audio inactive on the launch gesture and defer the first-run score until Begin Exploring. Use the existing cached still as the player background and fallback. Attach the English captions once playback starts so the video can open with the same minimal settings that played on the affected iPhone. The Rome player and existing chronicle format stay unchanged.

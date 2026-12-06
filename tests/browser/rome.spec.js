@@ -566,7 +566,7 @@ test('acoustic ensemble tracks are bundled offline and start on entry', async ({
   await openWorkshop(page);
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
   const installed = await page.evaluate(async () => {
-    const shell = await caches.open('maestros-secret-shell-v35');
+    const shell = await caches.open('maestros-secret-shell-v36');
     return (await shell.keys()).map(request => new URL(request.url).pathname).filter(path => path.startsWith('/assets/audio/codex/'));
   });
   expect(installed.sort()).toEqual(['act-one', 'act-two', 'athens', 'babylon', 'egypt', 'rome'].map(id => `/assets/audio/codex/${id}.mp3`));

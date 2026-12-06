@@ -66,4 +66,5 @@ Ordering follows the repository discipline: spec → tests → failing evidence 
 ## Cinematic delivery on Safari
 
 - [x] Bypass the service worker for films and captions, bump the shell, and verify playback and offline fallback for Florence and Rome.
-- [ ] Verify opening playback, seeking, and offline fallback on a physical iPhone after shell v35 controls the page.
+- [x] Create a fresh Florence player per opening, defer game audio and caption attachment, and verify captions, replay, and offline fallback.
+- [ ] Verify the integrated Florence player, seeking, captions, and offline fallback on a physical iPhone after shell v36 controls the page.

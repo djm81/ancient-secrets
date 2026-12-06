@@ -651,13 +651,19 @@ test('@a11y Florence opening film sets the premise and a new player can skip int
   });
   await page.goto('/maestros-secret.html');
   expect(requests).toHaveLength(0);
+  await expect(page.locator('#opening-film video')).toHaveCount(0);
   await expect(page.getByText(/Leonardo has sent for you/)).toBeVisible();
   await page.getByRole('button', { name: 'Begin the Adventure' }).click();
   const orientation = page.getByRole('dialog', { name: 'A Summons to Florence' });
   const film = orientation.locator('video');
   await expect(film).toBeVisible();
   await expect.poll(() => film.evaluate(video => video.currentTime)).toBeGreaterThan(0.1);
-  expect(await page.evaluate(() => window.__gameAudioOutput.gain.value)).toBe(0);
+  expect(await page.evaluate(() => window.__gameAudioOutput)).toBeNull();
+  const captions = film.locator('track[kind="captions"][srclang="en"]');
+  await expect(captions).toHaveAttribute('src', /opening\.vtt$/);
+  await captions.evaluate(track => { track.track.mode = 'hidden'; });
+  await expect.poll(() => captions.evaluate(track => Array.from(track.track.cues ?? [], cue => cue.text)))
+    .toContain('[A distant bell tolls. Lute music begins.]');
   await expect(page.getByRole('button', { name: 'Begin Exploring' })).toBeVisible();
   await page.screenshot({ animations: 'disabled', path: testInfo.outputPath('florence-opening-desktop.png') });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -671,7 +677,7 @@ test('@a11y Florence opening film sets the premise and a new player can skip int
   await expect(orientation).not.toBeVisible();
   const stopped = await page.locator('#firststeps video').evaluate(video => video.paused);
   expect(stopped).toBe(true);
-  expect(await page.evaluate(() => window.__gameAudioOutput.gain.value)).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.__gameAudioOutput?.gain.value)).toBe(1);
   await expect(page.locator('[data-hs="mirror"]')).toBeFocused();
 });
 
@@ -690,11 +696,20 @@ test('Florence opening film replay honors reduced motion and leaves a returning 
   await expect(film).toBeVisible();
   await expect(film).toHaveAttribute('src', /opening\.mp4$/);
   expect(await film.evaluate(video => [video.paused, video.currentTime])).toEqual([true, 0]);
-  await film.evaluate(video => video.play());
+  await expect(film.locator('track')).toHaveCount(0);
+  await film.evaluate(video => {
+    video.dataset.previousPlayer = 'true';
+    return video.play();
+  });
   await expect.poll(() => film.evaluate(video => video.currentTime)).toBeGreaterThan(0.1);
   await page.keyboard.press('Escape');
   await expect(replay).toBeFocused();
   await expect(opening).not.toBeVisible();
+  await replay.click();
+  await expect(film).not.toHaveAttribute('data-previous-player', 'true');
+  await expect(film.locator('track')).toHaveCount(0);
+  expect(await film.evaluate(video => [video.paused, video.currentTime])).toEqual([true, 0]);
+  await page.keyboard.press('Escape');
   expect(await page.evaluate(key => localStorage.getItem(key), LEGACY_SAVE_KEY)).toBe(saveBefore);
   expect(await page.evaluate(key => localStorage.getItem(key), SAVE_KEY)).toBeNull();
   await page.reload();
@@ -924,6 +939,8 @@ test('MA-001: direct-tap music sources are scheduled before an iOS resume promis
   });
   await page.goto('/maestros-secret.html');
   await page.getByRole('button', { name: 'Begin the Adventure' }).click();
+  expect(await page.evaluate(() => window.__directTapAudio.resumes)).toBe(0);
+  await page.getByRole('button', { name: 'Begin Exploring' }).click();
 
   await expect.poll(() => page.evaluate(() => window.__directTapAudio.resumes)).toBeGreaterThan(0);
   await expect.poll(() => page.evaluate(() => window.__directTapAudio.oscillatorStarts)).toBeGreaterThan(0);
@@ -954,6 +971,7 @@ test('MA-001: a suspended context keeps one scheduler chain when its resume comp
   });
   await page.goto('/maestros-secret.html');
   await page.getByRole('button', { name: 'Begin the Adventure' }).click();
+  await page.getByRole('button', { name: 'Begin Exploring' }).click();
   await expect.poll(() => page.evaluate(() => window.__schedulerProbe.schedulerTimeouts)).toBe(1);
 
   await page.evaluate(() => window.__schedulerProbe.completeResume());

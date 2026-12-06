@@ -1,32 +1,24 @@
-# Change: automated CodeRabbit review for `dev` pull requests
+# Change: optional CodeRabbit CLI review
 
 ## Why
 
-The repository has repeatable local checks and OpenSpec evidence, but no repository-owned instructions for an automated pull-request reviewer. A focused CodeRabbit configuration makes review feedback consistent with the game’s static-first, accessibility, privacy, and offline guarantees—especially on pull requests targeting the team integration branch, `dev`.
+Contributors can use CodeRabbit for a second pass on local changes. The project keeps its review guidance in the repository so the CLI can use it without a GitHub App installation.
 
 ## What changes
 
-- Add a root `.coderabbit.yaml` using CodeRabbit’s version-2 schema.
-- Enable automatic, incremental review for pull requests into `dev` and `main`; drafts remain opt-in so unfinished work is not reviewed prematurely.
-- Give the reviewer path-specific instructions for game runtime, service-worker cache lifecycle, bounded guidance Worker, OpenSpec evidence, tests, workflows, and documentation.
-- Record the local configuration-validation command and reviewer operating model in the README.
+- Keep the root `.coderabbit.yaml` and its path-specific guidance.
+- Disable automatic pull-request reviews in the repository policy.
+- Document the optional CLI review and the credential-free configuration check in the README.
 
 ## Capabilities
 
-- **automated-pr-review** — deterministic repository-owned configuration directing CodeRabbit review scope and automatic review targets.
+- **automated-pr-review** records the repository's CodeRabbit policy and the optional CLI workflow.
 
 ## Impact
 
-- No player-facing runtime, save, network, or deployment behavior changes.
-- Adds an external GitHub-app integration when CodeRabbit is installed for the repository; without that app, the configuration is inert.
-- No credentials, tokens, or user data are added to the repository.
-
-## Constraints
-
-- Review instructions must reinforce, not replace, `AGENTS.md`, OpenSpec, and the existing local test gates.
-- Do not copy source-repository rules that assume Python, Hatch, Pydantic, or linked module repositories.
-- Automatic review must include `dev`, the target integration branch, and must not review drafts by default.
+- The existing local checks and GitHub Actions remain the merge gates. The CLI needs a CodeRabbit sign-in and sends selected changes to CodeRabbit when a contributor chooses to run it.
+- Game runtime, saves, and deployment are unaffected.
 
 ## Rollback
 
-- Remove `.coderabbit.yaml` to return to CodeRabbit’s repository/default settings. No game data or deployed player asset requires migration.
+Revert the policy and documentation together. A revert requires no migration of player data or deployed assets.

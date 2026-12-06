@@ -1,24 +1,13 @@
-# Design: automated CodeRabbit review
+# Design: optional CodeRabbit CLI review
 
-## Scope and trust boundary
+## Repository policy
 
-`.coderabbit.yaml` is declarative repository metadata consumed by CodeRabbit after its GitHub App is installed. It receives no project secrets and does not execute in the player’s browser, worker, or GitHub Pages deployment. The configuration only directs the reviewer’s analysis and review-trigger policy.
+The CLI can discover `.coderabbit.yaml` in the repository root. Its path instructions cover browser JavaScript and HTML, the service worker, the optional guidance Worker, OpenSpec, tests, workflows, and the README. `reviews.auto_review.enabled` is `false`, and contributors start reviews from their checkout when needed.
 
-## Configuration choices
+## Validation and fallback
 
-- `reviews.auto_review.base_branches` matches both `dev` and `main`; `dev` is explicitly included because it is the integration target for current feature work.
-- `drafts: false` prevents automatic reviews of unfinished PRs. A contributor can still request a review through CodeRabbit explicitly.
-- `auto_incremental_review: true` asks CodeRabbit to revisit pushed commits instead of treating its first result as permanent.
-- The `chill` profile and material-risk tone favor actionable feedback: static-first progression, cache/update regressions, accessibility, privacy, game-state determinism, and evidence drift.
-- Path instructions specialize feedback by the repository’s actual boundaries: vanilla JavaScript/HTML, service worker, optional bounded Worker, OpenSpec, Playwright/Node tests, GitHub workflows, and documentation.
-- The tool list excludes the source repository’s Python-only `ruff` and its Semgrep configuration path. It enables only broadly relevant hosted checks.
-
-## Failure and fallback
-
-- If CodeRabbit is not installed or unavailable, GitHub, the static game, and all local checks behave unchanged.
-- Invalid YAML is caught by the documented Ruby/Psych parse-and-contract check before merge. Schema-level behavior is additionally governed by CodeRabbit’s schema URL embedded in the file.
-- A noisy or unsuitable review policy is reverted by removing the file or disabling `reviews.auto_review.enabled`; neither action affects player data.
+The Ruby/Psych check verifies that automatic review is disabled and required path guidance is present. It reads a local YAML file and needs no CodeRabbit credentials or network access. The project's local checks and GitHub Actions work without the CLI or a GitHub App installation.
 
 ## Security and privacy
 
-No token, key, player data, telemetry, browser runtime behavior, or Worker interface is introduced. CodeRabbit’s access and retention remain governed by its GitHub App installation and service settings, outside the static game’s runtime trust boundary.
+The CLI requires its own sign-in. A review sends the selected Git changes to CodeRabbit, so contributors should check the diff for credentials and private data first. The policy runs outside the game and has no access to player data.

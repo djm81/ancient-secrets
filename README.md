@@ -26,13 +26,17 @@ A compact Renaissance point-and-click adventure set in Florence in 1503. You pla
 - **Safe fallback:** if no Worker URL is configured—or the Worker, model provider, CORS policy, or rate limit fails—the game displays an authored hint and remains fully playable.
 - **Evidence-led changes:** OpenSpec changes under [`openspec/changes/`](openspec/changes/) map requirements to tests and manual QA evidence. All accepted requirements are additionally captured as a [SpecFact requirements bundle](.specfact/projects/ancient-secrets/) (`specfact requirements validate --bundle .specfact/projects/ancient-secrets`) so evidence coverage is machine-checkable.
 
-### Pull-request review
+### Optional CodeRabbit review
 
-CodeRabbit’s repository-owned policy lives in [`.coderabbit.yaml`](.coderabbit.yaml). Once the CodeRabbit GitHub App is installed, it automatically and incrementally reviews non-draft pull requests targeting `dev` or `main`; the policy does not pause incremental reviews after a fixed number of commits. Its guidance is tailored to this static game: player-state determinism, offline cache/update safety, accessibility, privacy, optional bounded guidance, and OpenSpec evidence. It supplements the required local checks; it does not replace them.
+CodeRabbit review is optional. To review local changes for a pull request targeting `dev`, run this command from the repository root after signing in to the CodeRabbit CLI.
 
-Run the [local CodeRabbit configuration check](#validate-the-coderabbit-configuration) before proposing a policy change.
+```bash
+coderabbit review --base dev
+```
 
-Draft pull requests are intentionally excluded from automatic review. Mark a PR ready for review (or explicitly request CodeRabbit) after its evidence and description are ready.
+The CLI reads `.coderabbit.yaml` for the project's review guidance and sends the selected diff to CodeRabbit. Check the diff for credentials and private data first. The regular checks in [Verify](#verify) run without the CLI or GitHub App.
+
+[CodeRabbit CLI setup and sign-in](https://docs.coderabbit.ai/cli#getting-started)
 
 ## The Codex Rationum
 

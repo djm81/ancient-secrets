@@ -1,13 +1,11 @@
 # Validation matrix: automated-pr-review
 
-| Requirement | Evidence type | Evidence | Status |
-|---|---|---|---|
-| Repository-owned CodeRabbit review policy | local YAML parse and content inspection | 2026-08-02 — Ruby/Psych parsed `.coderabbit.yaml`; inspected instructions cover runtime, HTML, service worker, optional Worker, OpenSpec, tests, workflows, and README without Python/CLI assumptions. | passed |
-| Automatic review covers `dev` and excludes drafts | checked-in Ruby/YAML contract + negative fixtures | 2026-08-02 22:28 CEST — `ruby scripts/check-coderabbit-config.rb` and `tests/coderabbit-config.test.js` assert `enabled: true`, `^dev$`, `^main$`, `drafts: false`, incremental review, no pause, and required non-empty guidance for every configured policy path. | passed |
-| Local configuration contract is documented | README inspection and checked-in command | 2026-08-02 21:50 CEST — README invokes the same credential-free `ruby scripts/check-coderabbit-config.rb` contract. | passed |
+Evidence recorded on 6 December 2026.
 
-On 6 December 2026, the README's Verify section listed the Ruby prerequisite, command, and expected output. Running the documented command printed `CodeRabbit review-policy contract valid`. `npm run check`, all 66 unit tests, strict validation of `automated-pr-review`, and `git diff --check` passed.
+| Requirement | Evidence | Status |
+|---|---|---|
+| Repository-owned CodeRabbit review policy | The Ruby checker parsed `.coderabbit.yaml` and verified required guidance for each path. The unit test rejected changed service-worker guidance. | Passed |
+| CodeRabbit review is optional | The Ruby checker required `reviews.auto_review.enabled: false`. The unit test rejected `enabled: true`. `npm run check` and all 67 unit tests passed. The GitHub Actions workflows have no CodeRabbit step. | Passed |
+| Local review and configuration validation are documented | README inspection confirmed the CLI command, sign-in, diff handling, and separate Ruby check. The CLI syntax was verified against the [CodeRabbit CLI documentation](https://docs.coderabbit.ai/cli#local-review). Running the Ruby command printed `CodeRabbit review-policy contract valid`. The unit tests rejected malformed YAML and policy violations locally. | Passed |
 
-## Manual/service follow-up
-
-After CodeRabbit is installed for the GitHub repository, open or update a non-draft pull request targeting `dev` and confirm its review/check appears. This external integration confirmation cannot be performed from a local checkout without the GitHub App installation.
+`openspec validate automated-pr-review --type change --strict --no-interactive` and `git diff --check` passed. A live CodeRabbit review is optional and was not needed for this change.

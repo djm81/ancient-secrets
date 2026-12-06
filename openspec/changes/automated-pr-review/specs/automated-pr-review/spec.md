@@ -1,36 +1,34 @@
+## Purpose
+
+Define the repository-owned CodeRabbit policy and the optional review workflow for local checkouts of The Maestro's Secret.
+
 ## ADDED Requirements
 
 ### Requirement: Repository-owned CodeRabbit review policy
 
-The repository SHALL contain a root `.coderabbit.yaml` valid YAML configuration for CodeRabbit’s version-2 schema. It SHALL direct review feedback toward material correctness, security, privacy, accessibility, offline/cache lifecycle, deterministic game state, and OpenSpec evidence; it SHALL not prescribe rules specific to an unrelated Python/CLI project.
+The repository SHALL contain a root `.coderabbit.yaml` that uses CodeRabbit's version 2 schema. It SHALL provide path-specific guidance on material correctness, security, privacy, accessibility, offline cache behavior, deterministic game state, and OpenSpec evidence.
 
 #### Scenario: Review guidance follows game boundaries
 
-- **WHEN** a pull request changes browser runtime, worker, service-worker, OpenSpec, tests, workflow, or documentation files
-- **THEN** CodeRabbit receives path-specific instructions appropriate to that area
-- **AND THEN** the instructions reinforce the project’s static-first and evidence-led engineering constraints.
+- **GIVEN** a contributor runs a CLI review from the checkout
+- **WHEN** the review includes browser runtime, Worker, service worker, OpenSpec, tests, workflow, or documentation files
+- **THEN** the repository policy provides guidance appropriate to those paths.
 
-### Requirement: Automatic review covers integration pull requests
+### Requirement: CodeRabbit review is optional
 
-CodeRabbit SHALL automatically and incrementally review non-draft pull requests whose base branch is `dev` or `main`. The policy SHALL disable CodeRabbit’s automatic incremental-review pause so every subsequent pushed commit remains eligible.
+The repository SHALL disable automatic CodeRabbit pull-request reviews. Contributors MAY run the CodeRabbit CLI from their checkout. The project checks SHALL run without a CodeRabbit GitHub App installation or CLI sign-in.
 
-#### Scenario: Pull request targets dev
+#### Scenario: Contributor skips the optional review
 
-- **WHEN** a non-draft pull request is opened against `dev`
-- **THEN** CodeRabbit is eligible to start an automatic review
-- **AND THEN** subsequent pushed commits are eligible for incremental review.
+- **GIVEN** the contributor has no CodeRabbit CLI sign-in and the repository has no CodeRabbit GitHub App installation
+- **WHEN** the contributor runs the project checks
+- **THEN** the checks run without CodeRabbit service access.
 
-#### Scenario: Pull request remains draft
+### Requirement: Local review and configuration validation are documented
 
-- **WHEN** a pull request is in draft state
-- **THEN** it is not automatically reviewed solely because of this configuration.
-
-### Requirement: Local configuration contract is documented
-
-The README SHALL describe the CodeRabbit operating model and provide a local YAML/contract validation command that does not require a CodeRabbit credential.
+The README SHALL show how to start an optional CodeRabbit CLI review and how to validate the configuration locally without CodeRabbit credentials or network access.
 
 #### Scenario: Contributor validates configuration locally
 
-- **WHEN** a contributor follows the documented review-configuration command
-- **THEN** malformed YAML or a missing required `dev` automatic-review target fails locally
-- **AND THEN** no network call or secret is required.
+- **WHEN** a contributor runs the documented configuration check on malformed YAML, an enabled automatic review policy, or altered required path guidance
+- **THEN** the check fails locally without calling CodeRabbit.

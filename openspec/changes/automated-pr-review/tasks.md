@@ -18,5 +18,5 @@
 
 ## 4. Archive prerequisites
 
-- [ ] Align the README with the review-policy requirement. The local validation command currently appears in the maintainer guide.
+- [x] Document the local validation command in the README's For contributors section.
 - [ ] When the CodeRabbit app is installed, confirm an automatic review on a ready-for-review pull request targeting `dev` and record the result. [Validation](validation.md#manualservice-follow-up)

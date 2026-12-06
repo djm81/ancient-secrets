@@ -71,3 +71,13 @@ Open [The Maestro's Secret on localhost](http://127.0.0.1:8000/maestros-secret.h
 - [Maintainer guide](docs/MAINTAINER_GUIDE.md) covers verification, optional AI guidance, and Pages promotion.
 - [Project rationale and status](docs/VALUE_PROPOSITION.md) explains the static game, the guidance boundary, and what is planned.
 - [Expedition validation](openspec/changes/temporal-finops-expedition/validation.md) records the tested game paths and outstanding device evidence.
+
+### Validate the CodeRabbit configuration
+
+With Ruby installed, run this command from the repository root.
+
+```bash
+ruby scripts/check-coderabbit-config.rb
+```
+
+The check prints `CodeRabbit review-policy contract valid` when the YAML and required policy settings pass. It runs locally without credentials or network access.

@@ -1,7 +1,9 @@
 # mobile-gameplay Specification
 
 ## Purpose
-TBD - created by archiving change mobile-audio-hardening. Update Purpose after archive.
+
+The portrait phone layout keeps the complete scene visible and exposes the same game actions through touch-sized controls. Inventory, dialogue, and other overlays remain usable within the available viewport.
+
 ## Requirements
 ### Requirement: MG-001 Portrait phone play exposes reachable game actions
 

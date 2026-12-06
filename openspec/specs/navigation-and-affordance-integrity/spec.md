@@ -1,7 +1,9 @@
 # navigation-and-affordance-integrity Specification
 
 ## Purpose
-TBD - created by archiving change interactive-dialogue-branches. Update Purpose after archive.
+
+Scene navigation shows valid destinations as they become reachable. The interaction registry gives marked objects a gameplay role and keeps authored observations available in Field Notes.
+
 ## Requirements
 ### Requirement: NA-001 Every visible navigation control reaches a valid destination
 

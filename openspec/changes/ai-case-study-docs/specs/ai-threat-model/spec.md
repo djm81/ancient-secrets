@@ -24,7 +24,7 @@ Each enumerated threat SHALL reference the requirement ID that mitigates it or c
 
 ### Requirement: TM-003 Changes adding an AI surface update the threat model before merge
 
-The baseline threat model SHALL merge before any change that introduces or extends a model-visible input or model-produced output begins implementation. Every subsequent such change SHALL update the threat model before its implementation merges, and its validation matrix SHALL include a threat-model row. The sibling AI-surface proposals accepted alongside this change (`ai-guardrail-evals`, `on-device-guidance`, `local-npc-conversation`, `expedition-debrief-judge`, `verified-puzzle-pipeline`) already carry that row; their surfaces are additionally covered by the baseline inventory (TM-001).
+The baseline threat model SHALL merge before implementation starts on any change that adds or extends model-visible input or model-produced output. Each subsequent change of that kind SHALL update the threat model before its implementation merges and include a threat-model row in its validation matrix.
 
 #### Scenario: New surface without threat-model update is incomplete
 

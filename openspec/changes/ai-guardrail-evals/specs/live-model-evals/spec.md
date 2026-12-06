@@ -14,7 +14,7 @@ The live-model evaluation workflow SHALL run only when manually dispatched, SHAL
 
 ### Requirement: LM-002 Model swaps are gated on a passing live evaluation with committed evidence
 
-Changing the configured model or provider for any AI capability SHALL require a live evaluation run over the adversarial corpus whose transcripts are committed as evidence, demonstrating that the guardrail contract holds with the new model before the swap is adopted. Because the model is configured at deploy time and invisible to repository review, transcripts SHALL record the deployed model identifier and the README deployment documentation SHALL name the currently evaluated model, so configuration drift is detectable.
+A model or provider change for any AI capability SHALL pass a live evaluation of the adversarial corpus before adoption. Transcripts SHALL be committed as evidence that the new configuration meets the guardrail contract. The transcripts SHALL record the deployed model identifier. The README deployment documentation SHALL name the currently evaluated model so reviewers can detect drift in the deploy-time configuration.
 
 #### Scenario: Deployed model drift is detectable
 

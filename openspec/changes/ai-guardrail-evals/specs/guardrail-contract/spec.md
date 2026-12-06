@@ -44,7 +44,7 @@ When an AI capability's configuration is absent, partial, or invalid (missing or
 
 ### Requirement: GR-005 Model-visible input is restricted to an allowlisted schema
 
-Every model-visible input SHALL be an explicitly allowlisted, schema-validated payload. Saves, identity, and any field not on the allowlist SHALL never reach a model. Player free text SHALL reach a model only where a capability's accepted specification declares that surface explicitly — either processed entirely on the device, or transmitted under explicit opt-in consent with strict length and schema caps — never implicitly or by default. Servers SHALL re-validate allowlists independently of the client.
+Every model-visible input SHALL be explicitly allowlisted and schema-validated. Saves, identity, and unlisted fields SHALL never reach a model. Player free text SHALL reach a model only via a surface explicitly declared in the capability's accepted spec. Free text SHALL stay on-device unless transmission has explicit opt-in consent and strict length and schema caps. It SHALL never reach a model implicitly or by default. Servers SHALL revalidate allowlists independently of the client.
 
 #### Scenario: Extra fields are rejected server-side
 

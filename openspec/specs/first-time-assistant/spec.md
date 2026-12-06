@@ -1,7 +1,9 @@
 # first-time-assistant Specification
 
 ## Purpose
-TBD - created by archiving change mobile-audio-hardening. Update Purpose after archive.
+
+A skippable orientation shows new players how to inspect objects, use items from the satchel, and move between scenes. Dismissing it restores keyboard focus without changing chronicle progress.
+
 ## Requirements
 ### Requirement: FTA-001 A new chronicle receives a skippable interaction orientation
 
